@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: TikTok Shop Partner API
-  version: 2026.11.26
+  version: 2026.12.02
   description: Generated from the TikTok Shop Partner Center documentation (https://partner.tiktokshop.com/docv2). Do not edit by hand.
 externalDocs:
   url: https://partner.tiktokshop.com/docv2
@@ -15754,7 +15754,7 @@ paths:
                           image_url: https://p19-oec-sg.ibyteimg.com/tos-maliva-i-o3syd03w52-us/12345670c
                           quantity: 5
                   package_status: PROCESSING
-                  package_sub_status: CREATED
+                  package_sub_status: Created
                   ship_exception_reason: PACKAGE_LOST
                   split_and_combine_tag: SPLIT
                   has_multi_skus: true
@@ -15822,6 +15822,11 @@ paths:
                   biz_extension_tags:
                     - NON_MCF
                   warehouse_id: "7317467398322308906"
+                  shipping_info_list:
+                    - shipping_provider_name: TT Virtual express
+                      shipping_provider_id: "6617675021119438849"
+                      tracking_number: "6617675021119438849"
+                      split_seller_note: headboard of bed frame
                 message: Success
                 request_id: 202203070749000101890810281E8C70B7
       x-tts-requires-shop-cipher: true
@@ -56707,71 +56712,26 @@ components:
           description: The response list of TikTok Shop orders.
         package_status:
           type: string
-          enum:
-            - TO_FULFILL
-            - PROCESSING
-            - FULFILLING
-            - COMPLETED
-            - CANCELLED
-          x-enum-descriptions:
-            - Waiting for the merchant or warehouse to ship the package.
-            - Package has been arranged by seller. Waiting for carrier to collect the parcel.
-            - Package has been collected by carrier and in transit.
-            - Package has been delivered.
-            - Package has been canceled. Normally, the package is canceled due to the package being lost or damaged.
           description: |-
             Possible values:
-            - `TO_FULFILL`：Waiting for the merchant or warehouse to ship the package.
+            - `TO FULFILL`：Waiting for the merchant or warehouse to ship the package.
             - `PROCESSING`: Package has been arranged by seller. Waiting for carrier to collect the parcel.
             - `FULFILLING`: Package has been collected by carrier and in transit.
             - `COMPLETED`: Package has been delivered.
             - `CANCELLED`: Package has been canceled. Normally, the package is canceled due to the package being lost or damaged.
         package_sub_status:
           type: string
-          enum:
-            - CREATED
-            - ISSUE
-            - STOCKING
-            - RTSING
-            - HBW
-            - HBWING
-            - TSP_PENDING
-            - RTS
-            - TTS
-            - DELIVERED
-            - SHIP_EXCEPTION
-            - PART_DELIVERED_AND_EXCEPTION
-            - CANCELLED
-          x-enum-descriptions:
-            - The package has been created.
-            - Package allocation failed; contact platform support.
-            - Platform verification is complete and the package is waiting for the seller to ship it.
-            - The shipping label is being purchased and the carrier result is pending.
-            - For FBT orders only; the package has been created in the warehouse.
-            - For FBT orders only; the package is being created in the warehouse.
-            - Authorization for third-party service-provider fulfillment is pending.
-            - The shipping label has been purchased and the seller can print it.
-            - The carrier has picked up the package.
-            - The package has been delivered to the buyer.
-            - The package cannot be delivered, for example because it is damaged or lost. See `ship_exception_reason` for the detailed reason.
-            - Part of the package delivery completed and another part encountered a shipping exception.
-            - The package has been canceled.
           description: |-
-            Package sub-status.
-            Possible values:
-            - `CREATED`: The package has been created.
-            - `ISSUE`: Package allocation failed; contact platform support.
-            - `STOCKING`: Platform verification is complete and the package is waiting for the seller to ship it.
-            - `RTSING`: The shipping label is being purchased and the carrier result is pending.
-            - `HBW`: For FBT orders only; the package has been created in the warehouse.
-            - `HBWING`: For FBT orders only; the package is being created in the warehouse.
-            - `TSP_PENDING`: Authorization for third-party service-provider fulfillment is pending.
-            - `RTS`: The shipping label has been purchased and the seller can print it.
-            - `TTS`: The carrier has picked up the package.
-            - `DELIVERED`: The package has been delivered to the buyer.
-            - `SHIP_EXCEPTION`: The package cannot be delivered, for example because it is damaged or lost. See `ship_exception_reason` for the detailed reason.
-            - `PART_DELIVERED_AND_EXCEPTION`: Part of the package delivery completed and another part encountered a shipping exception.
-            - `CANCELLED`: The package has been canceled.
+            -ISSUE：Package allocation failed, need to contact the platform.
+            -CREATED：Package has been created
+            -STOCKING：Platform verification completed, waiting for the merchant to ship
+            -RTSING：Purchasing shipping label and waiting for the carrier to return results.
+            -RTS_success：Purchasing shipping label success,seller can print label.
+            -HBW:Only for FBT order ,has been create to the warehouse
+            -HBWING:Only for FBT order ,creating to the warehouse
+            -TTS：Carriers pickup the package.
+            -Delivery：The package has been delivered to the buyer.
+            -Ship_exception：Cannot delivered to buyer, maybe damaged or lost.
         ship_exception_reason:
           type: string
           description: |-
@@ -56822,11 +56782,12 @@ components:
             - SELLER
           x-enum-descriptions:
             - Shipping service provided by TikTok. The seller should obtain a shipping label from TikTok.
-            - Seller provides shipping, including through a third-party fulfillment provider acting on the seller's behalf.
+            - Seller provides shipping, including through 3rd party fulfillment providers on behalf of the seller.
           description: |-
-            Indicates who provides the shipping service. Possible values:
+            The method of delivery. 
+            Possible values:
             - `TIKTOK`: Shipping service provided by TikTok. The seller should obtain a shipping label from TikTok.
-            - `SELLER`: Seller provides shipping, including through a third-party fulfillment provider acting on the seller's behalf.
+            - `SELLER`: Seller provides shipping, including through 3rd party fulfillment providers on behalf of the seller.
         delivery_option_name:
           type: string
           description: Delivery option name. For display purposes only.
@@ -56841,11 +56802,11 @@ components:
           description: For cross-border order only. Cross-border order last mile tracking number.
         pickup_slot:
           $ref: "#/components/schemas/PickupSlot"
-          description: The carrier pickup time slot scheduled for the package.
+          description: Time slots available for pickup.
         create_time:
           type: integer
           format: int64
-          description: Package creation time. Unix timestamp, in seconds.
+          description: Package creation time. Unix timestamp.
         handover_method:
           type: string
           enum:
@@ -56865,10 +56826,10 @@ components:
           description: The order line item ID contained in the package.
         recipient_address:
           $ref: "#/components/schemas/GetPackageDetailResponseDataRecipientAddress"
-          description: Recipient address and contact information. Returned personal information may be masked to protect the recipient's privacy.
+          description: Recipient address.
         sender_address:
           $ref: "#/components/schemas/GetPackageDetailResponseDataSenderAddress"
-          description: The sender's address and contact information. Sensitive fields may be masked.
+          description: Sender address.
         weight:
           $ref: "#/components/schemas/Weight"
           description: The weight of the scheduled package.
@@ -56878,10 +56839,10 @@ components:
         update_time:
           type: integer
           format: int64
-          description: The time when the package was last updated, as a Unix timestamp in seconds.
+          description: The time the package has been updated. Unix timestamp.
         insurance:
           $ref: "#/components/schemas/GetPackageDetailResponseDataInsurance"
-          description: US only. Provides details of shipping insurance auto-enrolled during label purchase.
+          description: Provides details of shipping insurance auto-enrolled during label purchase
         biz_extension_tags:
           type: array
           items:
@@ -56892,6 +56853,13 @@ components:
         warehouse_id:
           type: string
           description: Seller Warehouse id for this package
+        shipping_info_list:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetPackageDetailResponseDataShippingInfoList"
+          description: |-
+            Only for seller shipping and single item, if seller uploads multiple tracking
+            numbers we will return mutiple shipping info.
     GetPackageDetailResponseDataInsurance:
       type: object
       properties:
@@ -56903,7 +56871,7 @@ components:
           description: "The insurance coverage amount for the package. Units: USD."
         is_claim_eligible:
           type: boolean
-          description: Whether the package is eligible for an insurance claim, based on eligible refund reasons.
+          description: Whether the order is eligible for an insurance claim, based on eligible refund reasons.
         claim_status:
           type: string
           enum:
@@ -56948,7 +56916,7 @@ components:
       properties:
         full_address:
           type: string
-          description: The recipient's complete address, including geographic and detailed street-address information.
+          description: The complete recipient addresses information.
         phone_number:
           type: string
           description: The telephone number of the buyer. Please note, if this order use platform logistics, phone number will be desensitized.
@@ -56960,10 +56928,10 @@ components:
           description: The postal code that can be used by seller for shipping (in the U.S, this refers to the ZIP code).
         address_detail:
           type: string
-          description: The detailed street-address portion of the recipient's address.
+          description: Full buyer detail address.
         region_code:
           type: string
-          description: The country or region code of the recipient address.
+          description: Region code.
         address_line1:
           type: string
           description: The first line of the street address
@@ -56981,7 +56949,7 @@ components:
       properties:
         full_address:
           type: string
-          description: The complete sender address, including geographic address components and address details.
+          description: The complete sender addresses information.
         phone_number:
           type: string
           description: The telephone number of the sender.
@@ -56993,7 +56961,7 @@ components:
           description: The postal code of the sender.
         address_detail:
           type: string
-          description: The detailed street-address portion of the sender's address.
+          description: Full sender detail address.
         region_code:
           type: string
           description: Region code of the sender.
@@ -57009,6 +56977,21 @@ components:
         address_line4:
           type: string
           description: The fourth line of the sender's street address. Usually only for the Brazilian market.
+    GetPackageDetailResponseDataShippingInfoList:
+      type: object
+      properties:
+        shipping_provider_name:
+          type: string
+          description: Package shipping provider name.
+        shipping_provider_id:
+          type: string
+          description: Package shipping provider ID.
+        tracking_number:
+          type: string
+          description: Package tracking number.
+        split_seller_note:
+          type: string
+          description: Seller remarks when shipping the order.
     GetPackageHandoverTimeSlotsResponse:
       type: object
       properties:
