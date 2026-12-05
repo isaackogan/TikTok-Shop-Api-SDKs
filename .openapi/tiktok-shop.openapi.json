@@ -8531,11 +8531,11 @@
         "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/check-creator-outreach-eligibility-202610"
       }
     },
-    "/affiliate_seller/202611/partner_campaigns": {
+    "/affiliate_seller/202612/partner_campaigns": {
       "get": {
         "operationId": "searchSellerPartnerCampaigns",
         "summary": "Search Seller Partner Campaigns",
-        "description": "Lists partner campaigns visible to the authorized shop. Use JOINED for Manage, NOT_JOINED for Discover, or CLOSED for Closed. An omitted category or UNSPECIFIED retains the existing default search behavior. Campaign type and online-status filters apply to the specified-category branch. Results do not provide a complete assessment of product or shop registration eligibility. Omit page_token for the first page and use next_page_token to continue, keeping filters and page_size unchanged. Only full pages within the first 10000 matching records are accessible; total_num remains the actual matching count. Optional fields vary by campaign type and query branch. Display text can contain user-authored content.",
+        "description": "Lists partner campaigns visible to the authorized shop. JOINED selects Manage, NOT_JOINED selects Discover, and CLOSED selects Closed. Omission or UNSPECIFIED uses the default campaign search; it does not default to JOINED. Campaign-type and online-status filters apply when a join-status category is specified. Results do not guarantee product or shop registration eligibility. Results are ordered by campaign creation time descending; the order of campaigns with identical creation times is not guaranteed. Only full pages within the first 10000 matching records are accessible; total_count includes matches outside that window. Omit page_token or send an empty string for the first page. For subsequent pages, pass next_page_token unchanged with the same authorized shop, page_size and filters. Tokens from the 202611 API version or another endpoint cannot be reused. An empty next_page_token means no further accessible page. Pagination is not a snapshot: concurrent changes can move records between pages, so a traversal may contain repeated or omitted records.",
         "tags": [
           "Affiliate seller"
         ],
@@ -8557,7 +8557,7 @@
             "name": "page_token",
             "in": "query",
             "required": false,
-            "description": "Omit or send an empty string for the first page. For the next page, pass next_page_token from the previous response unchanged. Keep page_size and all filters unchanged while paging; tokens do not provide a result snapshot.",
+            "description": "Omit page_token or send an empty string for the first page. For subsequent pages, pass next_page_token unchanged with the same authorized shop, page_size and filters. Tokens from the 202611 API version or another endpoint cannot be reused. An empty next_page_token means no further accessible page. Pagination is not a snapshot: concurrent changes can move records between pages, so a traversal may contain repeated or omitted records.",
             "schema": {
               "type": "string"
             }
@@ -8575,7 +8575,7 @@
             "name": "campaign_join_status_category",
             "in": "query",
             "required": false,
-            "description": "JOINED selects Manage, NOT_JOINED selects Discover, and CLOSED selects Closed. Omit or use UNSPECIFIED for the existing default search.",
+            "description": "Campaign participation category used to select the search view.",
             "schema": {
               "type": "string"
             }
@@ -8584,7 +8584,7 @@
             "name": "campaign_online_status",
             "in": "query",
             "required": false,
-            "description": "Filter upcoming or ongoing campaigns. Omit or use UNSPECIFIED for all online states. Applies when a join-status category is specified.",
+            "description": "Filter for the campaign's online lifecycle stage.",
             "schema": {
               "type": "string"
             }
@@ -8593,7 +8593,7 @@
             "name": "campaign_types",
             "in": "query",
             "required": false,
-            "description": "Campaign types to include. Omit or send an empty list to use AGENCY_INITIATED, SELLER_INITIATED and OPS_CAMPAIGN. Applies when a join-status category is specified. Send multiple values as a comma-separated query parameter.",
+            "description": "Campaign types to include. Omit or send an empty list to use AGENCY_INITIATED, SELLER_INITIATED and OPS_CAMPAIGN. Applies when a join-status category is specified. Repeat the campaign_types query parameter for each value, for example, campaign_types=AGENCY_INITIATED&campaign_types=SELLER_INITIATED.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -8606,7 +8606,7 @@
             "name": "search_type",
             "in": "query",
             "required": false,
-            "description": "Keyword matching mode. UNSPECIFIED or omission is allowed only without a keyword in the specified-category branch; the default search branch retains its name-search behavior.",
+            "description": "Campaign attribute to match against key_word.",
             "schema": {
               "type": "string"
             }
@@ -8623,12 +8623,52 @@
                 "example": {
                   "code": 0,
                   "data": {
-                    "campaign_details": [],
+                    "campaign_details": [
+                      {
+                        "affiliate_partner_id": "100001",
+                        "affiliate_partner_name": "Example Agency",
+                        "campaign_id": "7702356308406863629",
+                        "campaign_name": "Creator product collaboration",
+                        "campaign_statistics": {
+                          "applied_products_count": 1,
+                          "closed_products_count": 0,
+                          "declined_agency_count": 0,
+                          "joined_agency_count": 0,
+                          "ongoing_products_count": 0,
+                          "pending_products_count": 1,
+                          "rejected_products_count": 0
+                        },
+                        "commission_percentage": "15",
+                        "description": "Promote selected shop products with affiliate creators.",
+                        "end_time": "2026-12-31T23:59:59Z",
+                        "is_target_campaign": false,
+                        "partner_icon_uri": "",
+                        "registration_end_time": "2026-12-15T23:59:59Z",
+                        "registration_start_time": "2026-11-01T00:00:00Z",
+                        "start_time": "2026-12-01T00:00:00Z",
+                        "status": "ONLINE_REGISTRABLE",
+                        "type": "AGENCY_INITIATED"
+                      }
+                    ],
+                    "campaign_join_status_counts": [
+                      {
+                        "category": "JOINED",
+                        "count": 1
+                      },
+                      {
+                        "category": "NOT_JOINED",
+                        "count": 0
+                      },
+                      {
+                        "category": "CLOSED",
+                        "count": 0
+                      }
+                    ],
                     "next_page_token": "",
-                    "total_num": 0
+                    "total_count": 1
                   },
                   "message": "Success",
-                  "request_id": "202203070749000101890810281E8C70B7"
+                  "request_id": "2026120100000000000000000000000000"
                 }
               }
             }
@@ -8640,14 +8680,14 @@
           "Read Seller Affiliate Collaboration"
         ],
         "x-tts-error-codes": [],
-        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/search-seller-partner-campaigns-202611"
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/search-seller-partner-campaigns-202612"
       }
     },
-    "/affiliate_seller/202611/partner_campaigns/{campaign_id}": {
+    "/affiliate_seller/202612/partner_campaigns/{campaign_id}": {
       "get": {
         "operationId": "getSellerPartnerCampaignDetail",
         "summary": "Get Seller Partner Campaign Detail",
-        "description": "Returns the rules, registration period, campaign period, available statistics and applicable shop or agency summaries for a campaign visible to the authorized shop. can_register indicates the campaign registration-window state, not a guarantee of shop or product eligibility. is_registered reflects existing participation. Contact details and linked TikTok business accounts are not returned. Optional fields depend on campaign type and available data. Display text can contain user-authored content.",
+        "description": "Returns a campaign visible to the authorized shop. Optional statistics, seller settings, agency invitations and shop information depend on campaign type and visibility. can_register describes campaign-state eligibility only; shop and product eligibility are still checked on registration. The commission model in campaign_detail.version determines whether legacy creator and partner split percentages are required when registering products. Querying this API does not change the campaign state. Current campaign state. DRAFT is not published. Publishing a valid draft submits it: SUBMITTED denotes a submitted campaign that has not yet entered its active time window, not an approval-review result. During the active time window it is ONLINE_REGISTRABLE; after the registration deadline an applicable campaign is ONLINE_UNREGISTRABLE. Passing the campaign end time, or a permitted offline action, yields ENDED. A permitted delete action yields DELETED; draft deletion and offline actions remain subject to campaign restrictions. ENDED and DELETED do not automatically reopen. These query APIs do not publish, end or delete campaigns, and invalid management transitions are rejected by their respective management operations. Only campaign_detail.invited_agency_details is paginated. Omit page_token for the first page, then pass data.next_page_token unchanged until it is empty. Keep the campaign, authorized shop, shop region and effective page_size unchanged. Other campaign detail fields are returned on every request. Pagination is not a snapshot; concurrent changes can cause repeated or omitted agencies. Within each configured invitation group, agencies default to ascending agency ID order. An OPS_CAMPAIGN group with no resolved invited agencies returns joined agencies in registration-time descending order. Groups retain their campaign configuration order and share one page limit.",
         "tags": [
           "Affiliate seller"
         ],
@@ -8663,6 +8703,25 @@
           },
           {
             "$ref": "#/components/parameters/ShopCipher"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of agency records per page in campaign_detail.invited_agency_details. Defaults to 20 when omitted; valid values are 1 to 100. Other campaign detail fields are not paginated.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "description": "Omit or send an empty string for the first agency page. To continue, pass the previous response data.next_page_token unchanged with the same campaign_id, authorized shop, shop region and effective page_size. Tokens from other endpoints cannot be reused.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -8677,17 +8736,45 @@
                   "code": 0,
                   "data": {
                     "campaign_detail": {
+                      "affiliate_partner_name": "Example Agency",
                       "campaign_id": "7702356308406863629",
                       "campaign_name": "Creator product collaboration",
+                      "campaign_statistics": {
+                        "closed_products_count": 0,
+                        "currency": "USD",
+                        "currency_symbol": "$",
+                        "declined_agency_count": 0,
+                        "estimated_total_commission_amount": "10.00",
+                        "joined_agency_count": 0,
+                        "ongoing_products_count": 0,
+                        "paid_gmv": "10.00",
+                        "paid_order_count": 1000,
+                        "pending_products_count": 0,
+                        "rejected_products_count": 0,
+                        "sale_products_count": 1000,
+                        "settled_gmv": "10.00",
+                        "settled_order_count": 1000,
+                        "settled_total_commission_amount": "10.00",
+                        "statistics_update_time": "2026-12-01T00:00:00Z"
+                      },
                       "can_register": true,
-                      "commission_rate": 1500,
-                      "is_registered": false,
+                      "commission_percentage": "15",
+                      "description": "Promote selected shop products with affiliate creators.",
+                      "end_time": "2026-12-31T23:59:59Z",
+                      "is_registered": true,
+                      "is_target_campaign": false,
+                      "partner_icon_uri": "",
+                      "registration_end_time": "2026-12-15T23:59:59Z",
+                      "registration_start_time": "2026-11-01T00:00:00Z",
+                      "start_time": "2026-12-01T00:00:00Z",
                       "status": "ONLINE_REGISTRABLE",
-                      "type": "AGENCY_INITIATED"
-                    }
+                      "type": "AGENCY_INITIATED",
+                      "version": "MULTI_CREATOR_COMMISSION"
+                    },
+                    "next_page_token": ""
                   },
                   "message": "Success",
-                  "request_id": "202203070749000101890810281E8C70B7"
+                  "request_id": "2026120100000000000000000000000000"
                 }
               }
             }
@@ -8699,14 +8786,14 @@
           "Read Seller Affiliate Collaboration"
         ],
         "x-tts-error-codes": [],
-        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-seller-partner-campaign-detail-202611"
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-seller-partner-campaign-detail-202612"
       }
     },
-    "/affiliate_seller/202611/partner_campaigns/{campaign_id}/candidate_products": {
+    "/affiliate_seller/202612/partner_campaigns/{campaign_id}/candidate_products": {
       "get": {
         "operationId": "getSellerPartnerCampaignCandidateProducts",
         "summary": "Get Seller Partner Campaign Candidate Products",
-        "description": "Lists the authorized shop's live products as candidates for a partner campaign. is_under_governed and has_registered identify relevant restrictions; listing a product does not guarantee successful registration. Product prices and available Open Plan commission settings are included. Omit page_token for the first page; pass next_page_token for subsequent pages. page_size must be 20, 50 or 100. total_num is the total matching count. Optional properties may be absent when the corresponding data is unavailable.",
+        "description": "Lists the authorized shop's candidate products for the specified campaign. Results retain product availability and campaign registration checks; has_registered and is_governed describe the returned product state and do not replace submission-time validation. The default sort is product creation time descending. No fixed order is promised for equal creation times. A nonnumeric keyword with SEARCH_BY_PRODUCT_ID returns no matches. Omit page_token or send an empty string for the first page. For subsequent pages, pass next_page_token unchanged with the same authorized shop, page_size and filters. Tokens from the 202611 API version or another endpoint cannot be reused. An empty next_page_token means no further accessible page. Pagination is not a snapshot: concurrent changes can move records between pages, so a traversal may contain repeated or omitted records.",
         "tags": [
           "Affiliate seller"
         ],
@@ -8737,7 +8824,7 @@
             "name": "page_token",
             "in": "query",
             "required": false,
-            "description": "Omit or send an empty string for the first page. For the next page, pass next_page_token from the previous response unchanged. Keep page_size and all filters unchanged while paging; tokens do not provide a result snapshot.",
+            "description": "Omit page_token or send an empty string for the first page. For subsequent pages, pass next_page_token unchanged with the same authorized shop, page_size and filters. Tokens from the 202611 API version or another endpoint cannot be reused. An empty next_page_token means no further accessible page. Pagination is not a snapshot: concurrent changes can move records between pages, so a traversal may contain repeated or omitted records.",
             "schema": {
               "type": "string"
             }
@@ -8764,7 +8851,7 @@
             "name": "product_search_key",
             "in": "query",
             "required": true,
-            "description": "Keyword matching mode: SEARCH_BY_PRODUCT_NAME matches the product name; SEARCH_BY_PRODUCT_ID matches the product ID.",
+            "description": "Product attribute to match against key_word.",
             "schema": {
               "type": "string"
             }
@@ -8782,11 +8869,35 @@
                   "code": 0,
                   "data": {
                     "next_page_token": "",
-                    "product_detail": [],
-                    "total_num": 0
+                    "product_details": [
+                      {
+                        "has_registered": false,
+                        "image": {
+                          "height_pixels": 300,
+                          "thumb_uri": "",
+                          "thumbnail_urls": [],
+                          "uri": "",
+                          "urls": [],
+                          "width_pixels": 300
+                        },
+                        "is_governed": false,
+                        "open_plan_ads_commission_percentage": "15",
+                        "open_plan_commission_percentage": "15",
+                        "price_range": {
+                          "max_price": "10.00",
+                          "max_price_format": "",
+                          "min_price": "10.00",
+                          "min_price_format": "$10.00"
+                        },
+                        "product_id": "1732218641706554139",
+                        "product_name": "Cotton T-shirt",
+                        "product_quantity": 0
+                      }
+                    ],
+                    "total_count": 1
                   },
                   "message": "Success",
-                  "request_id": "202203070749000101890810281E8C70B7"
+                  "request_id": "2026120100000000000000000000000000"
                 }
               }
             }
@@ -8798,14 +8909,14 @@
           "Read Seller Affiliate Collaboration"
         ],
         "x-tts-error-codes": [],
-        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-seller-partner-campaign-candidate-products-202611"
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-seller-partner-campaign-candidate-products-202612"
       }
     },
-    "/affiliate_seller/202611/partner_campaigns/{campaign_id}/products": {
+    "/affiliate_seller/202612/partner_campaigns/{campaign_id}/products": {
       "get": {
         "operationId": "getSellerPartnerCampaignRegisteredProducts",
         "summary": "Get Seller Partner Campaign Registered Products",
-        "description": "Lists the authorized shop's product registrations for one partner campaign. product_status selects PENDING, ONGOING, REJECTED or CLOSED. Pending records await review; approved records become Ongoing; rejected records may permit resubmission when can_seller_re_register is true. Closed records are no longer active in the campaign. Omit page_token for the first page; pass next_page_token for subsequent pages. page_size must be 10, 20, 50 or 100. Rejection text is for human display and may be absent. Optional fields vary by status and available source data.",
+        "description": "Lists product registrations belonging to the authorized shop in one campaign. product_status selects PENDING, ONGOING, REJECTED or CLOSED; the corresponding counts are tab totals, not the size of this page. Results follow campaign product priority, then creation time descending, top-product priority and product ID ascending. The first PENDING page can use a freshness query ordered by registration time descending with a separate tie-breaker. The order can therefore differ between query paths; this API does not promise a fixed cross-page snapshot. A nonnumeric keyword with SEARCH_BY_PRODUCT_ID returns no matches. Omit page_token or send an empty string for the first page. For subsequent pages, pass next_page_token unchanged with the same authorized shop, page_size and filters. Tokens from the 202611 API version or another endpoint cannot be reused. Only the first 20000 matching registrations are accessible through pagination. total_count is not capped at 20000. An empty next_page_token means no further accessible page, including when the 20000-record limit is reached; it does not guarantee that all total_count registrations have been retrieved. Pagination is not a snapshot: concurrent changes can move records between pages, so a traversal may contain repeated or omitted records.",
         "tags": [
           "Affiliate seller"
         ],
@@ -8836,7 +8947,7 @@
             "name": "page_token",
             "in": "query",
             "required": false,
-            "description": "Omit or send an empty string for the first page. For the next page, pass next_page_token from the previous response unchanged. Keep page_size and all filters unchanged while paging; tokens do not provide a result snapshot.",
+            "description": "Omit page_token or send an empty string for the first page. For subsequent pages, pass next_page_token unchanged with the same authorized shop, page_size and filters. Tokens from the 202611 API version or another endpoint cannot be reused. Only the first 20000 matching registrations are accessible through pagination. total_count is not capped at 20000. An empty next_page_token means no further accessible page, including when the 20000-record limit is reached; it does not guarantee that all total_count registrations have been retrieved. Pagination is not a snapshot: concurrent changes can move records between pages, so a traversal may contain repeated or omitted records.",
             "schema": {
               "type": "string"
             }
@@ -8854,7 +8965,7 @@
             "name": "product_search_key",
             "in": "query",
             "required": true,
-            "description": "Keyword matching mode: SEARCH_BY_PRODUCT_NAME matches the product name; SEARCH_BY_PRODUCT_ID matches the product ID.",
+            "description": "Product attribute to match against key_word.",
             "schema": {
               "type": "string"
             }
@@ -8863,7 +8974,7 @@
             "name": "product_status",
             "in": "query",
             "required": true,
-            "description": "Campaign product registration status to query.",
+            "description": "Registration status used to filter the campaign's products.",
             "schema": {
               "type": "string"
             }
@@ -8880,12 +8991,45 @@
                 "example": {
                   "code": 0,
                   "data": {
+                    "closed_count": 0,
                     "next_page_token": "",
-                    "product_details": [],
-                    "total_num": 0
+                    "ongoing_count": 0,
+                    "pending_count": 1,
+                    "product_details": [
+                      {
+                        "has_removed": false,
+                        "image": {
+                          "height_pixels": 300,
+                          "thumb_uri": "",
+                          "thumbnail_urls": [],
+                          "uri": "",
+                          "urls": [],
+                          "width_pixels": 300
+                        },
+                        "is_governed": false,
+                        "is_new": false,
+                        "open_plan_ads_commission_percentage": "15",
+                        "open_plan_commission_percentage": "15",
+                        "price_range": {
+                          "max_price": "10.00",
+                          "max_price_format": "",
+                          "min_price": "10.00",
+                          "min_price_format": "$10.00"
+                        },
+                        "product_id": "1732218641706554139",
+                        "product_name": "Cotton T-shirt",
+                        "product_quantity": 0,
+                        "product_status": "PENDING",
+                        "sample_quota": 0,
+                        "total_ads_commission_percentage": "15",
+                        "total_commission_percentage": "15"
+                      }
+                    ],
+                    "rejected_count": 0,
+                    "total_count": 1
                   },
                   "message": "Success",
-                  "request_id": "202203070749000101890810281E8C70B7"
+                  "request_id": "2026120100000000000000000000000000"
                 }
               }
             }
@@ -8897,12 +9041,12 @@
           "Read Seller Affiliate Collaboration"
         ],
         "x-tts-error-codes": [],
-        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-seller-partner-campaign-registered-products-202611"
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-seller-partner-campaign-registered-products-202612"
       },
       "post": {
         "operationId": "registerSellerPartnerCampaignProducts",
         "summary": "Register Seller Partner Campaign Products",
-        "description": "Submits 1 to 200 products belonging to the authorized shop to one partner campaign. The campaign registration window, shop eligibility, product ownership and applicable commission rules are checked. Commission values use percentage multiplied by 100: 1500 means 15%. Provide an authorized contact entry of type EMAIL; type WHATSAPP also requires region_code. Other contact types are not supported. The same sample_quota applies to each submitted product. Ads-commission map keys must occur in product_ids. A successful response has data: {}; it does not return per-product results. Query registered products to inspect resulting status. No idempotency-key guarantee is provided; check the registration records before retrying an ambiguous submission.",
+        "description": "Submits 1 to 200 products belonging to the authorized shop to one partner campaign. Campaign registration windows, shop eligibility, product ownership, samples and commission rules remain applicable. All *_commission_percentage values are decimal percentage strings: \"15\" means 15%. Provide an authorized EMAIL contact; WHATSAPP is optional and requires a supported country_code and calling_code pair. The same sample_quota applies to each submitted product. product_ads_commissions can cover a subset of product_ids; omitted products have no Shop Ads commission supplied by this request. Successful processing returns data: {} and does not return individual product results. Among the documented campaign types, this endpoint supports AGENCY_INITIATED and OPS_CAMPAIGN. New submissions for these types enter PENDING; approval changes them to ONGOING and rejection changes them to REJECTED. For AGENCY_INITIATED campaigns, REJECTED registrations that permit resubmission and CLOSED registrations can be submitted again, subject to current campaign rules; accepted resubmissions return to PENDING. OPS_CAMPAIGN rejects products with an existing registration. Query registered products to inspect resulting status. This API submits registrations and does not provide a commission-edit operation. No idempotency-key guarantee is provided. A failure response can follow partial registration writes; this response does not identify individual product outcomes. After a failure or ambiguous result, query all registration statuses for the same campaign, authorized shop and submitted product IDs before deciding the next action. Do not automatically replay the whole batch; an empty query result is not proof that nothing was written. When a registration submission has been attempted but an internal or downstream failure leaves its outcome uncertain, the error message keeps its public error prefix and adds guidance to check existing registrations. Failures detected before submission and explicit business rejections retain their original reasons. The response remains an overall error with the original error code; it does not identify which products succeeded or failed. If the outcome remains unclear after checking registration statuses, contact support with the request_id.",
         "tags": [
           "Affiliate seller"
         ],
@@ -8928,22 +9072,25 @@
                 "$ref": "#/components/schemas/RegisterSellerPartnerCampaignProductsRequest"
               },
               "example": {
-                "campaign_contact_info": [
+                "campaign_contacts": [
                   {
                     "type": "EMAIL",
                     "value": "seller@example.com"
                   }
                 ],
-                "creator_commission_rate": 900,
-                "partner_commission_rate": 600,
-                "product_ads_commission_rate": {
-                  "1732218641706554139": 500
-                },
+                "creator_commission_percentage": "9",
+                "partner_commission_percentage": "6",
+                "product_ads_commissions": [
+                  {
+                    "commission_percentage": "5",
+                    "product_id": "1732218641706554139"
+                  }
+                ],
                 "product_ids": [
                   "1732218641706554139"
                 ],
                 "sample_quota": 1,
-                "total_commission_rate": 1500
+                "total_commission_percentage": "15"
               }
             }
           }
@@ -8960,7 +9107,7 @@
                   "code": 0,
                   "data": {},
                   "message": "Success",
-                  "request_id": "202203070749000101890810281E8C70B7"
+                  "request_id": "2026120100000000000000000000000000"
                 }
               }
             }
@@ -8972,7 +9119,7 @@
           "Manage Seller Affiliate Collaboration"
         ],
         "x-tts-error-codes": [],
-        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/register-seller-partner-campaign-products-202611"
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/register-seller-partner-campaign-products-202612"
       }
     },
     "/affiliate_seller/202612/refundable_sample_applications/search": {
@@ -11423,396 +11570,6 @@
           }
         ],
         "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-shop-video-performance-list-202605"
-      }
-    },
-    "/analytics/202606/shop_performances/metrics": {
-      "get": {
-        "operationId": "getSPSMetrics",
-        "summary": "Get SPS Metrics",
-        "description": "Returns SPS metric details and benchmark thresholds for the authorized shop. \nShop Performance Score (SPS) reflects a shop’s performance across key operational and service metrics on TikTok Shop. By integrating the read-only SPS APIs, ISVs can retrieve a shop’s score, tier, benefits, and metric benchmarks, diagnose performance gaps, and drill down to the products, logistics providers, aftersales types, orders, or chats associated with specific issues. This enables ISVs to embed actionable performance insights into their solutions, helping merchants identify problem areas faster and take targeted actions to improve shop performance. Available only for US-region shops.\nUse case guide: [Click here](https://partner.tiktokshop.com/docv2/page/ph0ccose)",
-        "tags": [
-          "Analytics"
-        ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/ShopCipher"
-          },
-          {
-            "name": "locale",
-            "in": "query",
-            "required": false,
-            "description": "BCP 47 locale code used to localize response text. If omitted, the default locale is resolved from the request context.",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetSPSMetricsResponse"
-                },
-                "example": {
-                  "code": 0,
-                  "data": {
-                    "metrics": [
-                      {
-                        "benchmarks": {
-                          "excellent_threshold": "0.02",
-                          "poor_threshold": "0.08"
-                        },
-                        "dimension": "Product satisfaction",
-                        "evaluate_duration_days": 30,
-                        "end_evaluation_time": 1761264000,
-                        "start_evaluation_time": 1758672000,
-                        "metric_code": "NRR",
-                        "metric_name": "60-day negative review rate",
-                        "score": "4.7",
-                        "status": "EXCELLENT",
-                        "status_text": "Excellent",
-                        "value": "0.97",
-                        "value_unit": "PERCENT",
-                        "top_reason_text": "Top opportunity"
-                      }
-                    ]
-                  },
-                  "message": "Success",
-                  "request_id": "202203070749000101890810281E8C70B7"
-                }
-              }
-            }
-          }
-        },
-        "x-tts-requires-shop-cipher": true,
-        "x-tts-scenario": 1,
-        "x-tts-scopes": [
-          "Account Health",
-          "TikTok Shop Analytics"
-        ],
-        "x-tts-error-codes": [],
-        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-sps-metrics-202606"
-      }
-    },
-    "/analytics/202606/shop_performances/metrics/{metric_code}/diagnosis": {
-      "get": {
-        "operationId": "getSPSMetricDiagnosis",
-        "summary": "Get SPS Metric Diagnosis",
-        "description": "Returns diagnosis details for a single SPS metric, including benchmark thresholds, trends, calculation details, and distribution details. \nShop Performance Score (SPS) reflects a shop’s performance across key operational and service metrics on TikTok Shop. By integrating the read-only SPS APIs, ISVs can retrieve a shop’s score, tier, benefits, and metric benchmarks, diagnose performance gaps, and drill down to the products, logistics providers, aftersales types, orders, or chats associated with specific issues. This enables ISVs to embed actionable performance insights into their solutions, helping merchants identify problem areas faster and take targeted actions to improve shop performance. Available only for US-region shops.\nUse case guide: [Click here](https://partner.tiktokshop.com/docv2/page/ph0ccose)",
-        "tags": [
-          "Analytics"
-        ],
-        "parameters": [
-          {
-            "name": "metric_code",
-            "in": "path",
-            "required": true,
-            "description": "Metric code. Possible values: NRR, NBFR, SFCR, OTDR, AHT, and IM_DSAT.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "$ref": "#/components/parameters/ShopCipher"
-          },
-          {
-            "name": "locale",
-            "in": "query",
-            "required": false,
-            "description": "BCP 47 locale code used to localize response text. If omitted, the default locale is resolved from the request context.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "trend_duration_days",
-            "in": "query",
-            "required": false,
-            "description": "Number of days to look back for metric trend data. The value must be from 1 to 90. Default: 30.",
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetSPSMetricDiagnosisResponse"
-                }
-              }
-            }
-          }
-        },
-        "x-tts-requires-shop-cipher": true,
-        "x-tts-scenario": 1,
-        "x-tts-scopes": [
-          "Account Health",
-          "TikTok Shop Analytics"
-        ],
-        "x-tts-error-codes": [],
-        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-sps-metric-diagnosis-202606"
-      }
-    },
-    "/analytics/202606/shop_performances/metrics/{metric_code}/problem_details": {
-      "get": {
-        "operationId": "getSPSMetricProblemDetails",
-        "summary": "Get SPS Metric Problem Details",
-        "description": "Returns problem order or chat details for a selected SPS metric. \nShop Performance Score (SPS) reflects a shop’s performance across key operational and service metrics on TikTok Shop. By integrating the read-only SPS APIs, ISVs can retrieve a shop’s score, tier, benefits, and metric benchmarks, diagnose performance gaps, and drill down to the products, logistics providers, aftersales types, orders, or chats associated with specific issues. This enables ISVs to embed actionable performance insights into their solutions, helping merchants identify problem areas faster and take targeted actions to improve shop performance. Available only for US-region shops.\nUse case guide: [Click here](https://partner.tiktokshop.com/docv2/page/ph0ccose)",
-        "tags": [
-          "Analytics"
-        ],
-        "parameters": [
-          {
-            "name": "metric_code",
-            "in": "path",
-            "required": true,
-            "description": "Metric code. Possible values: NRR, NBFR, SFCR, OTDR, AHT, and IM_DSAT.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "$ref": "#/components/parameters/ShopCipher"
-          },
-          {
-            "name": "locale",
-            "in": "query",
-            "required": false,
-            "description": "BCP 47 locale code used to localize response text. If omitted, the default locale is resolved from the request context.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "page_token",
-            "in": "query",
-            "required": false,
-            "description": "For the first page, leave this parameter empty. For later pages, pass the opaque `next_page_token` returned by the previous response unchanged and use the same `page_size`.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "page_size",
-            "in": "query",
-            "required": false,
-            "description": "The number of results to return per page. Minimum value is 1. Default value is 10. Maximum value is 50.",
-            "schema": {
-              "type": "integer",
-              "format": "int64",
-              "minimum": 1,
-              "maximum": 50
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetSPSMetricProblemDetailsResponse"
-                },
-                "example": {
-                  "code": 0,
-                  "data": {
-                    "aht_problem_order_items": [
-                      {
-                        "aftersales_type_name": "Only Return",
-                        "approve_duration_hours": "12.5",
-                        "inspect_duration_hours": "30.0",
-                        "order_id": "576461413038785752",
-                        "return_order_id": "576461413038785753",
-                        "review_count": 2,
-                        "total_handle_duration_hours": "42.5"
-                      }
-                    ],
-                    "im_dsat_chat_items": [
-                      {
-                        "chat_duration_hours": "1.5",
-                        "chat_record_id": "745961413038785752",
-                        "customer_name": "J*** D***",
-                        "customer_rating": 2,
-                        "first_reply_time": 1761264060,
-                        "rating_reasons": [
-                          "other"
-                        ],
-                        "service_agent": "Agent A"
-                      }
-                    ],
-                    "metric_code": "NRR",
-                    "nbfr_problem_order_items": [
-                      {
-                        "deliver_time": 1761523200,
-                        "order_create_time": 1761264000,
-                        "order_id": "576461413038785752",
-                        "product_id": "1729592969712207010",
-                        "product_name": "Cotton T-Shirt",
-                        "return_refund_reason": "Wrong size",
-                        "sku_id": "1729592969712207013"
-                      }
-                    ],
-                    "next_page_token": "2",
-                    "nrr_problem_order_items": [
-                      {
-                        "deliver_time": 1761523200,
-                        "order_create_time": 1761264000,
-                        "order_id": "576461413038785752",
-                        "product_id": "1729592969712207008",
-                        "product_name": "Wireless Headphones",
-                        "sku_id": "1729592969712207012",
-                        "user_review_rating": 2
-                      }
-                    ],
-                    "otdr_problem_order_items": [
-                      {
-                        "actual_deliver_time": 1761609600,
-                        "expect_deliver_time": 1761523200,
-                        "order_id": "576461413038785752",
-                        "product_name": "Wireless Headphones",
-                        "sku_id": "1729592969712207014"
-                      }
-                    ],
-                    "sfcr_problem_order_items": [
-                      {
-                        "cancellation_reasons": [
-                          "Defective item"
-                        ],
-                        "order_create_time": 1761264000,
-                        "order_id": "576461413038785752",
-                        "product_id": "1729592969712207011",
-                        "product_name": "Smart Watch",
-                        "sku_id": "1729592969712207014"
-                      }
-                    ],
-                    "total_count": 200
-                  },
-                  "message": "Success",
-                  "request_id": "202203070749000101890810281E8C70B7"
-                }
-              }
-            }
-          }
-        },
-        "x-tts-requires-shop-cipher": true,
-        "x-tts-scenario": 1,
-        "x-tts-scopes": [
-          "Account Health",
-          "TikTok Shop Analytics"
-        ],
-        "x-tts-error-codes": [],
-        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-sps-metric-problem-details-202606"
-      }
-    },
-    "/analytics/202606/shop_performances/metrics/{metric_code}/top_items": {
-      "get": {
-        "operationId": "getSPSMetricTopItems",
-        "summary": "Get SPS Metric Top Items",
-        "description": "Returns the top products for NRR, NBFR, or AHT, or the top logistics providers for OTDR.\nShop Performance Score (SPS) reflects a shop’s performance across key operational and service metrics on TikTok Shop. By integrating the read-only SPS APIs, ISVs can retrieve a shop’s score, tier, benefits, and metric benchmarks, diagnose performance gaps, and drill down to the products, logistics providers, aftersales types, orders, or chats associated with specific issues. This enables ISVs to embed actionable performance insights into their solutions, helping merchants identify problem areas faster and take targeted actions to improve shop performance. Available only for US-region shops.\nUse case guide: [Click here](https://partner.tiktokshop.com/docv2/page/ph0ccose)",
-        "tags": [
-          "Analytics"
-        ],
-        "parameters": [
-          {
-            "name": "metric_code",
-            "in": "path",
-            "required": true,
-            "description": "Metric code that selects the returned top-items list:\n- NRR: products with negative reviews (`nrr_top_product_items`).\n- NBFR: products with returns or refunds (`nbfr_top_product_items`).\n- OTDR: logistics providers and their on-time delivery performance (`otdr_logistics_items`).\n- AHT: products and their aftersales handling details (`aht_aftersales_type_items`).",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "$ref": "#/components/parameters/ShopCipher"
-          },
-          {
-            "name": "locale",
-            "in": "query",
-            "required": false,
-            "description": "BCP 47 locale code used to localize response text. If omitted, the default locale is resolved from the request context.",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetSPSMetricTopItemsResponse"
-                },
-                "example": {
-                  "code": 0,
-                  "data": {
-                    "aht_aftersales_type_items": [
-                      {
-                        "handle_duration_hours": "18.5",
-                        "product_id": "1729592969712207011",
-                        "product_name": "Smart Watch",
-                        "return_order_count": 30,
-                        "top_aftersales_type_name": "Only Refund",
-                        "top_type_order_count": 20,
-                        "image_url": "https://example.com/product.jpg"
-                      }
-                    ],
-                    "metric_code": "NRR",
-                    "nbfr_top_product_items": [
-                      {
-                        "product_id": "1729592969712207010",
-                        "product_name": "Cotton T-Shirt",
-                        "return_order_count": 8,
-                        "top_reason_order_count": 5,
-                        "top_return_reasons": [
-                          "Item doesn't match description"
-                        ],
-                        "image_url": "https://example.com/product.jpg"
-                      }
-                    ],
-                    "nrr_top_product_items": [
-                      {
-                        "delivered_order_count": 300,
-                        "image_url": "https://example.com/product.jpg",
-                        "negative_order_count": 12,
-                        "product_id": "1729592969712207008",
-                        "product_name": "Wireless Headphones",
-                        "top_review_reasons": [
-                          "Item doesn't match description"
-                        ]
-                      }
-                    ],
-                    "otdr_logistics_items": [
-                      {
-                        "delivered_order_count": 1000,
-                        "logistics_provider": "TikTok Shipping",
-                        "on_time_deliver_order_count": 947,
-                        "on_time_deliver_rate": "0.947"
-                      }
-                    ],
-                    "total_count": 120
-                  },
-                  "message": "Success",
-                  "request_id": "202203070749000101890810281E8C70B7"
-                }
-              }
-            }
-          }
-        },
-        "x-tts-requires-shop-cipher": true,
-        "x-tts-scenario": 1,
-        "x-tts-scopes": [
-          "Account Health",
-          "TikTok Shop Analytics"
-        ],
-        "x-tts-error-codes": [],
-        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-sps-metric-top-items-202606"
       }
     },
     "/analytics/202609/shop/performance": {
@@ -14535,78 +14292,6 @@
         "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-sps-benefits-202610"
       }
     },
-    "/analytics/202610/shop_performances/overview": {
-      "get": {
-        "operationId": "getSPSOverview",
-        "summary": "Get SPS Overview",
-        "description": "Returns the SPS overview for the authorized shop, including the score, tier and dimensions. \nShop Performance Score (SPS) reflects a shop’s performance across key operational and service metrics on TikTok Shop. By integrating the read-only SPS APIs, ISVs can retrieve a shop’s score, tier, benefits, and metric benchmarks, diagnose performance gaps, and drill down to the products, logistics providers, aftersales types, orders, or chats associated with specific issues. This enables ISVs to embed actionable performance insights into their solutions, helping merchants identify problem areas faster and take targeted actions to improve shop performance. Available only for US-region shops.\nUse case guide: [Click here](https://partner.tiktokshop.com/docv2/page/ph0ccose)",
-        "tags": [
-          "Analytics"
-        ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/ShopCipher"
-          },
-          {
-            "name": "locale",
-            "in": "query",
-            "required": false,
-            "description": "BCP 47 locale code used to localize response text. If omitted, the default locale is resolved from the request context.",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetSPSOverviewResponse"
-                },
-                "example": {
-                  "code": 0,
-                  "data": {
-                    "dimensions": [
-                      {
-                        "name": "Product satisfaction",
-                        "score": "4.8",
-                        "status": "EXCELLENT",
-                        "status_text": "Excellent",
-                        "weight": "70"
-                      }
-                    ],
-                    "evaluate_duration_days": 90,
-                    "end_evaluation_time": 1782518400,
-                    "start_evaluation_time": 1774828800,
-                    "peer_percentile": "86.5",
-                    "primary_category": {
-                      "category_id": "601450",
-                      "category_name": "Home Supplies"
-                    },
-                    "sps_score": "4.6",
-                    "sps_tier": "GOOD",
-                    "sps_tier_text": "Excellent",
-                    "update_time": 1761264000
-                  },
-                  "message": "Success",
-                  "request_id": "202203070749000101890810281E8C70B7"
-                }
-              }
-            }
-          }
-        },
-        "x-tts-requires-shop-cipher": true,
-        "x-tts-scenario": 1,
-        "x-tts-scopes": [
-          "Account Health",
-          "TikTok Shop Analytics"
-        ],
-        "x-tts-error-codes": [],
-        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-sps-overview-202610"
-      }
-    },
     "/analytics/202611/ai_report/campaigns": {
       "get": {
         "operationId": "getAIReportCampaignPeriods",
@@ -15485,6 +15170,534 @@
         ],
         "x-tts-error-codes": [],
         "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-product-score-trend-202611"
+      }
+    },
+    "/analytics/202611/shop_performances/metrics": {
+      "get": {
+        "operationId": "getSPSMetrics",
+        "summary": "Get SPS Metrics",
+        "description": "Returns the available SPS metrics for the authorized US shop, including values, units, scores, evaluation periods, calculation details, and benchmarks. For US SPS v7 and later, the supported set is SFCR, DispatchTime, TransitTime, AHT, and IM_DSAT; NRR, NBFR, and OTDR are omitted. Only metrics present in the available score data are returned. Earlier scoring versions may return a different set. Values and benchmarks use percentages from 0 to 100 or durations in hours according to value_unit. Available only for US-region shops. Use case guide: https://partner.tiktokshop.com/docv2/page/ph0ccose",
+        "tags": [
+          "Analytics"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ShopCipher"
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "description": "BCP 47 language tag for localized text, for example en-US or zh-CN. If omitted, the default locale is resolved from the request context. Display column titles use English unless a Chinese locale is requested.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSPSMetricsResponse"
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "metrics": [
+                      {
+                        "benchmarks": {
+                          "excellent_threshold": "2",
+                          "poor_threshold": "8"
+                        },
+                        "calculation_rule": {
+                          "denominator_label": "Eligible orders",
+                          "denominator_value": "1000",
+                          "numerator_label": "Seller-fault cancelled orders",
+                          "numerator_value": "12"
+                        },
+                        "dimension": "Fulfillment and logistics",
+                        "end_evaluation_time": "2026-10-31T23:59:59Z",
+                        "evaluation_duration_days": 30,
+                        "metric_code": "SFCR",
+                        "metric_name": "Seller-fault cancellation rate",
+                        "score": "4.7",
+                        "start_evaluation_time": "2026-10-02T00:00:00Z",
+                        "status": "EXCELLENT",
+                        "status_text": "Excellent",
+                        "top_reason_text": "Top opportunity",
+                        "value": "1.2",
+                        "value_unit": "PERCENT"
+                      }
+                    ]
+                  },
+                  "message": "Success",
+                  "request_id": "202203070749000101890810281E8C70B7"
+                }
+              }
+            }
+          }
+        },
+        "x-tts-requires-shop-cipher": true,
+        "x-tts-scenario": 1,
+        "x-tts-scopes": [
+          "Account Health",
+          "TikTok Shop Analytics"
+        ],
+        "x-tts-error-codes": [],
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-sps-metrics-202611"
+      }
+    },
+    "/analytics/202611/shop_performances/metrics/{metric_code}/diagnosis": {
+      "get": {
+        "operationId": "getSPSMetricDiagnosis",
+        "summary": "Get SPS Metric Diagnosis",
+        "description": "Returns the diagnosis of one US SPS metric, including its evaluation period, calculation details, benchmarks, trend, distribution, and localized insights. trend_duration_days defaults to 30 and accepts 1 to 90 days; it controls the metric trend lookback. The evaluation period is returned separately in evaluation_duration_days. Available only for US-region shops. Use case guide: https://partner.tiktokshop.com/docv2/page/ph0ccose For US SPS v7 and later, the supported metrics with data are SFCR, DispatchTime, TransitTime, AHT, and IM_DSAT. NRR, NBFR, and OTDR remain accepted for backward compatibility and return code 0 with data {} for these scoring versions. Calling OTDR is not recommended. A recognized metric unavailable in the shop scoring version returns the same successful empty diagnosis; earlier scoring versions retain their existing metric data behavior.",
+        "tags": [
+          "Analytics"
+        ],
+        "parameters": [
+          {
+            "name": "metric_code",
+            "in": "path",
+            "required": true,
+            "description": "SPS metric code: NRR = negative review rate; NBFR = non-buyer-fault return/refund rate; SFCR = seller-fault cancellation rate; DispatchTime = average dispatch duration; TransitTime = average transit duration; AHT = aftersales handling duration; IM_DSAT = chat dissatisfaction rate; OTDR = on-time delivery rate. Codes are case-sensitive. For US SPS v7 and later, data is available for SFCR, DispatchTime, TransitTime, AHT, and IM_DSAT. NRR, NBFR, and OTDR are accepted for backward compatibility and return a successful empty result. Calling OTDR is not recommended. Earlier scoring versions retain their existing metric data behavior.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ShopCipher"
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "description": "BCP 47 language tag for localized text, for example en-US or zh-CN. If omitted, the default locale is resolved from the request context. Display column titles use English unless a Chinese locale is requested.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "trend_duration_days",
+            "in": "query",
+            "required": false,
+            "description": "Metric trend lookback duration in days. Defaults to 30; valid range is 1 to 90.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSPSMetricDiagnosisResponse"
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "analyses": [],
+                    "benchmarks": {
+                      "excellent_threshold": "2",
+                      "poor_threshold": "8"
+                    },
+                    "calculation_rule": {
+                      "denominator_label": "Eligible orders",
+                      "denominator_value": "1000",
+                      "numerator_label": "Seller-fault cancelled orders",
+                      "numerator_value": "12"
+                    },
+                    "dimension": "Fulfillment and logistics",
+                    "distribution_details": [],
+                    "end_evaluation_time": "2026-10-31T23:59:59Z",
+                    "evaluation_duration_days": 30,
+                    "metric_code": "SFCR",
+                    "score": "4.7",
+                    "start_evaluation_time": "2026-10-02T00:00:00Z",
+                    "status": "EXCELLENT",
+                    "status_text": "Excellent",
+                    "trend": {
+                      "data_points": [
+                        {
+                          "record_date": "2026-11-21",
+                          "value": "1.1"
+                        }
+                      ]
+                    },
+                    "value": "1.2",
+                    "value_unit": "PERCENT"
+                  },
+                  "message": "Success",
+                  "request_id": "202203070749000101890810281E8C70B7"
+                }
+              }
+            }
+          }
+        },
+        "x-tts-requires-shop-cipher": true,
+        "x-tts-scenario": 1,
+        "x-tts-scopes": [
+          "Account Health",
+          "TikTok Shop Analytics"
+        ],
+        "x-tts-error-codes": [],
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-sps-metric-diagnosis-202611"
+      }
+    },
+    "/analytics/202611/shop_performances/metrics/{metric_code}/problem_details": {
+      "get": {
+        "operationId": "getSPSMetricProblemDetails",
+        "summary": "Get SPS Metric Problem Details",
+        "description": "Returns a page of problem orders or chats for a US SPS metric, including DispatchTime and TransitTime. Default order for NRR, NBFR, SFCR, and AHT is order_id ascending; for IM_DSAT it is chat_record_id ascending; for DispatchTime it is dispatch_duration_hours descending; for TransitTime it is transit_duration_hours descending. page_size defaults to 10 and accepts 1 to 50. Omit page_token for the first page; it is a one-based decimal page number string. For subsequent pages, pass next_page_token unchanged and keep metric_code and page_size unchanged. Results may change when the underlying diagnosis data refreshes. Render the generic table using header_key and headers order, including unfamiliar columns. Available only for US-region shops. Use case guide: https://partner.tiktokshop.com/docv2/page/ph0ccose For US SPS v7 and later, the supported metrics with data are SFCR, DispatchTime, TransitTime, AHT, and IM_DSAT. NRR, NBFR, and OTDR remain accepted for backward compatibility and return code 0, total_count 0, an empty next_page_token, and empty table headers and rows for these scoring versions. Calling OTDR is not recommended. Other recognized metrics unavailable in the shop scoring version return the same successful empty collection; earlier scoring versions retain their existing data behavior.",
+        "tags": [
+          "Analytics"
+        ],
+        "parameters": [
+          {
+            "name": "metric_code",
+            "in": "path",
+            "required": true,
+            "description": "SPS metric code: NRR = negative review rate; NBFR = non-buyer-fault return/refund rate; SFCR = seller-fault cancellation rate; DispatchTime = average dispatch duration; TransitTime = average transit duration; AHT = aftersales handling duration; IM_DSAT = chat dissatisfaction rate; OTDR = on-time delivery rate. Codes are case-sensitive. For US SPS v7 and later, data is available for SFCR, DispatchTime, TransitTime, AHT, and IM_DSAT. NRR, NBFR, and OTDR are accepted for backward compatibility and return a successful empty result. Calling OTDR is not recommended. Earlier scoring versions retain their existing metric data behavior.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ShopCipher"
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "description": "BCP 47 language tag for localized text, for example en-US or zh-CN. If omitted, the default locale is resolved from the request context. Display column titles use English unless a Chinese locale is requested.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of records in one page. Defaults to 10; valid range is 1 to 50.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "description": "One-based decimal page number string. Omit it or pass \"\" for the first page. For subsequent pages, pass next_page_token unchanged. Non-digit, zero, out-of-range page numbers, and offsets beyond int32 range are rejected.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSPSMetricProblemDetailsResponse"
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "metric_code": "DispatchTime",
+                    "next_page_token": "",
+                    "table": {
+                      "headers": [
+                        {
+                          "header_key": "order_id",
+                          "header_value": "Order ID"
+                        },
+                        {
+                          "header_key": "product_name",
+                          "header_value": "Product name"
+                        },
+                        {
+                          "header_key": "sku_id",
+                          "header_value": "SKU ID"
+                        },
+                        {
+                          "header_key": "image_url",
+                          "header_value": "Product image URL"
+                        },
+                        {
+                          "header_key": "fulfillment_method",
+                          "header_value": "Fulfillment method"
+                        },
+                        {
+                          "header_key": "warehouse",
+                          "header_value": "Warehouse"
+                        },
+                        {
+                          "header_key": "tracking_numbers",
+                          "header_value": "Tracking numbers"
+                        },
+                        {
+                          "header_key": "shipping_location",
+                          "header_value": "Shipping location"
+                        },
+                        {
+                          "header_key": "stocking_time",
+                          "header_value": "Stocking start time (UTC)"
+                        },
+                        {
+                          "header_key": "pickup_time",
+                          "header_value": "Pickup time (UTC)"
+                        },
+                        {
+                          "header_key": "dispatch_duration_hours",
+                          "header_value": "Dispatch duration (hours)"
+                        },
+                        {
+                          "header_key": "dispatch_time_threshold_hours",
+                          "header_value": "Dispatch time threshold for score 3.5 (hours)"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          {
+                            "header_key": "order_id",
+                            "value": "576461413038785752"
+                          },
+                          {
+                            "header_key": "product_name",
+                            "value": "Sample product"
+                          },
+                          {
+                            "header_key": "sku_id",
+                            "value": "1729582376385218766"
+                          },
+                          {
+                            "header_key": "image_url",
+                            "value": "https://example.com/product.png"
+                          },
+                          {
+                            "header_key": "fulfillment_method",
+                            "value": "Seller shipping"
+                          },
+                          {
+                            "header_key": "warehouse",
+                            "value": "Sample warehouse"
+                          },
+                          {
+                            "header_key": "tracking_numbers",
+                            "value": "SAMPLE123"
+                          },
+                          {
+                            "header_key": "shipping_location",
+                            "value": "Sample shipping region"
+                          },
+                          {
+                            "header_key": "stocking_time",
+                            "value": "2026-11-21T08:00:00Z"
+                          },
+                          {
+                            "header_key": "pickup_time",
+                            "value": "2026-11-22T10:00:00Z"
+                          },
+                          {
+                            "header_key": "dispatch_duration_hours",
+                            "value": "26"
+                          },
+                          {
+                            "header_key": "dispatch_time_threshold_hours",
+                            "value": "24"
+                          }
+                        ]
+                      ]
+                    },
+                    "total_count": 1
+                  },
+                  "message": "Success",
+                  "request_id": "202203070749000101890810281E8C70B7"
+                }
+              }
+            }
+          }
+        },
+        "x-tts-requires-shop-cipher": true,
+        "x-tts-scenario": 1,
+        "x-tts-scopes": [
+          "Account Health",
+          "TikTok Shop Analytics"
+        ],
+        "x-tts-error-codes": [],
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-sps-metric-problem-details-202611"
+      }
+    },
+    "/analytics/202611/shop_performances/metrics/{metric_code}/top_items": {
+      "get": {
+        "operationId": "getSPSMetricTopItems",
+        "summary": "Get SPS Metric Top Items",
+        "description": "Returns the available top-item collection for a US shop metric. For SPS v7 and later, AHT returns top products and their aftersales handling details. SFCR, DispatchTime, TransitTime, and IM_DSAT return a successful empty collection with total_count 0, an empty next_page_token, and empty table headers and rows. NRR, NBFR, and OTDR remain accepted for backward compatibility and return the same successful empty collection on US SPS v7 and later. Calling OTDR is not recommended. Other recognized metrics unavailable in the shop scoring version also return a successful empty collection; earlier scoring versions retain their existing metric data behavior. For collections with records, default order is diagnostic rank ascending, with the highest-priority products first; unranked records retain source order after ranked records. Ranking is not exposed as a separate table column. The result covers the available top diagnosis collection, rather than every product in the shop. page_size defaults to 10 and accepts 1 to 50. Omit page_token for the first page; it is a one-based decimal page number string. For subsequent pages, pass next_page_token unchanged and keep metric_code and page_size unchanged. Results may change when the underlying diagnosis data refreshes. Render the generic table using header_key and headers order, including unfamiliar columns. Available only for US-region shops. Use case guide: https://partner.tiktokshop.com/docv2/page/ph0ccose",
+        "tags": [
+          "Analytics"
+        ],
+        "parameters": [
+          {
+            "name": "metric_code",
+            "in": "path",
+            "required": true,
+            "description": "SPS metric code: NRR = negative review rate; NBFR = non-buyer-fault return/refund rate; SFCR = seller-fault cancellation rate; DispatchTime = average dispatch duration; TransitTime = average transit duration; AHT = aftersales handling duration; IM_DSAT = chat dissatisfaction rate; OTDR = on-time delivery rate. Codes are case-sensitive. For US SPS v7 and later, AHT returns top-item records; SFCR, DispatchTime, TransitTime, and IM_DSAT return successful empty collections. NRR, NBFR, and OTDR are accepted for backward compatibility and also return a successful empty collection. Calling OTDR is not recommended. Earlier scoring versions retain their existing metric data behavior.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ShopCipher"
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "description": "BCP 47 language tag for localized text, for example en-US or zh-CN. If omitted, the default locale is resolved from the request context. Display column titles use English unless a Chinese locale is requested.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of records in one page. Defaults to 10; valid range is 1 to 50.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "description": "One-based decimal page number string. Omit it or pass \"\" for the first page. For subsequent pages, pass next_page_token unchanged. Non-digit, zero, out-of-range page numbers, and offsets beyond int32 range are rejected.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSPSMetricTopItemsResponse"
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "metric_code": "IM_DSAT",
+                    "next_page_token": "",
+                    "table": {
+                      "headers": [],
+                      "rows": []
+                    },
+                    "total_count": 0
+                  },
+                  "message": "Success",
+                  "request_id": "202203070749000101890810281E8C70B7"
+                }
+              }
+            }
+          }
+        },
+        "x-tts-requires-shop-cipher": true,
+        "x-tts-scenario": 1,
+        "x-tts-scopes": [
+          "Account Health",
+          "TikTok Shop Analytics"
+        ],
+        "x-tts-error-codes": [],
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-sps-metric-top-items-202611"
+      }
+    },
+    "/analytics/202611/shop_performances/overview": {
+      "get": {
+        "operationId": "getSPSOverview",
+        "summary": "Get SPS Overview",
+        "description": "Returns the Shop Performance Score (SPS), performance tier, dimensions, evaluation period, and available benefits for the authorized US shop. top_issues is omitted from the current US response. Evaluation and refresh timestamps use RFC 3339 UTC. Available only for US-region shops. Use case guide: https://partner.tiktokshop.com/docv2/page/ph0ccose",
+        "tags": [
+          "Analytics"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ShopCipher"
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "description": "BCP 47 language tag for localized text, for example en-US or zh-CN. If omitted, the default locale is resolved from the request context. Display column titles use English unless a Chinese locale is requested.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSPSOverviewResponse"
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "benefits": [
+                      {
+                        "benefit_name": "LIVE giveaway",
+                        "is_unlocked": true,
+                        "unlock_score": "4.5"
+                      }
+                    ],
+                    "dimensions": [
+                      {
+                        "name": "Product satisfaction",
+                        "score": "4.8",
+                        "status": "EXCELLENT",
+                        "status_text": "Excellent",
+                        "weight": "70"
+                      }
+                    ],
+                    "end_evaluation_time": "2026-10-31T23:59:59Z",
+                    "evaluation_duration_days": 90,
+                    "peer_percentile": "86.5",
+                    "primary_category": {
+                      "category_id": "601450",
+                      "category_name": "Home Supplies"
+                    },
+                    "score_update_time": "2026-11-21T08:00:00Z",
+                    "sps_score": "4.6",
+                    "sps_tier": "GOOD",
+                    "sps_tier_text": "Good",
+                    "start_evaluation_time": "2026-08-03T00:00:00Z"
+                  },
+                  "message": "Success",
+                  "request_id": "202203070749000101890810281E8C70B7"
+                }
+              }
+            }
+          }
+        },
+        "x-tts-requires-shop-cipher": true,
+        "x-tts-scenario": 1,
+        "x-tts-scopes": [
+          "Account Health",
+          "TikTok Shop Analytics"
+        ],
+        "x-tts-error-codes": [],
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-sps-overview-202611"
       }
     },
     "/analytics/202611/shop_products/category_options": {
@@ -28222,9 +28435,9 @@
                     "categories": [
                       {
                         "id": "600002",
-                        "is_leaf": false,
-                        "local_name": "Home Supplies",
                         "parent_id": "600001",
+                        "local_name": "Home Supplies",
+                        "is_leaf": false,
                         "permission_statuses": [
                           "INVITE_ONLY",
                           "NON_MAIN_CATEGORY"
@@ -28242,7 +28455,9 @@
         "x-tts-requires-shop-cipher": true,
         "x-tts-scenario": 1,
         "x-tts-scopes": [
-          "Product Basic"
+          "Product Basic",
+          "Seller Growth Info",
+          "Seller Growth Management"
         ],
         "x-tts-error-codes": [
           {
@@ -28270,12 +28485,8 @@
             "message": "seller id not exist"
           },
           {
-            "code": "12052900",
+            "code": "36009003",
             "message": "Internal error. Please try again. If the issue persists after multiple attempts, please contact platform support."
-          },
-          {
-            "code": "98001001",
-            "message": "nternal error. Please try again. If the issue persists after multiple attempts, please contact platform support."
           }
         ],
         "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-categories-202309"
@@ -52948,6 +53159,27 @@
           }
         }
       },
+      "CalculationRule": {
+        "type": "object",
+        "properties": {
+          "denominator_label": {
+            "type": "string",
+            "description": "Denominator label."
+          },
+          "denominator_value": {
+            "type": "string",
+            "description": "Denominator value."
+          },
+          "numerator_label": {
+            "type": "string",
+            "description": "Numerator label."
+          },
+          "numerator_value": {
+            "type": "string",
+            "description": "Numerator value."
+          }
+        }
+      },
       "Campaign": {
         "type": "object",
         "properties": {
@@ -58625,6 +58857,74 @@
           "size_chart_mode"
         ]
       },
+      "CreateSizeChartV2RequestSizeChartDataTable": {
+        "type": "object",
+        "properties": {
+          "headers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateSizeChartV2RequestSizeChartDataTableHeader"
+            },
+            "description": "Ordered header definitions. Provide 1 to 20 headers."
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateSizeChartV2RequestSizeChartDataTableRow"
+            },
+            "description": "Rows of the size chart. Provide 1 to 45 rows."
+          }
+        },
+        "required": [
+          "headers",
+          "rows"
+        ]
+      },
+      "CreateSizeChartV2RequestSizeChartDataTableHeader": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Standard size-system or measurement ID.\nFor standard measurement columns, call Get Category Rules for the corresponding category and use the ID from measurement_and_options[].options[].id under the applicable measurement_type.\nFor size-system columns, use the following predefined IDs:\n- Size: size_chart_size_system_size\n- US: size_chart_size_system_us\n- UK: size_chart_size_system_uk\n- EU: size_chart_size_system_eu\n- JP: size_chart_size_system_jp\n- MX: size_chart_size_system_mx\nOmit this field for custom columns."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Header display name. Maximum length: 32 characters."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "CreateSizeChartV2RequestSizeChartDataTableRow": {
+        "type": "object",
+        "properties": {
+          "cells": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateSizeChartV2RequestSizeChartDataTableRowCell"
+            },
+            "description": "Cells aligned by index with `table.headers`. Each row must contain exactly one cell for every header."
+          }
+        },
+        "required": [
+          "cells"
+        ]
+      },
+      "CreateSizeChartV2RequestSizeChartDataTableRowCell": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Cell value. Maximum length: 32 characters."
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
       "CreateSizeChartV2Response": {
         "type": "object",
         "properties": {
@@ -58945,36 +59245,33 @@
       "CreatorPreference": {
         "type": "object",
         "properties": {
-          "age_range": {
+          "age_ranges": {
             "type": "array",
             "items": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             },
-            "description": "Indexes of the selected creator age-range options in the campaign configuration."
+            "description": "Selected creator age bands in years. Order and repeated selections are preserved. Omitted when no complete supported selection is available; omission must not be interpreted as an explicit empty selection."
           },
-          "content_format": {
+          "content_formats": {
             "type": "array",
             "items": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             },
-            "description": "Indexes of the selected content-format options in the campaign configuration."
+            "description": "Selected content formats. Order and repeated selections are preserved. Omitted when no complete supported selection is available; omission must not be interpreted as an explicit empty selection."
           },
-          "content_style": {
+          "content_styles": {
             "type": "array",
             "items": {
               "type": "string"
             },
             "description": "Selected content-style keys or supported custom style text."
           },
-          "follower_size": {
+          "follower_sizes": {
             "type": "array",
             "items": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             },
-            "description": "Indexes of the selected creator follower-size options in the campaign configuration."
+            "description": "Selected creator follower-count bands. Order and repeated selections are preserved. Omitted when no complete supported selection is available; omission must not be interpreted as an explicit empty selection."
           },
           "notes": {
             "type": "string",
@@ -66182,17 +66479,17 @@
             "type": "string",
             "description": "The category ID."
           },
-          "is_leaf": {
-            "type": "boolean",
-            "description": "A flag to indicate if the category is a leaf category. \n\n**Note**: You can only create or edit products that belong to a leaf category."
+          "parent_id": {
+            "type": "string",
+            "description": "The parent category ID. \nFor the root category, the parent ID is `0`."
           },
           "local_name": {
             "type": "string",
             "description": "The category name in the requested locale. If `locale` is omitted, the default locale of your shop is used."
           },
-          "parent_id": {
-            "type": "string",
-            "description": "The parent category ID. \nFor the root category, the parent ID is `0`."
+          "is_leaf": {
+            "type": "boolean",
+            "description": "A flag to indicate if the category is a leaf category. \n\n**Note**: You can only create or edit products that belong to a leaf category."
           },
           "permission_statuses": {
             "type": "array",
@@ -80798,7 +81095,7 @@
             "description": "Data availability: UNKNOWN means the source state is unknown; AVAILABLE means a scoring snapshot exists; NO_DATA means the query succeeded without scoring data. Empty table rows within an existing snapshot remain AVAILABLE. Values are extensible; clients must handle future values."
           },
           "table": {
-            "$ref": "#/components/schemas/GetProductScoreDiagnosisResponseDataTable",
+            "$ref": "#/components/schemas/Table",
             "description": "Diagnosis table for one page. Each row represents a source order/SKU record. Headers are present even when rows is empty. ONRR columns are order_id, sku_id, order_create_time, deliver_time, review_rating and reason_labels. NBFR uses return_refund_reason instead of review_rating. Clients should render columns from headers and handle additional header keys."
           },
           "total_count": {
@@ -80826,42 +81123,6 @@
             "description": "Actual source update time in RFC 3339 UTC, when available."
           }
         }
-      },
-      "GetProductScoreDiagnosisResponseDataTable": {
-        "type": "object",
-        "properties": {
-          "headers": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetProductScoreDiagnosisResponseDataTableHeader"
-            },
-            "description": "Ordered column definitions. header_key identifies the column; header_value is its display title."
-          },
-          "rows": {
-            "description": "Rows in the current page. Each inner array contains cells in header order. Empty results return an empty array."
-          }
-        },
-        "required": [
-          "headers",
-          "rows"
-        ]
-      },
-      "GetProductScoreDiagnosisResponseDataTableHeader": {
-        "type": "object",
-        "properties": {
-          "header_key": {
-            "type": "string",
-            "description": "Stable column key used to match row cells. The key does not change with locale."
-          },
-          "header_value": {
-            "type": "string",
-            "description": "Human-readable column title from the fixed ISV bilingual glossary. Chinese language tags use Chinese titles; other supported locale values use English titles."
-          }
-        },
-        "required": [
-          "header_key",
-          "header_value"
-        ]
       },
       "GetProductScoreListResponse": {
         "type": "object",
@@ -81654,12 +81915,19 @@
       "GetSPSMetricDiagnosisResponseData": {
         "type": "object",
         "properties": {
+          "analyses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetSPSMetricDiagnosisResponseDataAnalysis"
+            },
+            "description": "Localized diagnostic insights. Returns [] when no diagnostic insight is available."
+          },
           "benchmarks": {
             "$ref": "#/components/schemas/Benchmark",
-            "description": "Benchmark thresholds for this metric."
+            "description": "Metric benchmark thresholds, using the same unit and scale as value and value_unit. Omitted when benchmarks are unavailable."
           },
           "calculation_rule": {
-            "$ref": "#/components/schemas/GetSPSMetricDiagnosisResponseDataCalculationRule",
+            "$ref": "#/components/schemas/CalculationRule",
             "description": "Calculation details used to derive this metric."
           },
           "dimension": {
@@ -81673,36 +81941,36 @@
             },
             "description": "Additional distribution details for the metric."
           },
-          "evaluate_duration_days": {
+          "end_evaluation_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The evaluation period end boundary as an RFC 3339 UTC timestamp. Omitted when the boundary is unavailable."
+          },
+          "evaluation_duration_days": {
             "type": "integer",
             "format": "int64",
             "description": "Number of days included in the metric evaluation period."
           },
-          "end_evaluation_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Metric evaluation period end time. Unix timestamp in seconds."
-          },
-          "start_evaluation_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Metric evaluation period start time. Unix timestamp in seconds."
-          },
           "metric_code": {
             "type": "string",
-            "description": "Stable metric code. Possible values: NRR, NBFR, SFCR, OTDR, AHT, and IM_DSAT."
+            "description": "Queried SPS metric code: NRR = negative review rate; NBFR = non-buyer-fault return/refund rate; SFCR = seller-fault cancellation rate; DispatchTime = average dispatch duration; TransitTime = average transit duration; AHT = aftersales handling duration; IM_DSAT = chat dissatisfaction rate; OTDR = on-time delivery rate. Calling OTDR is not recommended. The field is omitted when the diagnosis is empty."
           },
           "score": {
             "type": "string",
             "description": "Metric score, from 0 to 5."
           },
+          "start_evaluation_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The evaluation period start boundary as an RFC 3339 UTC timestamp. Omitted when the boundary is unavailable."
+          },
           "status": {
             "type": "string",
-            "description": "Metric status. Possible values include EXCELLENT, GOOD, POOR, CRITICAL and NIL."
+            "description": "Performance tier: EXCELLENT = excellent performance; GOOD = good performance; POOR = poor performance; CRITICAL = critical performance; NIL = no performance tier available. Additional tiers may be introduced; display status_text or sps_tier_text when available."
           },
           "status_text": {
             "type": "string",
-            "description": "Metric status text. Values like Excellent, Good, Normal, Attention."
+            "description": "Localized display text for the performance tier."
           },
           "trend": {
             "$ref": "#/components/schemas/GetSPSMetricDiagnosisResponseDataTrend",
@@ -81710,65 +81978,37 @@
           },
           "value": {
             "type": "string",
-            "description": "Metric value. Ratios are represented as values from 0 to 1; percentages are represented as values from 0 to 100."
+            "description": "Metric value as a decimal string, interpreted using value_unit: PERCENT uses a percentage from 0 to 100; HOURS uses hours. Omitted when no value is available."
           },
           "value_unit": {
             "type": "string",
-            "description": "Unit of the metric value. Possible values include PERCENT and HOURS."
-          },
-          "analyses": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetSPSMetricDiagnosisResponseDataAnalysis"
-            },
-            "description": "Diagnostic insights for the selected metric."
+            "description": "Metric unit: PERCENT = percentage from 0 to 100 for NRR, NBFR, SFCR, and IM_DSAT; HOURS = hours for DispatchTime, TransitTime, and AHT."
           }
         }
       },
       "GetSPSMetricDiagnosisResponseDataAnalysis": {
         "type": "object",
         "properties": {
-          "summaries": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Summarized causes affecting the selected metric."
-          },
           "details": {
             "type": "array",
             "items": {
               "type": "string"
             },
             "description": "Detailed explanations for the selected metric diagnosis."
-          }
-        }
-      },
-      "GetSPSMetricDiagnosisResponseDataCalculationRule": {
-        "type": "object",
-        "properties": {
-          "denominator_label": {
-            "type": "string",
-            "description": "Denominator label."
           },
-          "denominator_value": {
-            "type": "string",
-            "description": "Denominator value."
-          },
-          "numerator_label": {
-            "type": "string",
-            "description": "Numerator label."
-          },
-          "numerator_value": {
-            "type": "string",
-            "description": "Numerator value."
+          "summaries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Summarized causes affecting the selected metric."
           }
         }
       },
       "GetSPSMetricDiagnosisResponseDataDistributionDetail": {
         "type": "object",
         "properties": {
-          "count": {
+          "item_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of items in the distribution bucket."
@@ -81777,9 +82017,9 @@
             "type": "string",
             "description": "Distribution detail name."
           },
-          "percent": {
+          "percentage": {
             "type": "string",
-            "description": "Percentage of items in the distribution bucket, from 0 to 100."
+            "description": "Percentage of items in this bucket, represented as a decimal string from 0 to 100. For example, 82% is \"82\". Omitted when the source percentage is unavailable or invalid."
           }
         }
       },
@@ -81800,7 +82040,8 @@
         "properties": {
           "record_date": {
             "type": "string",
-            "description": "Trend date in yyyyMMdd format."
+            "format": "date",
+            "description": "Business date of the trend point in ISO 8601 YYYY-MM-DD format."
           },
           "value": {
             "type": "string",
@@ -81832,265 +82073,27 @@
       "GetSPSMetricProblemDetailsResponseData": {
         "type": "object",
         "properties": {
-          "aht_problem_order_items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetSPSMetricProblemDetailsResponseDataAhtProblemOrderItem"
-            },
-            "description": "AHT problem order items."
-          },
-          "im_dsat_chat_items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetSPSMetricProblemDetailsResponseDataImDsatChatItem"
-            },
-            "description": "IM_DSAT chat session items."
-          },
           "metric_code": {
             "type": "string",
-            "description": "Stable metric code. Possible values: NRR, NBFR, SFCR, OTDR, AHT, and IM_DSAT."
-          },
-          "nbfr_problem_order_items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetSPSMetricProblemDetailsResponseDataNbfrProblemOrderItem"
-            },
-            "description": "NBFR problem order items."
+            "description": "Queried SPS metric code: NRR = negative review rate; NBFR = non-buyer-fault return/refund rate; SFCR = seller-fault cancellation rate; DispatchTime = average dispatch duration; TransitTime = average transit duration; AHT = aftersales handling duration; IM_DSAT = chat dissatisfaction rate; OTDR = on-time delivery rate. Calling OTDR is not recommended. The code is retained when the collection is empty."
           },
           "next_page_token": {
             "type": "string",
-            "description": "An opaque token used to retrieve the next page of a paginated result set. Returns an empty string when there are no more results."
+            "description": "Token for the next page. Pass it unchanged as page_token with the same page_size and metric_code. An empty string means there are no more pages."
           },
-          "nrr_problem_order_items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetSPSMetricProblemDetailsResponseDataNrrProblemOrderItem"
-            },
-            "description": "NRR problem order items."
-          },
-          "otdr_problem_order_items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetSPSMetricProblemDetailsResponseDataOtdrProblemOrderItem"
-            },
-            "description": "OTDR problem order items."
-          },
-          "sfcr_problem_order_items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetSPSMetricProblemDetailsResponseDataSfcrProblemOrderItem"
-            },
-            "description": "SFCR problem order items."
+          "table": {
+            "$ref": "#/components/schemas/Table",
+            "description": "Display table for the selected metric. Match each cell to its header using header_key and render columns in headers order. All cell values are display strings; columns may be added as metrics evolve. Keep unknown columns when rendering. With no records, rows is [] and headers are retained."
           },
           "total_count": {
             "type": "integer",
             "format": "int64",
-            "description": "Total number of available records."
+            "description": "Total number of matching problem records before paging."
           }
-        }
-      },
-      "GetSPSMetricProblemDetailsResponseDataAhtProblemOrderItem": {
-        "type": "object",
-        "properties": {
-          "aftersales_type_name": {
-            "type": "string",
-            "description": "Aftersales type returned by TikTok Shop aftersales classification."
-          },
-          "approve_duration_hours": {
-            "type": "string",
-            "description": "Approval duration in hours."
-          },
-          "inspect_duration_hours": {
-            "type": "string",
-            "description": "Inspection duration in hours."
-          },
-          "order_id": {
-            "type": "string",
-            "description": "Order ID."
-          },
-          "return_order_id": {
-            "type": "string",
-            "description": "Return order ID."
-          },
-          "review_count": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Number of review rounds."
-          },
-          "total_handle_duration_hours": {
-            "type": "string",
-            "description": "Total aftersales handle duration in hours."
-          }
-        }
-      },
-      "GetSPSMetricProblemDetailsResponseDataImDsatChatItem": {
-        "type": "object",
-        "properties": {
-          "chat_duration_hours": {
-            "type": "string",
-            "description": "Chat duration in hours."
-          },
-          "chat_record_id": {
-            "type": "string",
-            "description": "Chat record ID."
-          },
-          "customer_name": {
-            "type": "string",
-            "description": "Masked customer name."
-          },
-          "customer_rating": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Customer rating from 1 to 5."
-          },
-          "first_reply_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "First reply time. Unix timestamp in seconds."
-          },
-          "rating_reasons": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Customer rating reasons."
-          },
-          "service_agent": {
-            "type": "string",
-            "description": "Service agent name."
-          }
-        }
-      },
-      "GetSPSMetricProblemDetailsResponseDataNbfrProblemOrderItem": {
-        "type": "object",
-        "properties": {
-          "deliver_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Delivery time. Unix timestamp in seconds."
-          },
-          "order_create_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Order creation time. Unix timestamp in seconds."
-          },
-          "order_id": {
-            "type": "string",
-            "description": "Order ID."
-          },
-          "product_id": {
-            "type": "string",
-            "description": "Product ID, when available."
-          },
-          "product_name": {
-            "type": "string",
-            "description": "Product name."
-          },
-          "return_refund_reason": {
-            "type": "string",
-            "description": "Return or refund reason."
-          },
-          "sku_id": {
-            "type": "string",
-            "description": "SKU ID."
-          }
-        }
-      },
-      "GetSPSMetricProblemDetailsResponseDataNrrProblemOrderItem": {
-        "type": "object",
-        "properties": {
-          "deliver_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Delivery time. Unix timestamp in seconds."
-          },
-          "order_create_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Order creation time. Unix timestamp in seconds."
-          },
-          "order_id": {
-            "type": "string",
-            "description": "Order ID."
-          },
-          "product_id": {
-            "type": "string",
-            "description": "Product ID, when available."
-          },
-          "product_name": {
-            "type": "string",
-            "description": "Product name."
-          },
-          "sku_id": {
-            "type": "string",
-            "description": "SKU ID."
-          },
-          "user_review_rating": {
-            "type": "integer",
-            "format": "int64",
-            "description": "User review rating from 1 to 5."
-          }
-        }
-      },
-      "GetSPSMetricProblemDetailsResponseDataOtdrProblemOrderItem": {
-        "type": "object",
-        "properties": {
-          "actual_deliver_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Actual deliver time. Unix timestamp in seconds."
-          },
-          "expect_deliver_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Expected deliver time. Unix timestamp in seconds."
-          },
-          "order_id": {
-            "type": "string",
-            "description": "Order ID."
-          },
-          "product_name": {
-            "type": "string",
-            "description": "Product name."
-          },
-          "sku_id": {
-            "type": "string",
-            "description": "SKU ID."
-          }
-        }
-      },
-      "GetSPSMetricProblemDetailsResponseDataSfcrProblemOrderItem": {
-        "type": "object",
-        "properties": {
-          "cancellation_reasons": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Cancellation reasons."
-          },
-          "order_create_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Order creation time. Unix timestamp in seconds."
-          },
-          "order_id": {
-            "type": "string",
-            "description": "Order ID."
-          },
-          "product_id": {
-            "type": "string",
-            "description": "Product ID, when available."
-          },
-          "product_name": {
-            "type": "string",
-            "description": "Product name."
-          },
-          "sku_id": {
-            "type": "string",
-            "description": "SKU ID."
-          }
-        }
+        },
+        "required": [
+          "next_page_token"
+        ]
       },
       "GetSPSMetricTopItemsResponse": {
         "type": "object",
@@ -82116,170 +82119,27 @@
       "GetSPSMetricTopItemsResponseData": {
         "type": "object",
         "properties": {
-          "aht_aftersales_type_items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetSPSMetricTopItemsResponseDataAhtAftersalesTypeItem"
-            },
-            "description": "Top product items for AHT, with fields for average handle duration and the top aftersales type."
-          },
           "metric_code": {
             "type": "string",
-            "description": "Stable metric code selected in the request. One of: NRR, NBFR, OTDR, or AHT."
+            "description": "Queried metric code: SFCR = seller-fault cancellation rate; DispatchTime = dispatch duration; TransitTime = in-transit duration; AHT = aftersales handling duration; IM_DSAT = chat dissatisfaction rate; NRR = negative review rate; NBFR = non-buyer-fault return/refund rate; OTDR = on-time delivery rate (compatibility only; calling it is not recommended). The code is retained when the top-item collection is empty."
           },
-          "nbfr_top_product_items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetSPSMetricTopItemsResponseDataNbfrTopProductItem"
-            },
-            "description": "NBFR top product items."
+          "next_page_token": {
+            "type": "string",
+            "description": "Token for the next page. Pass it unchanged as page_token with the same page_size and metric_code. An empty string means there are no more pages."
           },
-          "nrr_top_product_items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetSPSMetricTopItemsResponseDataNrrTopProductItem"
-            },
-            "description": "NRR top product items."
-          },
-          "otdr_logistics_items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetSPSMetricTopItemsResponseDataOtdrLogisticsItem"
-            },
-            "description": "OTDR logistics provider items."
+          "table": {
+            "$ref": "#/components/schemas/Table",
+            "description": "Display table for the selected metric. Match each cell to its header using header_key and render columns in headers order. All cell values are display strings; columns may be added as metrics evolve. Keep unknown columns when rendering. With no records, rows is [] and existing headers are retained. Metrics without a top-item collection return both headers and rows as []."
           },
           "total_count": {
             "type": "integer",
             "format": "int64",
-            "description": "Number of items in the metric-specific list returned by this response."
+            "description": "Total number of records in the available top diagnosis collection before paging; this is not the count of all products in the shop. A supported metric without a top-item collection returns 0."
           }
-        }
-      },
-      "GetSPSMetricTopItemsResponseDataAhtAftersalesTypeItem": {
-        "type": "object",
-        "properties": {
-          "handle_duration_hours": {
-            "type": "string",
-            "description": "Average handle duration in hours."
-          },
-          "product_id": {
-            "type": "string",
-            "description": "Product ID."
-          },
-          "product_name": {
-            "type": "string",
-            "description": "Product name."
-          },
-          "return_order_count": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Total number of return orders."
-          },
-          "top_aftersales_type_name": {
-            "type": "string",
-            "description": "Top aftersales type returned by TikTok Shop aftersales classification."
-          },
-          "top_type_order_count": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Number of orders associated with the top aftersales type."
-          },
-          "image_url": {
-            "type": "string",
-            "description": "Product image URL."
-          }
-        }
-      },
-      "GetSPSMetricTopItemsResponseDataNbfrTopProductItem": {
-        "type": "object",
-        "properties": {
-          "product_id": {
-            "type": "string",
-            "description": "Product ID."
-          },
-          "product_name": {
-            "type": "string",
-            "description": "Product name."
-          },
-          "return_order_count": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Number of return or refund orders."
-          },
-          "top_reason_order_count": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Number of orders associated with the top return or refund reason."
-          },
-          "top_return_reasons": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Top return or refund reasons."
-          },
-          "image_url": {
-            "type": "string",
-            "description": "Product image URL."
-          }
-        }
-      },
-      "GetSPSMetricTopItemsResponseDataNrrTopProductItem": {
-        "type": "object",
-        "properties": {
-          "delivered_order_count": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Total number of delivered orders."
-          },
-          "image_url": {
-            "type": "string",
-            "description": "Product image URL."
-          },
-          "negative_order_count": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Number of orders with negative reviews."
-          },
-          "product_id": {
-            "type": "string",
-            "description": "Product ID."
-          },
-          "product_name": {
-            "type": "string",
-            "description": "Product name."
-          },
-          "top_review_reasons": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Top negative review reasons."
-          }
-        }
-      },
-      "GetSPSMetricTopItemsResponseDataOtdrLogisticsItem": {
-        "type": "object",
-        "properties": {
-          "delivered_order_count": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Total number of delivered orders."
-          },
-          "logistics_provider": {
-            "type": "string",
-            "description": "Logistics provider name."
-          },
-          "on_time_deliver_order_count": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Number of orders delivered on time."
-          },
-          "on_time_deliver_rate": {
-            "type": "string",
-            "description": "On-time delivery rate as a ratio from 0 to 1."
-          }
-        }
+        },
+        "required": [
+          "next_page_token"
+        ]
       },
       "GetSPSMetricsResponse": {
         "type": "object",
@@ -82310,7 +82170,7 @@
             "items": {
               "$ref": "#/components/schemas/GetSPSMetricsResponseDataMetric"
             },
-            "description": "Fixed complete SPS metric set for the authorized shop."
+            "description": "Available metrics for the authorized shop and its scoring version. For US SPS v7 and later, the supported set is SFCR, DispatchTime, TransitTime, AHT, and IM_DSAT; NRR, NBFR, and OTDR are omitted. Only metrics present in the available score data are returned, so the response is not guaranteed to contain five records. Returns [] when no metric data is available. Earlier scoring versions may return a different set."
           }
         }
       },
@@ -82319,30 +82179,29 @@
         "properties": {
           "benchmarks": {
             "$ref": "#/components/schemas/Benchmark",
-            "description": "Benchmark thresholds for the metric, expressed in the unit specified by `value_unit`."
+            "description": "Metric benchmark thresholds, using the same unit and scale as value and value_unit. Omitted when benchmarks are unavailable."
+          },
+          "calculation_rule": {
+            "$ref": "#/components/schemas/CalculationRule",
+            "description": "Calculation details used to derive this metric."
           },
           "dimension": {
             "type": "string",
             "description": "SPS dimension that the metric belongs to."
           },
-          "evaluate_duration_days": {
+          "end_evaluation_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The evaluation period end boundary as an RFC 3339 UTC timestamp. Omitted when the boundary is unavailable."
+          },
+          "evaluation_duration_days": {
             "type": "integer",
             "format": "int64",
             "description": "Number of days included in this metric's evaluation period."
           },
-          "end_evaluation_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Metric evaluation period end time. Unix timestamp in seconds."
-          },
-          "start_evaluation_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Metric evaluation period start time. Unix timestamp in seconds."
-          },
           "metric_code": {
             "type": "string",
-            "description": "Stable metric code. Possible values include NRR, NBFR, SFCR, OTDR, AHT, and IM_DSAT."
+            "description": "For US SPS v7 and later: SFCR = seller-fault cancellation rate; DispatchTime = average dispatch duration; TransitTime = average transit duration; AHT = aftersales handling duration; IM_DSAT = chat dissatisfaction rate. Earlier scoring versions may return other codes, including NRR = negative review rate, NBFR = non-buyer-fault return/refund rate, and OTDR = on-time delivery rate. Codes are case-sensitive."
           },
           "metric_name": {
             "type": "string",
@@ -82352,25 +82211,30 @@
             "type": "string",
             "description": "Metric score, from 0 to 5."
           },
+          "start_evaluation_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The evaluation period start boundary as an RFC 3339 UTC timestamp. Omitted when the boundary is unavailable."
+          },
           "status": {
             "type": "string",
-            "description": "Metric status. Possible values include EXCELLENT, GOOD, POOR, CRITICAL and NIL."
+            "description": "Performance tier: EXCELLENT = excellent performance; GOOD = good performance; POOR = poor performance; CRITICAL = critical performance; NIL = no performance tier available. Additional tiers may be introduced; display status_text or sps_tier_text when available."
           },
           "status_text": {
             "type": "string",
-            "description": "Metric status text. Values like Excellent, Good, Normal, Attention."
-          },
-          "value": {
-            "type": "string",
-            "description": "Metric value. Hours are represented as values; percentages are represented as values from 0 to 100."
-          },
-          "value_unit": {
-            "type": "string",
-            "description": "Unit of the metric value. Possible values include PERCENT and HOURS."
+            "description": "Localized display text for the performance tier."
           },
           "top_reason_text": {
             "type": "string",
             "description": "Indicates that this metric is a key contributor to SPS."
+          },
+          "value": {
+            "type": "string",
+            "description": "Metric value as a decimal string, interpreted using value_unit: PERCENT uses a percentage from 0 to 100; HOURS uses hours. Omitted when no value is available."
+          },
+          "value_unit": {
+            "type": "string",
+            "description": "Metric unit: PERCENT = percentage from 0 to 100 for NRR, NBFR, SFCR, and IM_DSAT; HOURS = hours for DispatchTime, TransitTime, and AHT."
           }
         }
       },
@@ -82398,27 +82262,29 @@
       "GetSPSOverviewResponseData": {
         "type": "object",
         "properties": {
+          "benefits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetSPSBenefitsResponseDataBenefit"
+            },
+            "description": "Benefits associated with the shop SPS score. Empty results use []; an empty result can also occur when benefit information is unavailable."
+          },
           "dimensions": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetSPSOverviewResponseDataDimension"
             },
-            "description": "Score details by SPS dimension."
+            "description": "Scores for the configured SPS dimensions. Empty results use []."
           },
-          "evaluate_duration_days": {
+          "end_evaluation_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The evaluation period end boundary as an RFC 3339 UTC timestamp. Omitted when the boundary is unavailable."
+          },
+          "evaluation_duration_days": {
             "type": "integer",
             "format": "int64",
             "description": "The number of days included in the score evaluation period."
-          },
-          "end_evaluation_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "The evaluation period end time. Unix timestamp in seconds."
-          },
-          "start_evaluation_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "The evaluation period start time. Unix timestamp in seconds."
           },
           "peer_percentile": {
             "type": "string",
@@ -82428,22 +82294,31 @@
             "$ref": "#/components/schemas/GetSPSOverviewResponseDataPrimaryCategory",
             "description": "The shop's primary category."
           },
+          "score_update_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The latest score refresh time as an RFC 3339 UTC timestamp. Omitted when the refresh time is unavailable."
+          },
           "sps_score": {
             "type": "string",
             "description": "The shop SPS score, from 0 to 5 with one decimal place."
           },
           "sps_tier": {
             "type": "string",
-            "description": "The SPS tier. Possible values include EXCELLENT, GOOD, POOR, CRITICAL and NIL."
+            "description": "Performance tier: EXCELLENT = excellent performance; GOOD = good performance; POOR = poor performance; CRITICAL = critical performance; NIL = no performance tier available. Additional tiers may be introduced; display status_text or sps_tier_text when available."
           },
           "sps_tier_text": {
             "type": "string",
-            "description": "The SPS tier. Values like Excellent, Good, Normal, Attention."
+            "description": "Localized display text for the performance tier."
           },
-          "update_time": {
-            "type": "integer",
-            "format": "int64",
-            "description": "The latest score refresh time. Unix timestamp in seconds."
+          "start_evaluation_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The evaluation period start boundary as an RFC 3339 UTC timestamp. Omitted when the boundary is unavailable."
+          },
+          "top_issues": {
+            "$ref": "#/components/schemas/GetSPSOverviewResponseDataTopIssue",
+            "description": "Top SPS issue summary. Omitted from the current US SPS overview."
           }
         }
       },
@@ -82460,11 +82335,11 @@
           },
           "status": {
             "type": "string",
-            "description": "Dimension status enum. Possible values include EXCELLENT, GOOD, POOR, CRITICAL and NIL."
+            "description": "Performance tier: EXCELLENT = excellent performance; GOOD = good performance; POOR = poor performance; CRITICAL = critical performance; NIL = no performance tier available. Additional tiers may be introduced; display status_text or sps_tier_text when available."
           },
           "status_text": {
             "type": "string",
-            "description": "Dimension status text. Values like Excellent, Good, Normal, Attention."
+            "description": "Localized display text for the performance tier."
           },
           "weight": {
             "type": "string",
@@ -82482,6 +82357,63 @@
           "category_name": {
             "type": "string",
             "description": "The primary category name."
+          }
+        }
+      },
+      "GetSPSOverviewResponseDataTopIssue": {
+        "type": "object",
+        "properties": {
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetSPSOverviewResponseDataTopIssueIssue"
+            },
+            "description": "Ranked issue list."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Localized summary of the top issues."
+          }
+        }
+      },
+      "GetSPSOverviewResponseDataTopIssueIssue": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Localized issue description."
+          },
+          "end_evaluation_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The evaluation period end boundary as an RFC 3339 UTC timestamp. Omitted when the boundary is unavailable."
+          },
+          "evaluation_duration_days": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Number of days included in this issue's evaluation period."
+          },
+          "metric_code": {
+            "type": "string",
+            "description": "SPS metric code: NRR = negative review rate; NBFR = non-buyer-fault return/refund rate; SFCR = seller-fault cancellation rate; DispatchTime = average dispatch duration; TransitTime = average transit duration; AHT = aftersales handling duration; IM_DSAT = chat dissatisfaction rate. Codes are case-sensitive."
+          },
+          "metric_name": {
+            "type": "string",
+            "description": "Localized metric display name."
+          },
+          "percentile": {
+            "type": "string",
+            "description": "Metric percentile among peer shops, from 0 to 100."
+          },
+          "rank": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Issue rank, where 1 is the top issue."
+          },
+          "start_evaluation_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The evaluation period start boundary as an RFC 3339 UTC timestamp. Omitted when the boundary is unavailable."
           }
         }
       },
@@ -82631,16 +82563,16 @@
         "properties": {
           "next_page_token": {
             "type": "string",
-            "description": "Pass this token unchanged to retrieve the next page. Empty when no further page is available within the supported query window."
+            "description": "Always present when data is returned. Opaque URL-safe continuation token. Pass it unchanged as page_token with the same page_size, filters and shop. Empty when there is no further accessible page; do not decode it or reuse it with another API version or endpoint."
           },
-          "product_detail": {
+          "product_details": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetSellerPartnerCampaignCandidateProductsResponseDataProductDetail"
             },
-            "description": "Preserve the singular field name from Athena; its value is a list."
+            "description": "Candidate products matching the authorized shop and selected campaign filters."
           },
-          "total_num": {
+          "total_count": {
             "type": "integer",
             "format": "int64",
             "description": "Total matching candidate products, not the number in this page."
@@ -82661,23 +82593,21 @@
             "$ref": "#/components/schemas/GetSellerPartnerCampaignCandidateProductsResponseDataProductDetailImage",
             "description": "Product image and its media metadata."
           },
-          "is_under_governed": {
+          "is_governed": {
             "type": "boolean",
             "description": "Indicates whether the product is subject to a governance restriction."
           },
-          "open_plan_ads_commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Ads commission rate under the product's Open Plan, expressed as the percentage multiplied by\n100."
+          "open_plan_ads_commission_percentage": {
+            "type": "string",
+            "description": "Current Open Plan Shop Ads commission for the product, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
           },
-          "open_plan_commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Product commission rate under the Open Plan, expressed as the percentage multiplied by 100."
+          "open_plan_commission_percentage": {
+            "type": "string",
+            "description": "Current Open Plan commission for the product, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
           },
           "price_range": {
             "$ref": "#/components/schemas/PriceRange",
-            "description": "Minimum and maximum product prices, with separate numeric-string and formatted-display\nvalues."
+            "description": "Minimum and maximum product prices in the currency of the authorized shop's market, with separate decimal numeric strings and formatted display values."
           },
           "product_id": {
             "type": "string",
@@ -82687,7 +82617,7 @@
             "type": "string",
             "description": "Display name of the product."
           },
-          "product_stock": {
+          "product_quantity": {
             "type": "integer",
             "format": "int64",
             "description": "Product inventory quantity at the time of the query."
@@ -82701,7 +82631,7 @@
       "GetSellerPartnerCampaignCandidateProductsResponseDataProductDetailImage": {
         "type": "object",
         "properties": {
-          "height": {
+          "height_pixels": {
             "type": "integer",
             "format": "int64",
             "description": "Original image height in pixels."
@@ -82710,7 +82640,7 @@
             "type": "string",
             "description": "Internal resource URI of the image thumbnail."
           },
-          "thumb_url_list": {
+          "thumbnail_urls": {
             "type": "array",
             "items": {
               "type": "string"
@@ -82721,14 +82651,14 @@
             "type": "string",
             "description": "Internal resource URI of the image. It is distinct from a publicly accessible image URL."
           },
-          "url_list": {
+          "urls": {
             "type": "array",
             "items": {
               "type": "string"
             },
             "description": "URLs for the image."
           },
-          "width": {
+          "width_pixels": {
             "type": "integer",
             "format": "int64",
             "description": "Original image width in pixels."
@@ -82762,8 +82692,15 @@
           "campaign_detail": {
             "$ref": "#/components/schemas/GetSellerPartnerCampaignDetailResponseDataCampaignDetail",
             "description": "Absent on error. Optional subfields depend on campaign type and visibility.\nContact details and linked business account information are not returned."
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "Continuation token for campaign_detail.invited_agency_details. Always returned on success; an empty string means there are no more agency pages. Continue while this token is non-empty, even if the current agency list is empty because agency profiles are unavailable."
           }
-        }
+        },
+        "required": [
+          "next_page_token"
+        ]
       },
       "GetSellerPartnerCampaignDetailResponseDataCampaignDetail": {
         "type": "object",
@@ -82778,7 +82715,7 @@
           },
           "campaign_name": {
             "type": "string",
-            "description": "Display name of the campaign."
+            "description": "@redact User-authored campaign display name. It can contain personal contact information."
           },
           "campaign_statistics": {
             "$ref": "#/components/schemas/GetSellerPartnerCampaignDetailResponseDataCampaignDetailCampaignStatistic",
@@ -82788,10 +82725,9 @@
             "type": "boolean",
             "description": "Campaign-level registration flag. Detail currently derives it from campaign status, not\ncomplete shop/product eligibility."
           },
-          "commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Minimum commission rate required by the campaign, expressed as the percentage multiplied by\n100; for example, 1200 means 12%."
+          "commission_percentage": {
+            "type": "string",
+            "description": "Minimum commission required by the campaign, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
           },
           "description": {
             "type": "string",
@@ -82799,14 +82735,15 @@
           },
           "end_time": {
             "type": "string",
-            "description": "Campaign end time, as a Unix timestamp in milliseconds encoded as a string."
+            "format": "date-time",
+            "description": "Campaign end time. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable."
           },
           "invited_agency_details": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetSellerPartnerCampaignDetailResponseDataCampaignDetailInvitedAgencyDetail"
             },
-            "description": "Restricted collaboration relationship data; return only within the authorized\ncampaign/seller scope."
+            "description": "Current page of agency relationships, restricted to the authorized campaign and shop. Each configured invitation group is ordered by ascending agency ID. An OPS_CAMPAIGN group with no resolved invited agencies contains joined agencies in registration-time descending order. Groups retain their campaign configuration order and share one page limit. Agencies whose profiles are unavailable are omitted; a page may therefore contain fewer than page_size records, including zero. Use data.next_page_token to determine whether to continue, rather than the page length. Concurrent changes and equal registration times can cause repeated or omitted records."
           },
           "is_auto_register": {
             "type": "boolean",
@@ -82826,15 +82763,18 @@
           },
           "publish_time": {
             "type": "string",
-            "description": "Time at which the campaign was published, as a Unix timestamp in milliseconds encoded as a\nstring."
+            "format": "date-time",
+            "description": "Time at which the campaign was published. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable."
           },
           "registration_end_time": {
             "type": "string",
-            "description": "End of the campaign registration window, as a Unix timestamp in milliseconds encoded as a\nstring."
+            "format": "date-time",
+            "description": "End of the campaign registration window. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable."
           },
           "registration_start_time": {
             "type": "string",
-            "description": "Start of the campaign registration window, as a Unix timestamp in milliseconds encoded as a\nstring."
+            "format": "date-time",
+            "description": "Start of the campaign registration window. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable."
           },
           "seller_campaign_extra": {
             "$ref": "#/components/schemas/GetSellerPartnerCampaignDetailResponseDataCampaignDetailSellerCampaignExtra",
@@ -82842,98 +82782,103 @@
           },
           "seller_info": {
             "$ref": "#/components/schemas/GetSellerPartnerCampaignDetailResponseDataCampaignDetailSellerInfo",
-            "description": "Shop information for applicable seller-initiated campaigns. Current search packing does not\npopulate this object."
+            "description": "Shop information returned for applicable seller-initiated campaigns within the authorized visibility scope."
           },
           "start_time": {
             "type": "string",
-            "description": "Campaign start time, as a Unix timestamp in milliseconds encoded as a string."
+            "format": "date-time",
+            "description": "Campaign start time. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable."
           },
           "status": {
             "type": "string",
-            "description": "Current campaign state. DRAFT is not submitted; SUBMITTED is submitted for review; ONLINE_REGISTRABLE accepts registration; ONLINE_UNREGISTRABLE is online but does not accept registration; ENDED has finished; DELETED has been deleted."
+            "description": "Current campaign state. DRAFT is not published. Publishing a valid draft submits it: SUBMITTED denotes a submitted campaign that has not yet entered its active time window, not an approval-review result. During the active time window it is ONLINE_REGISTRABLE; after the registration deadline an applicable campaign is ONLINE_UNREGISTRABLE. Passing the campaign end time, or a permitted offline action, yields ENDED. A permitted delete action yields DELETED; draft deletion and offline actions remain subject to campaign restrictions. ENDED and DELETED do not automatically reopen. These query APIs do not publish, end or delete campaigns, and invalid management transitions are rejected by their respective management operations. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings."
           },
           "type": {
             "type": "string",
-            "description": "Campaign creation type. AGENCY_INITIATED is created by an agency; SELLER_INITIATED is created by a seller; SELLER_INITIATED_SUB is an agency sub-campaign of a seller campaign; OPS_CAMPAIGN is created by operations; OPS_SUB_CAMPAIGN is a sub-campaign of an operations campaign."
+            "description": "Campaign creation type. AGENCY_INITIATED is created by an agency; SELLER_INITIATED is created by a seller; SELLER_INITIATED_SUB is an agency sub-campaign of a seller campaign; OPS_CAMPAIGN is created by operations; OPS_SUB_CAMPAIGN is a sub-campaign of an operations campaign. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings."
           },
           "version": {
             "type": "string",
-            "description": "Commission model. MVP is the legacy creator/agency split model; MULTI_CREATOR_COMMISSION uses total commission. An omitted version has MVP behavior. This is distinct from the API path version."
+            "description": "Commission model. MVP is the legacy creator/agency split model; MULTI_CREATOR_COMMISSION uses total commission. An omitted version has MVP behavior. This is distinct from the API path version. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings."
           }
         }
       },
       "GetSellerPartnerCampaignDetailResponseDataCampaignDetailCampaignStatistic": {
         "type": "object",
         "properties": {
-          "closed_products_num": {
+          "closed_products_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of product registrations in the closed state."
           },
           "currency": {
             "type": "string",
-            "description": "ISO 4217 currency code for these statistics, such as USD. May be absent or empty when unavailable."
+            "description": "ISO 4217 currency code for these statistics, such as USD. Omitted when the currency code is unavailable."
           },
           "currency_symbol": {
             "type": "string",
             "description": "Display symbol for the statistics currency. A symbol alone does not uniquely identify a currency."
           },
-          "declined_agency_num": {
+          "declined_agency_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of agencies that have declined participation in the campaign."
           },
-          "est_total_commissions": {
+          "estimated_total_commission_amount": {
             "type": "string",
-            "description": "Formatted estimated total commission amount for the campaign."
+            "description": "Estimated total commission amount, as a decimal string without currency symbols or grouping separators. The currency field identifies the ISO 4217 currency."
           },
-          "joined_agency_num": {
+          "joined_agency_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of agencies that have joined the campaign."
           },
-          "ongoing_products_num": {
+          "ongoing_products_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of products currently participating in the campaign."
           },
           "paid_gmv": {
             "type": "string",
-            "description": "Formatted gross merchandise value of paid orders attributed to the campaign. The value may\ninclude a currency symbol."
+            "description": "Gross merchandise value of paid orders attributed to the campaign, as a decimal string without currency symbols or grouping separators. The currency field identifies the ISO 4217 currency."
           },
-          "paid_order_num": {
-            "type": "string",
-            "description": "Number of paid orders attributed to the campaign, encoded as a string."
+          "paid_order_count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Number of paid orders attributed to the campaign. Returned as a full integer without abbreviation."
           },
-          "pending_products_num": {
+          "pending_products_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of submitted products awaiting review."
           },
-          "rejected_products_num": {
+          "rejected_products_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of products rejected from the campaign."
           },
-          "sale_products_num": {
-            "type": "string",
-            "description": "Number of campaign products with sales, encoded as a string."
+          "sale_products_count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Number of campaign products with sales. Returned as a full integer without abbreviation."
           },
           "settled_gmv": {
             "type": "string",
-            "description": "Formatted gross merchandise value of settled orders attributed to the campaign."
+            "description": "Gross merchandise value of settled orders attributed to the campaign, as a decimal string without currency symbols or grouping separators. The currency field identifies the ISO 4217 currency."
           },
-          "settled_order_num": {
-            "type": "string",
-            "description": "Number of settled orders attributed to the campaign, encoded as a string."
+          "settled_order_count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Number of settled orders attributed to the campaign. Returned as a full integer without abbreviation."
           },
-          "settled_total_commissions": {
+          "settled_total_commission_amount": {
             "type": "string",
-            "description": "Formatted settled total commission amount for the campaign."
+            "description": "Settled total commission amount, as a decimal string without currency symbols or grouping separators. The currency field identifies the ISO 4217 currency."
           },
           "statistics_update_time": {
             "type": "string",
-            "description": "Time at which the campaign statistics were updated, encoded as a string in the format\nprovided by the statistics source."
+            "format": "date-time",
+            "description": "Time through which the returned statistics have been updated, as an RFC 3339 UTC instant. Omitted when the statistics source supplies no update time; this is not the request time."
           }
         }
       },
@@ -82950,7 +82895,7 @@
           },
           "partner_status": {
             "type": "string",
-            "description": "Agency participation state. INVITED means the invitation is pending; JOINED means the agency accepted; DECLINED means the agency rejected the invitation."
+            "description": "Agency participation state. INVITED means the invitation is pending; JOINED means the agency accepted; DECLINED means the agency rejected the invitation. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings. Accepting an invitation changes INVITED to JOINED; declining changes INVITED to DECLINED. This read operation does not change participation state."
           }
         }
       },
@@ -82968,20 +82913,18 @@
             },
             "description": "Selected exclusive benefits, represented by the Starling keys from the campaign-\nconfiguration options."
           },
-          "invited_agency_num": {
+          "invited_agency_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of agencies invited to the seller campaign."
           },
-          "max_total_commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Maximum total commission rate for the seller campaign, expressed as the percentage\nmultiplied by 100."
+          "max_total_commission_percentage": {
+            "type": "string",
+            "description": "Maximum total commission for the seller campaign, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
           },
-          "min_total_commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Minimum total commission rate for the seller campaign, expressed as the percentage\nmultiplied by 100."
+          "min_total_commission_percentage": {
+            "type": "string",
+            "description": "Minimum total commission for the seller campaign, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
           },
           "objectives": {
             "type": "array",
@@ -82996,7 +82939,7 @@
           },
           "registration_type": {
             "type": "string",
-            "description": "Agency registration policy. ALL_AGENCIES allows all eligible agencies to register; INVITE_ONLY allows only invited agencies."
+            "description": "Agency registration policy. ALL_AGENCIES allows all eligible agencies to register; INVITE_ONLY allows only invited agencies. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings."
           },
           "sample_availability": {
             "type": "string",
@@ -83028,7 +82971,7 @@
       "GetSellerPartnerCampaignDetailResponseDataCampaignDetailSellerInfoImage": {
         "type": "object",
         "properties": {
-          "height": {
+          "height_pixels": {
             "type": "integer",
             "format": "int64",
             "description": "Original image height in pixels."
@@ -83037,14 +82980,14 @@
             "type": "string",
             "description": "Internal resource URI of the image. It is distinct from a publicly accessible image URL."
           },
-          "url_list": {
+          "urls": {
             "type": "array",
             "items": {
               "type": "string"
             },
             "description": "URLs for the image."
           },
-          "width": {
+          "width_pixels": {
             "type": "integer",
             "format": "int64",
             "description": "Original image width in pixels."
@@ -83075,21 +83018,21 @@
       "GetSellerPartnerCampaignRegisteredProductsResponseData": {
         "type": "object",
         "properties": {
-          "closed_num": {
+          "closed_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of closed registrations."
           },
           "next_page_token": {
             "type": "string",
-            "description": "Pass this token unchanged to retrieve the next page. Empty when no further page is available within the supported query window."
+            "description": "Always present when data is returned. Opaque URL-safe continuation token. Pass it unchanged as page_token with the same page_size, filters and shop. Empty when there is no further accessible page, including when the 20000-record limit is reached. Only the first 20000 matching registrations are accessible; total_count is not capped at this limit, so an empty token does not guarantee that all matching registrations have been retrieved. Do not decode it or reuse it with another API version or endpoint."
           },
-          "ongoing_num": {
+          "ongoing_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of ongoing registrations."
           },
-          "pending_num": {
+          "pending_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of pending registrations."
@@ -83101,15 +83044,15 @@
             },
             "description": "Registration records for the current campaign and authorized seller."
           },
-          "rejected_num": {
+          "rejected_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of rejected registrations."
           },
-          "total_num": {
+          "total_count": {
             "type": "integer",
             "format": "int64",
-            "description": "Total matching registrations, not the number in this page."
+            "description": "Total matching registrations, not the number in this page. This count is not capped at 20000, even though only the first 20000 matching registrations are accessible through pagination. An empty next_page_token does not guarantee that all total_count registrations have been retrieved."
           }
         },
         "required": [
@@ -83121,7 +83064,7 @@
         "properties": {
           "can_seller_re_register": {
             "type": "boolean",
-            "description": "Indicates whether the seller may submit the product again after its registration was\nrejected."
+            "description": "Returned for REJECTED registrations. True indicates that the rejection permits resubmission, subject to current campaign eligibility rules. This flag does not describe CLOSED registrations or guarantee that a new submission will succeed."
           },
           "has_removed": {
             "type": "boolean",
@@ -83131,31 +83074,29 @@
             "$ref": "#/components/schemas/GetSellerPartnerCampaignCandidateProductsResponseDataProductDetailImage",
             "description": "Product image and its media metadata."
           },
+          "is_canceling": {
+            "type": "boolean",
+            "description": "Returned for ONGOING registrations. Indicates whether the product is going through the campaign-exit process."
+          },
+          "is_governed": {
+            "type": "boolean",
+            "description": "Indicates whether the product is subject to a governance restriction."
+          },
           "is_new": {
             "type": "boolean",
             "description": "Page display flag indicating that the product is newly added."
           },
-          "is_under_canceling": {
-            "type": "boolean",
-            "description": "Indicates whether the product is currently going through the campaign-exit process."
+          "open_plan_ads_commission_percentage": {
+            "type": "string",
+            "description": "Current Open Plan Shop Ads commission for the product, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
           },
-          "is_under_governed": {
-            "type": "boolean",
-            "description": "Indicates whether the product is subject to a governance restriction."
-          },
-          "open_plan_ads_commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Ads commission rate under the product's Open Plan, expressed as the percentage multiplied by\n100."
-          },
-          "open_plan_commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Product commission rate under the Open Plan, expressed as the percentage multiplied by 100."
+          "open_plan_commission_percentage": {
+            "type": "string",
+            "description": "Current Open Plan commission for the product, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
           },
           "price_range": {
             "$ref": "#/components/schemas/PriceRange",
-            "description": "Minimum and maximum product prices, with separate numeric-string and formatted-display\nvalues."
+            "description": "Minimum and maximum product prices in the currency of the authorized shop's market, with separate decimal numeric strings and formatted display values."
           },
           "product_id": {
             "type": "string",
@@ -83165,23 +83106,23 @@
             "type": "string",
             "description": "Display name of the product."
           },
-          "product_statistics": {
-            "$ref": "#/components/schemas/GetSellerPartnerCampaignRegisteredProductsResponseDataProductDetailProductStatistic",
-            "description": "Performance statistics for the product in the campaign."
-          },
-          "product_status": {
-            "type": "string",
-            "description": "Campaign product registration state. PENDING means awaiting approval; ONGOING means approved and participating; REJECTED means rejected; CLOSED means the registration has ended or been closed."
-          },
-          "product_stock": {
+          "product_quantity": {
             "type": "integer",
             "format": "int64",
             "description": "Product inventory quantity at the time of the query."
           },
-          "rejected_reason": {
+          "product_statistics": {
+            "$ref": "#/components/schemas/GetSellerPartnerCampaignRegisteredProductsResponseDataProductDetailProductStatistic",
+            "description": "Product-level sales statistics."
+          },
+          "product_status": {
+            "type": "string",
+            "description": "Campaign product registration state. PENDING means awaiting approval; ONGOING means approved and participating; REJECTED means rejected; CLOSED means the registration has ended or been closed. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings. Approval moves a PENDING registration to ONGOING; rejection moves it to REJECTED. For AGENCY_INITIATED campaigns, rejected registrations that permit resubmission and CLOSED registrations can be submitted again, subject to current campaign rules; accepted resubmissions return to PENDING. OPS_CAMPAIGN rejects products with an existing registration. CLOSED registrations are no longer active. This query does not approve, reject, close or reopen registrations."
+          },
+          "rejection_reasons": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/GetSellerPartnerCampaignRegisteredProductsResponseDataProductDetailRejectedReason"
+              "$ref": "#/components/schemas/GetSellerPartnerCampaignRegisteredProductsResponseDataProductDetailRejectionReason"
             },
             "description": "Structured rejection messages with localization keys and default display text."
           },
@@ -83199,28 +83140,27 @@
             "$ref": "#/components/schemas/TierCommissionInfo",
             "description": "Tiered commission settings for the product."
           },
-          "total_ads_commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Total Ads commission rate configured for the campaign product, expressed as the percentage\nmultiplied by 100."
+          "total_ads_commission_percentage": {
+            "type": "string",
+            "description": "Total Shop Ads commission for the registration, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
           },
-          "total_commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Total campaign commission, percentage multiplied by 100 (1000 = 10%)."
+          "total_commission_percentage": {
+            "type": "string",
+            "description": "Total commission for the registered product, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
           }
         }
       },
       "GetSellerPartnerCampaignRegisteredProductsResponseDataProductDetailProductStatistic": {
         "type": "object",
         "properties": {
-          "sold_num": {
-            "type": "string",
-            "description": "Number of product units sold through the campaign, encoded as a string."
+          "sold_count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Product-level sales count, returned as a full integer. This count is not limited to sales attributed to this campaign."
           }
         }
       },
-      "GetSellerPartnerCampaignRegisteredProductsResponseDataProductDetailRejectedReason": {
+      "GetSellerPartnerCampaignRegisteredProductsResponseDataProductDetailRejectionReason": {
         "type": "object",
         "properties": {
           "default_text": {
@@ -94971,18 +94911,18 @@
       "Header": {
         "type": "object",
         "properties": {
-          "id": {
+          "header_key": {
             "type": "string",
-            "description": "Standard size-system or measurement ID.\nFor standard measurement columns, call Get Category Rules for the corresponding category and use the ID from measurement_and_options[].options[].id under the applicable measurement_type.\nFor size-system columns, use the following predefined IDs:\n- Size: size_chart_size_system_size\n- US: size_chart_size_system_us\n- UK: size_chart_size_system_uk\n- EU: size_chart_size_system_eu\n- JP: size_chart_size_system_jp\n- MX: size_chart_size_system_mx\nOmit this field for custom columns."
+            "description": "Stable column key used to match row cells. The key does not change with locale."
           },
-          "name": {
+          "header_value": {
             "type": "string",
-            "maxLength": 32,
-            "description": "Header display name. Maximum length: 32 characters."
+            "description": "Human-readable column title from the fixed ISV bilingual glossary. Chinese language tags use Chinese titles; other supported locale values use English titles."
           }
         },
         "required": [
-          "name"
+          "header_key",
+          "header_value"
         ]
       },
       "IdentifierCode": {
@@ -100373,7 +100313,7 @@
           },
           "max_price_format": {
             "type": "string",
-            "description": "Formatted maximum product price, which may include a currency symbol."
+            "description": "Formatted maximum product price, which may include a currency symbol. Empty when the formatted maximum equals the formatted minimum."
           },
           "min_price": {
             "type": "string",
@@ -103297,25 +103237,27 @@
       "RegisterSellerPartnerCampaignProductsRequest": {
         "type": "object",
         "properties": {
-          "campaign_contact_info": {
+          "campaign_contacts": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/RegisterSellerPartnerCampaignProductsRequestCampaignContactInfo"
+              "$ref": "#/components/schemas/RegisterSellerPartnerCampaignProductsRequestCampaignContact"
             },
-            "description": "Authorized seller contact entries for this submission. EMAIL is required. Optional WHATSAPP requires region_code; other types are rejected. At most one entry per contact type is allowed. Contact values must not be logged or exposed in responses."
+            "description": "@redact Authorized contact details for this registration. Exactly one EMAIL entry is required; at most one additional WHATSAPP entry is allowed. For WHATSAPP, country_code and calling_code must be supplied together and match one of the following supported pairs (COUNTRY#calling-code; # is documentation notation and is not included in either field): AD#376, AE#971, AF#93, AG#1268, AI#1264, AL#355, AM#374, AO#244, AR#54, AS#1684, AT#43, AU#61, AW#297, AX#35818, AZ#994, BA#387, BB#1246, BD#880, BE#32, BF#226, BG#359, BH#973, BI#257, BJ#229, BL#590, BM#1441, BN#673, BO#591, BQ#5997, BR#55, BS#1242, BT#975, BW#267, BY#375, BZ#501, CA#1, CC#61, CD#243, CF#236, CG#242, CH#41, CI#225, CK#682, CL#56, CM#237, CN#86, CO#57, CR#506, CV#238, CW#5999, CX#61, CY#357, CZ#420, DE#49, DG#246, DJ#253, DK#45, DM#1767, DO#1, DZ#213, EC#593, EE#372, EG#20, EH#212, ER#291, ES#34, ET#251, FI#358, FJ#679, FK#500, FM#691, FO#298, FR#33, GA#241, GB#44, GD#1473, GE#995, GF#594, GG#44, GH#233, GI#350, GL#299, GM#220, GN#224, GP#590, GQ#240, GR#30, GS#500, GT#502, GU#1671, GW#245, GY#592, HK#852, HN#504, HR#385, HT#509, HU#36, ID#62, IE#353, IL#972, IM#44, IN#91, IO#246, IQ#964, IS#354, IT#39, JE#44, JM#1876, JO#962, JP#81, KE#254, KG#996, KH#855, KI#686, KM#269, KN#1869, KR#82, KW#965, KY#1345, KZ#76, KZ#77, LA#856, LB#961, LC#1758, LI#423, LK#94, LR#231, LS#266, LT#370, LU#352, LV#371, LY#218, MA#212, MC#377, MD#373, ME#382, MF#590, MG#261, MH#692, MK#389, ML#223, MM#95, MN#976, MO#853, MP#1670, MQ#596, MR#222, MS#1664, MT#356, MU#230, MV#960, MW#265, MX#52, MY#60, MZ#258, NA#264, NC#687, NE#227, NF#672, NG#234, NI#505, NL#31, NO#47, NP#977, NR#674, NU#683, NZ#64, OM#968, PA#507, PE#51, PF#689, PG#675, PH#63, PK#92, PL#48, PM#508, PN#64, PR#1787, PR#1939, PS#970, PT#351, PW#680, PY#595, QA#974, RE#262, RO#40, RS#381, RU#7, RW#250, SA#966, SB#677, SC#248, SD#249, SE#46, SG#65, SH#247, SH#290, SI#386, SJ#4779, SK#421, SL#232, SM#378, SN#221, SO#252, SR#597, SS#211, ST#239, SV#503, SX#1721, SZ#268, TC#1649, TD#235, TG#228, TH#66, TJ#992, TK#690, TL#670, TM#993, TN#216, TO#676, TR#90, TT#1868, TV#688, TW#886, TZ#255, UA#380, UG#256, UK#44, US#1, UY#598, UZ#998, VA#379, VA#3906698, VC#1784, VE#58, VG#1284, VI#1340, VN#84, VU#678, WF#681, WS#685, XK#383, YE#967, YT#262, ZA#27, ZM#260, ZW#263. Phone ownership and WhatsApp account availability are not verified. These contacts are not returned in the response."
           },
-          "creator_commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Creator commission rate for the legacy commission model, expressed as the percentage multiplied by 100 (900 = 9%). Required together with partner_commission_rate only when campaign_detail.version returned by Get Seller Partner Campaign Detail is MVP or omitted. For MULTI_CREATOR_COMMISSION, provide total_commission_rate instead. When both split rates are provided, creator_commission_rate + partner_commission_rate must equal total_commission_rate. Both split rates must be supplied together and each must be between 100 and 7900 (1%-79%)."
+          "creator_commission_percentage": {
+            "type": "string",
+            "description": "Creator commission percentage for the legacy commission model. Use a decimal percentage with at most two fractional digits, from 1 to 79 inclusive; \"9\" means 9%. When campaign_detail.version from the 202612 campaign detail API is MVP or omitted, creator_commission_percentage and partner_commission_percentage are both required. MULTI_CREATOR_COMMISSION permits total_commission_percentage alone. If either split is supplied, both must be supplied and their sum must equal total_commission_percentage."
           },
-          "partner_commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Partner commission rate for the legacy commission model, expressed as the percentage multiplied by 100 (600 = 6%). Required together with creator_commission_rate only when campaign_detail.version returned by Get Seller Partner Campaign Detail is MVP or omitted. For MULTI_CREATOR_COMMISSION, provide total_commission_rate instead. When both split rates are provided, creator_commission_rate + partner_commission_rate must equal total_commission_rate. Both split rates must be supplied together and each must be between 100 and 7900 (1%-79%)."
+          "partner_commission_percentage": {
+            "type": "string",
+            "description": "Partner commission percentage for the legacy commission model. Use a decimal percentage with at most two fractional digits, from 1 to 79 inclusive; \"6\" means 6%. When campaign_detail.version from the 202612 campaign detail API is MVP or omitted, creator_commission_percentage and partner_commission_percentage are both required. MULTI_CREATOR_COMMISSION permits total_commission_percentage alone. If either split is supplied, both must be supplied and their sum must equal total_commission_percentage."
           },
-          "product_ads_commission_rate": {
-            "description": "Product ID -> Ads commission, percentage * 100. Existing Athena range is\n100-8000; shop feature permission and campaign/Open Plan thresholds still apply.\nOnly keys for products in product_ids are accepted. A subset is allowed;\nomitted products have no ads commission supplied by this request."
+          "product_ads_commissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegisterSellerPartnerCampaignProductsRequestProductAdsCommission"
+            },
+            "description": "Optional per-product Shop Ads commission percentages. Each product_id must occur in product_ids and may appear only once, including numeric-equivalent IDs. A subset is allowed; omission does not supply an ads commission for that product. Shop feature permissions and campaign/Open Plan thresholds still apply."
           },
           "product_ids": {
             "type": "array",
@@ -103329,37 +103271,57 @@
             "format": "int64",
             "description": "Free-sample quota for each product in the batch, not a per-product map. Optional integer from 0 to 100000000; omission preserves the existing default and 0 is allowed."
           },
-          "total_commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Required. Total commission rate applied to the submitted batch of products, expressed as the percentage multiplied by 100 (1500 = 15%). When creator_commission_rate and partner_commission_rate are provided, their sum must equal total_commission_rate. Allowed range is 100-8000 (1%-80%)."
+          "total_commission_percentage": {
+            "type": "string",
+            "description": "Total commission percentage applied to every submitted product. Required. Use a decimal percentage with at most two fractional digits, from 1 to 80 inclusive; \"15\" means 15%. When campaign_detail.version from the 202612 campaign detail API is MVP or omitted, creator_commission_percentage and partner_commission_percentage are both required. MULTI_CREATOR_COMMISSION permits total_commission_percentage alone. If either split is supplied, both must be supplied and their sum must equal total_commission_percentage."
           }
         },
         "required": [
-          "campaign_contact_info",
+          "campaign_contacts",
           "product_ids",
-          "total_commission_rate"
+          "total_commission_percentage"
         ]
       },
-      "RegisterSellerPartnerCampaignProductsRequestCampaignContactInfo": {
+      "RegisterSellerPartnerCampaignProductsRequestCampaignContact": {
         "type": "object",
         "properties": {
-          "region_code": {
+          "calling_code": {
             "type": "string",
-            "description": "Supported country and calling-code pair from the registration country selector, for example US#1 or TH#66. Required for WhatsApp; optional and ignored for email. The pair is validated; phone ownership and WhatsApp account availability are not verified."
+            "description": "Country calling code as digits without +. Required for WHATSAPP and ignored for EMAIL. Use a supported pair from campaign_contacts; codes for a country are not interchangeable."
+          },
+          "country_code": {
+            "type": "string",
+            "description": "Country or territory code for a WHATSAPP contact; required for WHATSAPP, ignored for EMAIL. The complete allowed country_code/calling_code pairs are listed in the campaign_contacts description. Codes are the listed service-supported codes, including UK, XK and DG. GB and UK are both supported with calling_code 44."
           },
           "type": {
             "type": "string",
-            "description": "Contact method. At least one EMAIL entry is required; WHATSAPP is optional."
+            "description": "Contact method. EMAIL is an email address and is required once per request. WHATSAPP is a phone contact and may be supplied once."
           },
           "value": {
             "type": "string",
-            "description": "Plain email address for type EMAIL, without display names or Markdown. For type WHATSAPP, use 1-30 digits, optionally preceded by a plus sign. This sensitive value is not returned in error messages."
+            "description": "@redact For EMAIL, a plain email address without a display name or Markdown. For WHATSAPP, 1-30 digits optionally preceded by a plus sign. Do not include this sensitive value in client logs."
           }
         },
         "required": [
           "type",
           "value"
+        ]
+      },
+      "RegisterSellerPartnerCampaignProductsRequestProductAdsCommission": {
+        "type": "object",
+        "properties": {
+          "commission_percentage": {
+            "type": "string",
+            "description": "Shop Ads commission as a decimal percentage from 1 to 80 inclusive with at most two fractional digits. \"5\" means 5%."
+          },
+          "product_id": {
+            "type": "string",
+            "description": "Positive decimal product ID from product_ids, within the signed 64-bit range."
+          }
+        },
+        "required": [
+          "commission_percentage",
+          "product_id"
         ]
       },
       "RegisterSellerPartnerCampaignProductsResponse": {
@@ -105013,6 +104975,18 @@
               "$ref": "#/components/schemas/SampleApplicationStatusChangeWebhookDataProduct"
             },
             "description": "Product information."
+          },
+          "application_collaboration_source": {
+            "type": "string",
+            "description": "The collaboration source of the sample application.  \n Possible values are \n **OPEN_COLLABORATION** \n **TARGET_COLLABORATION** \n **AGENCY_CAMPAIGN_APPLY_BY_AGENCY** \n **AGENCY_CAMPAIGN_APPLY_BY_CREATOR**  \n **GROI, PLATFORM_SELLER_CAMPAIGN SELLER_RECRUITMENT_CAMPAIGN** \n **RECRUITMENT_INVITATION** \n The value reflects the actual source recorded for the application."
+          },
+          "target_collaboration_id": {
+            "type": "string",
+            "description": "The target collaboration invitation ID for sample applications that come from target collaboration. It is returned only when available for the actual application source."
+          },
+          "tiktok_shop_campaign_id": {
+            "type": "string",
+            "description": "The TikTok Shop campaign ID for sample applications that come from campaign collaboration. It is returned only when available for the actual application source."
           }
         }
       },
@@ -112626,7 +112600,7 @@
             "items": {
               "$ref": "#/components/schemas/SearchSellerPartnerCampaignsResponseDataCampaignDetail"
             },
-            "description": "Complete shared schema; actual fields depend on campaign type and list branch."
+            "description": "Campaigns matching the authorized shop and selected filters. Optional fields depend on campaign type and visibility."
           },
           "campaign_join_status_counts": {
             "type": "array",
@@ -112637,9 +112611,9 @@
           },
           "next_page_token": {
             "type": "string",
-            "description": "Pass this token unchanged to retrieve the next page. Empty when no further page is available within the supported query window."
+            "description": "Always present when data is returned. Opaque URL-safe continuation token. Pass it unchanged as page_token with the same page_size, filters and shop. Empty when there is no further accessible page; do not decode it or reuse it with another API version or endpoint."
           },
-          "total_num": {
+          "total_count": {
             "type": "integer",
             "format": "int64",
             "description": "Total matching campaigns, not the number of records in this page."
@@ -112666,16 +112640,15 @@
           },
           "campaign_name": {
             "type": "string",
-            "description": "Display name of the campaign."
+            "description": "@redact User-authored campaign display name. It can contain personal contact information."
           },
           "campaign_statistics": {
             "$ref": "#/components/schemas/SearchSellerPartnerCampaignsResponseDataCampaignDetailCampaignStatistic",
             "description": "Aggregate performance and participation statistics for the campaign."
           },
-          "commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Minimum commission rate required by the campaign, expressed as the percentage multiplied by\n100; for example, 1200 means 12%."
+          "commission_percentage": {
+            "type": "string",
+            "description": "Minimum commission required by the campaign, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
           },
           "description": {
             "type": "string",
@@ -112683,7 +112656,8 @@
           },
           "end_time": {
             "type": "string",
-            "description": "Campaign end time, as a Unix timestamp in milliseconds encoded as a string."
+            "format": "date-time",
+            "description": "Campaign end time. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable."
           },
           "is_target_campaign": {
             "type": "boolean",
@@ -112695,11 +112669,13 @@
           },
           "registration_end_time": {
             "type": "string",
-            "description": "End of the campaign registration window, as a Unix timestamp in milliseconds encoded as a\nstring."
+            "format": "date-time",
+            "description": "End of the campaign registration window. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable."
           },
           "registration_start_time": {
             "type": "string",
-            "description": "Start of the campaign registration window, as a Unix timestamp in milliseconds encoded as a\nstring."
+            "format": "date-time",
+            "description": "Start of the campaign registration window. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable."
           },
           "seller_campaign_extra": {
             "$ref": "#/components/schemas/SearchSellerPartnerCampaignsResponseDataCampaignDetailSellerCampaignExtra",
@@ -112707,52 +112683,53 @@
           },
           "start_time": {
             "type": "string",
-            "description": "Campaign start time, as a Unix timestamp in milliseconds encoded as a string."
+            "format": "date-time",
+            "description": "Campaign start time. RFC 3339 UTC instant, with exactly three fractional-second digits when millisecond precision is needed. Omitted when unavailable."
           },
           "status": {
             "type": "string",
-            "description": "Current campaign state. DRAFT is not submitted; SUBMITTED is submitted for review; ONLINE_REGISTRABLE accepts registration; ONLINE_UNREGISTRABLE is online but does not accept registration; ENDED has finished; DELETED has been deleted."
+            "description": "Current campaign state. DRAFT is not published. Publishing a valid draft submits it: SUBMITTED denotes a submitted campaign that has not yet entered its active time window, not an approval-review result. During the active time window it is ONLINE_REGISTRABLE; after the registration deadline an applicable campaign is ONLINE_UNREGISTRABLE. Passing the campaign end time, or a permitted offline action, yields ENDED. A permitted delete action yields DELETED; draft deletion and offline actions remain subject to campaign restrictions. ENDED and DELETED do not automatically reopen. These query APIs do not publish, end or delete campaigns, and invalid management transitions are rejected by their respective management operations. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings."
           },
           "type": {
             "type": "string",
-            "description": "Campaign creation type. AGENCY_INITIATED is created by an agency; SELLER_INITIATED is created by a seller; SELLER_INITIATED_SUB is an agency sub-campaign of a seller campaign; OPS_CAMPAIGN is created by operations; OPS_SUB_CAMPAIGN is a sub-campaign of an operations campaign."
+            "description": "Campaign creation type. AGENCY_INITIATED is created by an agency; SELLER_INITIATED is created by a seller; SELLER_INITIATED_SUB is an agency sub-campaign of a seller campaign; OPS_CAMPAIGN is created by operations; OPS_SUB_CAMPAIGN is a sub-campaign of an operations campaign. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings."
           }
         }
       },
       "SearchSellerPartnerCampaignsResponseDataCampaignDetailCampaignStatistic": {
         "type": "object",
         "properties": {
-          "applied_products_num": {
+          "applied_products_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of products submitted to the campaign."
           },
-          "closed_products_num": {
+          "closed_products_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of product registrations in the closed state."
           },
-          "declined_agency_num": {
+          "declined_agency_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of agencies that have declined participation in the campaign."
           },
-          "joined_agency_num": {
+          "joined_agency_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of agencies that have joined the campaign."
           },
-          "ongoing_products_num": {
+          "ongoing_products_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of products currently participating in the campaign."
           },
-          "pending_products_num": {
+          "pending_products_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of submitted products awaiting review."
           },
-          "rejected_products_num": {
+          "rejected_products_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of products rejected from the campaign."
@@ -112773,20 +112750,18 @@
             },
             "description": "Selected exclusive benefits, represented by the Starling keys from the campaign-\nconfiguration options."
           },
-          "invited_agency_num": {
+          "invited_agency_count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of agencies invited to the seller campaign."
           },
-          "max_total_commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Maximum total commission rate for the seller campaign, expressed as the percentage\nmultiplied by 100."
+          "max_total_commission_percentage": {
+            "type": "string",
+            "description": "Maximum total commission for the seller campaign, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
           },
-          "min_total_commission_rate": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Minimum total commission rate for the seller campaign, expressed as the percentage\nmultiplied by 100."
+          "min_total_commission_percentage": {
+            "type": "string",
+            "description": "Minimum total commission for the seller campaign, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
           },
           "objectives": {
             "type": "array",
@@ -112797,7 +112772,7 @@
           },
           "registration_type": {
             "type": "string",
-            "description": "Agency registration policy. ALL_AGENCIES allows all eligible agencies to register; INVITE_ONLY allows only invited agencies."
+            "description": "Agency registration policy. ALL_AGENCIES allows all eligible agencies to register; INVITE_ONLY allows only invited agencies. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings."
           },
           "sample_availability": {
             "type": "string",
@@ -112810,18 +112785,14 @@
         "properties": {
           "category": {
             "type": "string",
-            "description": "UNSPECIFIED is an unspecified category; JOINED is Manage; NOT_JOINED is Discover; CLOSED is Closed."
+            "description": "UNSPECIFIED is an unspecified category; JOINED is Manage; NOT_JOINED is Discover; CLOSED is Closed. Clients should tolerate new response enum values added in future revisions; existing values retain their meanings."
           },
           "count": {
             "type": "integer",
             "format": "int64",
             "description": "Number of campaigns in this join-status category."
           }
-        },
-        "required": [
-          "category",
-          "count"
-        ]
+        }
       },
       "SearchSessionsRequest": {
         "type": "object",
@@ -114945,7 +114916,7 @@
             "description": "Possible values: size_chart_common_size_type: Common; size_chart_size_type_regular: Regular; size_chart_size_type_juniors: Juniors; size_chart_size_type_plus: Plus; size_chart_size_type_big&tall: Big & Tall; size_chart_size_type_petite: Petite. Available values depend on the category."
           },
           "table": {
-            "$ref": "#/components/schemas/Table",
+            "$ref": "#/components/schemas/CreateSizeChartV2RequestSizeChartDataTable",
             "description": "Table containing headers and rows."
           },
           "unit_system": {
@@ -116222,47 +116193,15 @@
             "items": {
               "$ref": "#/components/schemas/Header"
             },
-            "description": "Ordered header definitions. Provide 1 to 20 headers."
+            "description": "Ordered column definitions. header_key identifies the column; header_value is its display title."
           },
           "rows": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TableRow"
-            },
-            "description": "Rows of the size chart. Provide 1 to 45 rows."
+            "description": "Rows in the current page. Each inner array contains cells in header order. Empty results return an empty array."
           }
         },
         "required": [
           "headers",
           "rows"
-        ]
-      },
-      "TableRow": {
-        "type": "object",
-        "properties": {
-          "cells": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TableRowCell"
-            },
-            "description": "Cells aligned by index with `table.headers`. Each row must contain exactly one cell for every header."
-          }
-        },
-        "required": [
-          "cells"
-        ]
-      },
-      "TableRowCell": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "string",
-            "maxLength": 32,
-            "description": "Cell value. Maximum length: 32 characters."
-          }
-        },
-        "required": [
-          "value"
         ]
       },
       "TargetCollaborationConflict": {
@@ -116354,20 +116293,18 @@
       "TierCommissionInfo": {
         "type": "object",
         "properties": {
-          "commission_rate_after_threshold": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Commission rate after the tier threshold is reached, expressed as the percentage multiplied\nby 100."
+          "initial_commission_percentage": {
+            "type": "string",
+            "description": "Commission before the sold-quantity threshold is reached, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
           },
-          "commission_rate_before_threshold": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Commission rate before the tier threshold is reached, expressed as the percentage multiplied\nby 100."
+          "threshold_commission_percentage": {
+            "type": "string",
+            "description": "Commission after the sold-quantity threshold is reached, expressed as a decimal percentage. For example, \"15\" means 15%, not 0.15%. This value is not multiplied by 100."
           },
-          "threshold": {
+          "threshold_quantity": {
             "type": "integer",
             "format": "int64",
-            "description": "Threshold at which the tiered commission changes from the rate before the threshold to the\nrate after it. The source plan defines the threshold unit and measurement window."
+            "description": "Number of sold product units at which the tiered commission changes from initial_commission_percentage to threshold_commission_percentage."
           }
         }
       },
