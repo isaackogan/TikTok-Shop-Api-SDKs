@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: TikTok Shop Partner API
-  version: 2026.12.04
+  version: 2026.12.07
   description: Generated from the TikTok Shop Partner Center documentation (https://partner.tiktokshop.com/docv2). Do not edit by hand.
 externalDocs:
   url: https://partner.tiktokshop.com/docv2
@@ -10711,6 +10711,228 @@ paths:
         - TikTok Shop Analytics
       x-tts-error-codes: []
       x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-product-score-trend-202611
+  /analytics/202611/shop_pages/performance_details:
+    get:
+      operationId: getShopPagePerformanceDetails
+      summary: Get Shop Page Performance Details
+      description: Returns shop page performance, traffic sources with interval values, and engagement conversion counts for one authorized shop. It returns all three modules. Traffic source UV sums and engagement UV are independent cumulative daily statistics and must not be substituted for each other. Missing values are omitted, and genuine zeros are retained.
+      tags:
+        - Analytics
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: start_date_ge
+          in: query
+          required: true
+          description: Inclusive start date. Require start before end; the end is exclusive. Do not silently shorten the requested range. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+          schema:
+            type: string
+            format: date
+        - name: end_date_lt
+          in: query
+          required: true
+          description: Exclusive end date. Require start before end; the end is exclusive. Do not silently shorten the requested range. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+          schema:
+            type: string
+            format: date
+        - name: currency
+          in: query
+          required: false
+          description: Currency selection for returned amounts. Only LOCAL is supported; LOCAL selects the shop's local currency and is the default when omitted.
+          schema:
+            type: string
+        - name: granularity
+          in: query
+          required: false
+          description: ALL (default) returns traffic source totals without intervals. 1D additionally returns daily traffic source intervals in the shop analysis timezone. Performance and conversion metrics summarize the complete requested date range for both values.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetShopPagePerformanceDetailsResponse"
+              example:
+                code: 0
+                data:
+                  conversion:
+                    metrics:
+                      estimated_customers: 70
+                      page_views: 4000
+                      unique_views: 2200
+                  latest_available_date: 2026-11-12
+                  performance:
+                    metrics:
+                      aov:
+                        amount: "20"
+                        currency: USD
+                      gmv:
+                        amount: "1200"
+                        currency: USD
+                      page_views: 4000
+                      view_to_order_rate: "0.0150"
+                  traffic_sources:
+                    granularity: ALL
+                    sources:
+                      - intervals:
+                          - date: 2026-11-10
+                            page_views: 1000
+                            unique_views: 600
+                        page_view_share: "0.2500"
+                        page_views: 1000
+                        traffic_source: SEARCH
+                        unique_view_share: "0.2500"
+                        unique_views: 600
+                      - intervals:
+                          - date: 2026-11-10
+                            page_views: 1000
+                            unique_views: 600
+                        page_view_share: "0.2500"
+                        page_views: 1000
+                        traffic_source: PROFILE
+                        unique_view_share: "0.2500"
+                        unique_views: 600
+                      - intervals:
+                          - date: 2026-11-10
+                            page_views: 1000
+                            unique_views: 600
+                        page_view_share: "0.2500"
+                        page_views: 1000
+                        traffic_source: CART
+                        unique_view_share: "0.2500"
+                        unique_views: 600
+                      - intervals:
+                          - date: 2026-11-10
+                            page_views: 1000
+                            unique_views: 600
+                        page_view_share: "0.2500"
+                        page_views: 1000
+                        traffic_source: PDP
+                        unique_view_share: "0.2500"
+                        unique_views: 600
+                    totals:
+                      page_views: 4000
+                      source_unique_views_sum: 2400
+                message: Success
+                request_id: 202203070749000101890810281E8C70B7
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-shop-page-performance-details-202611
+  /analytics/202611/shop_pages/performance_overview:
+    get:
+      operationId: getShopPagePerformanceOverview
+      summary: Get Shop Page Performance Overview
+      description: Returns shop page performance and paginated top products for one authorized shop. ALL (default) returns key_metrics and top_products; 1D returns trend and top_products. Product sorting and pagination affect only top_products. Default product ordering is gmv descending, then product ID ascending; missing sort values are last. Dates use the shop analysis timezone and supported source range; unavailable metadata is omitted without changing the requested dates.
+      tags:
+        - Analytics
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: start_date_ge
+          in: query
+          required: true
+          description: Inclusive start date. Require start before end; the end is exclusive. Do not silently shorten the requested range. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+          schema:
+            type: string
+            format: date
+        - name: end_date_lt
+          in: query
+          required: true
+          description: Exclusive end date. Require start before end; the end is exclusive. Do not silently shorten the requested range. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+          schema:
+            type: string
+            format: date
+        - name: currency
+          in: query
+          required: false
+          description: Currency selection for returned amounts. Only LOCAL is supported; LOCAL selects the shop's local currency and is the default when omitted.
+          schema:
+            type: string
+        - name: granularity
+          in: query
+          required: false
+          description: ALL (default) returns key_metrics for the complete requested date range. 1D returns trend with daily intervals in the shop analysis timezone. Both values return top_products.
+          schema:
+            type: string
+        - name: sort_field
+          in: query
+          required: false
+          description: "Metric field to sort. Supported metric field names: gmv, items_sold. Missing values sort last; equal values use product ID ascending. Sorting applies only to the product list."
+          schema:
+            type: string
+        - name: sort_order
+          in: query
+          required: false
+          description: Sort order for the selected metric. Defaults to DESC.
+          schema:
+            type: string
+        - name: page_size
+          in: query
+          required: false
+          description: Products per page, from 1 to 100. Default 10; changing page size starts a new pagination sequence.
+          schema:
+            type: integer
+            format: int64
+        - name: page_token
+          in: query
+          required: false
+          description: Opaque continuation token from next_page_token. Omit or pass an empty string for the first page. Keep shop, dates, currency, sort and page size unchanged; an invalid or expired token returns an error. Pagination is stable within one data snapshot, not across refreshes.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetShopPagePerformanceOverviewResponse"
+              example:
+                code: 0
+                data:
+                  key_metrics:
+                    metrics:
+                      gmv:
+                        amount: "1200"
+                        currency: USD
+                      items_sold: 80
+                      orders: 60
+                      view_to_order_rate: "0.0150"
+                  latest_available_date: 2026-11-12
+                  next_page_token: ""
+                  top_products:
+                    products:
+                      - id: "7490000000000000002"
+                        metrics:
+                          gmv:
+                            amount: "1200"
+                            currency: USD
+                          items_sold: 80
+                        product_info:
+                          image_url: https://example.com/product-image.jpg
+                          title: Subscription coffee beans
+                  total_count: 1
+                  trend:
+                    granularity: ALL
+                    intervals:
+                      - date: 2026-11-10
+                        metrics:
+                          gmv:
+                            amount: "1200"
+                            currency: USD
+                          items_sold: 80
+                          orders: 60
+                          view_to_order_rate: "0.0150"
+                message: Success
+                request_id: 202203070749000101890810281E8C70B7
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-shop-page-performance-overview-202611
   /analytics/202611/shop_performances/metrics:
     get:
       operationId: getSPSMetrics
@@ -12131,6 +12353,298 @@ paths:
         - code: "36009003"
           message: Internal error. Please try again. If the issue persists after multiple attempts, please contact platform support.
       x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-shop-sku-performance-list-202611
+  /analytics/202611/shop_subscriptions/performance_overview:
+    get:
+      operationId: getShopSubscriptionPerformanceOverview
+      summary: Get Shop Subscription Performance Overview
+      description: Returns all subscription analysis modules for one authorized shop using the same dates, product and cohort filters. granularity=ALL (default) returns only data.metric, containing key metrics, GMV breakdown and cancellation analysis. granularity=1D returns only data.trend, whose daily intervals contain all three modules. Module selection is not supported. Missing or not-applicable values are omitted; genuine zeros are retained.
+      tags:
+        - Analytics
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: start_date_ge
+          in: query
+          required: true
+          description: Inclusive start date. Require start before end; the end is exclusive. Do not silently shorten the requested range. Query 1 to 180 calendar days, with start no earlier than 2026-03-01 and the last requested day no later than the common source ready date. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+          schema:
+            type: string
+            format: date
+        - name: end_date_lt
+          in: query
+          required: true
+          description: Exclusive end date. Require start before end; the end is exclusive. Do not silently shorten the requested range. Query 1 to 180 calendar days, with start no earlier than 2026-03-01 and the last requested day no later than the common source ready date. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+          schema:
+            type: string
+            format: date
+        - name: product_id
+          in: query
+          required: false
+          description: Optional positive decimal product ID within signed int64 range. Omit for shop scope; the product must belong to the authorized shop. Empty, negative, nondecimal or unauthorized IDs are rejected.
+          schema:
+            type: string
+        - name: cohort_month
+          in: query
+          required: false
+          description: Sign-up cohort filter. ALL means all cohorts; otherwise use a valid YYYY-MM from 2026-03 through the common ready month. Specific cohorts omit ALL-only metrics and unavailable one-time GMV.
+          schema:
+            type: string
+        - name: currency
+          in: query
+          required: false
+          description: Currency selection for returned amounts. Only LOCAL is supported; LOCAL selects the shop's local currency and is the default when omitted.
+          schema:
+            type: string
+        - name: granularity
+          in: query
+          required: false
+          description: ALL (default) returns the complete interval summary in data.metric only; 1D returns the complete daily analysis in data.trend only. Every business module participates in either shape. Empty or unsupported values are rejected.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetShopSubscriptionPerformanceOverviewResponse"
+              example:
+                code: 0
+                data:
+                  latest_available_date: 2026-11-12
+                  metric:
+                    cancellation_analysis:
+                      reasons:
+                        - cancellation_count: 5
+                          ratio: "0.6250"
+                          reason_code: no_longer_needed
+                          reason_name: no_longer_needed
+                        - cancellation_count: 3
+                          ratio: "0.3750"
+                          reason_code: too_expensive
+                          reason_name: too_expensive
+                      total_cancellations: 8
+                    gmv_breakdown:
+                      first_subscription_order_gmv:
+                        amount: "400"
+                        currency: USD
+                      one_time_order_gmv:
+                        amount: "2800"
+                        currency: USD
+                      recurring_subscription_order_gmv:
+                        amount: "800"
+                        currency: USD
+                    key_metrics:
+                      metrics:
+                        active_subscriptions: "40.5"
+                        aov:
+                          amount: "20"
+                          currency: USD
+                        avg_active_subscribers: "30.5"
+                        avg_orders_per_subscriber: "2"
+                        new_subscriptions: 10
+                        retention_rate: "0.8000"
+                        subscription_gmv:
+                          amount: "1200"
+                          currency: USD
+                        subscription_gmv_share: "0.3000"
+                        subscription_orders: 60
+                message: Success
+                request_id: example-request-id
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-shop-subscription-performance-overview-202611
+  /analytics/202611/shop_subscriptions/products/performance:
+    get:
+      operationId: getShopSubscriptionProductPerformanceList
+      summary: Get Shop Subscription Product Performance List
+      description: Returns paginated subscription product performance for one authorized shop and date range, using the ALL cohort. All metric columns are independent of the selected sort field. Current product metadata may be omitted on display lookup failure; product authorization must still succeed. Default ordering is subscription_gmv descending, then product ID ascending; missing sort values are last.
+      tags:
+        - Analytics
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: start_date_ge
+          in: query
+          required: true
+          description: Inclusive start date. Require start before end; the end is exclusive. Do not silently shorten the requested range. Query 1 to 180 calendar days, with start no earlier than 2026-03-01 and the last requested day no later than the common source ready date. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+          schema:
+            type: string
+            format: date
+        - name: end_date_lt
+          in: query
+          required: true
+          description: Exclusive end date. Require start before end; the end is exclusive. Do not silently shorten the requested range. Query 1 to 180 calendar days, with start no earlier than 2026-03-01 and the last requested day no later than the common source ready date. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+          schema:
+            type: string
+            format: date
+        - name: product_id
+          in: query
+          required: false
+          description: Optional positive decimal product ID within signed int64 range. Omit for shop scope; the product must belong to the authorized shop. Empty, negative, nondecimal or unauthorized IDs are rejected.
+          schema:
+            type: string
+        - name: currency
+          in: query
+          required: false
+          description: Currency selection for returned amounts. Only LOCAL is supported; LOCAL selects the shop's local currency and is the default when omitted.
+          schema:
+            type: string
+        - name: sort_field
+          in: query
+          required: false
+          description: "Metric field to sort. Supported metric field names: subscription_gmv, subscription_orders, new_subscriptions, active_subscriptions, retention_rate, aov, avg_active_subscribers, subscription_gmv_share, avg_orders_per_subscriber. Missing values sort last; equal values use product ID ascending. Sorting applies only to the product list."
+          schema:
+            type: string
+        - name: sort_order
+          in: query
+          required: false
+          description: Sort order for the selected metric. Defaults to DESC.
+          schema:
+            type: string
+        - name: page_size
+          in: query
+          required: false
+          description: Products per page, from 1 to 100. Default 10; changing page size starts a new pagination sequence.
+          schema:
+            type: integer
+            format: int64
+        - name: page_token
+          in: query
+          required: false
+          description: Opaque continuation token from next_page_token. Omit or pass an empty string for the first page. Keep shop, dates, product, currency, sort and page size unchanged; an invalid or expired token returns an error. Pagination is stable within one data snapshot, not across refreshes.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetShopSubscriptionProductPerformanceListResponse"
+              example:
+                code: 0
+                data:
+                  latest_available_date: 2026-11-12
+                  next_page_token: ""
+                  products:
+                    - id: "7490000000000000002"
+                      metrics:
+                        active_subscriptions: "40.5"
+                        aov:
+                          amount: "20"
+                          currency: USD
+                        avg_active_subscribers: "30.5"
+                        avg_orders_per_subscriber: "2"
+                        new_subscriptions: 10
+                        retention_rate: "0.8000"
+                        subscription_gmv:
+                          amount: "1200"
+                          currency: USD
+                        subscription_gmv_share: "0.3000"
+                        subscription_orders: 60
+                      product_info:
+                        image_url: https://example.com/product-image.jpg
+                        title: Subscription coffee beans
+                  total_count: 1
+                message: Success
+                request_id: 202203070749000101890810281E8C70B7
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-shop-subscription-product-performance-list-202611
+  /analytics/202611/shop_subscriptions/retention_analysis:
+    get:
+      operationId: getShopSubscriptionRetentionAnalysis
+      summary: Get Shop Subscription Retention Analysis
+      description: Returns the latest subscription frequency snapshot and cohort retention matrix for one authorized shop. Both required sources use the same actual snapshot date. Module selection, date range, historical snapshot, cohort filter, currency and pagination inputs are not accepted.
+      tags:
+        - Analytics
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: product_id
+          in: query
+          required: false
+          description: Optional positive decimal product ID within signed int64 range. Omit for shop scope; the product must belong to the authorized shop. Empty, negative, nondecimal or unauthorized IDs are rejected.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetShopSubscriptionRetentionAnalysisResponse"
+              example:
+                code: 0
+                data:
+                  cohort_retention:
+                    latest_retention_month: 2026-11
+                    max_month_offset: 5
+                    rows:
+                      - base_subscriptions: 100
+                        cells:
+                          - month_offset: 0
+                            retained_subscriptions: 80
+                            retention_rate: "0.8000"
+                        cohort_month: 2026-09
+                  frequency_distribution:
+                    buckets:
+                      - active_subscribers: 30
+                        frequency: 2 weeks
+                  snapshot_date: 2026-11-12
+                message: Success
+                request_id: 202203070749000101890810281E8C70B7
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-shop-subscription-retention-analysis-202611
+  /analytics/202611/shop_tab/overview:
+    get:
+      operationId: getShopTabOverview
+      summary: Get Shop Tab Overview
+      description: Returns the shop sales decision used by the Shop Tab overview. The server generates the assessment window from current date minus 365 days through current date, inclusive, and returns previous-complete-month shop reference metrics only for the no-sales branch. Caller dates, sections, granularity and pagination are not accepted. Unknown or failed sales decisions return an error; they do not default to no sales.
+      tags:
+        - Analytics
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: currency
+          in: query
+          required: false
+          description: Currency selection for returned amounts. Only LOCAL is supported; LOCAL selects the shop's local currency and is the default when omitted.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetShopTabOverviewResponse"
+              example:
+                code: 0
+                data:
+                  country_customer_number: "0"
+                  gmv:
+                    amount: "0"
+                    currency: USD
+                  is_seller_without_sale: true
+                  items_sold: 0
+                  latest_available_date: 2026-11-12
+                  product_impressions: 24000
+                message: Success
+                request_id: 202203070749000101890810281E8C70B7
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-shop-tab-overview-202611
   /authorization/202309/shops:
     get:
       operationId: getAuthorizedShops
@@ -15231,6 +15745,7 @@ paths:
                         hazmat_handling_fee: "0"
                         non_standard_weight_fee: "0"
                         non_standard_dimension_fee: "0"
+                        fuel_surcharge_fee_amount: "0"
                       fee_tax_amount: "-30"
                       fee_tax_breakdown:
                         fee:
@@ -15470,6 +15985,7 @@ paths:
                         hazmat_handling_fee: "0"
                         non_standard_weight_fee: "0"
                         non_standard_dimension_fee: "0"
+                        fuel_surcharge_fee_amount: "0"
                       fee_tax_amount: "-30"
                       fee_tax_breakdown:
                         fee:
@@ -17620,7 +18136,9 @@ paths:
     post:
       operationId: createPackages
       summary: Create Packages
-      description: Use this API to ship orders (purchase labels). This API is available in the US, UK, EMEA, and JP regions. The shipping fee and delivery time is an estimate only and is based on the package dimensions and weight you provided.
+      description: |-
+        Use this API to ship orders (purchase labels). We recommend using the latest version of this API 202512, which is available in the US, UK, EMEA, and JP regions. Version 202309 is available for the US region only.
+        The shipping fee and delivery time is an estimate only and is based on the package dimensions and weight you provided.
       tags:
         - Fulfillment
       parameters:
@@ -22526,6 +23044,9 @@ paths:
               selling_format: FIXED_PRICE
               is_live_quick: false
               is_blind_box: false
+              product_features:
+                - feature_key: MEMBER_EXCLUSIVE
+                  enable: false
       responses:
         "200":
           description: Success
@@ -25617,6 +26138,12 @@ paths:
               return_draft_version: true
               locale: en-US
               include_live_quick_products: false
+              keyword: apple
+              product_field_options:
+                - title
+                - status
+              sku_field_options:
+                - seller_sku
       responses:
         "200":
           description: Success
@@ -26335,6 +26862,9 @@ paths:
               selling_format: FIXED_PRICE_AND_LIVE_AUCTION
               is_live_quick: false
               is_blind_box: false
+              product_features:
+                - feature_key: MEMBER_EXCLUSIVE
+                  enable: false
       responses:
         "200":
           description: Success
@@ -27079,6 +27609,9 @@ paths:
               video:
                 id: v09e40f40000cfu0ovhc77ub7fl97k4w
               is_blind_box: false
+              product_features:
+                - feature_key: MEMBER_EXCLUSIVE
+                  enable: false
       responses:
         "200":
           description: Success
@@ -37028,6 +37561,18 @@ components:
             - `CANCELLATION_REQUEST_SUCCESS`
             - `CANCELLATION_REQUEST_CANCEL`
             - `CANCELLATION_REQUEST_COMPLETE`
+    CancellationAnalysis:
+      type: object
+      properties:
+        reasons:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetShopSubscriptionPerformanceOverviewResponseDataMetricCancellationAnalysisReason"
+          description: Top 5 reasons for the complete requested date range, ordered by cancellation_count descending, then reason_code ascending. Ratios use all valid reasons as the denominator. This array is returned only when cancellation_analysis is present.
+        total_cancellations:
+          type: integer
+          format: int64
+          description: Count over all valid nonempty reasons before truncation, excluding nonpositive source counts.
     CancellationStatusChangeWebhook:
       type: object
       properties:
@@ -40822,12 +41367,14 @@ components:
           enum:
             - CM
             - INCH
+          x-enum-descriptions:
+            - Used in the UK, EMEA, and JP
+            - Used in the US
           description: |-
-            The unit of measurement for the package dimensions. For packages in the US, use `INCH`.
-
+            The unit of measurement for the package dimensions.
             Available values:
-            - `CM`
-            - `INCH`
+            - CM: Used in the UK, EMEA, and JP
+            - INCH: Used in the US
       required:
         - length
         - width
@@ -40855,12 +41402,14 @@ components:
           enum:
             - GRAM
             - POUND
+          x-enum-descriptions:
+            - Used in the UK, EMEA, and JP
+            - Used in the US
           description: |-
             The unit of measurement for the package weight.
-
             Available values:
-            - `GRAM`
-            - `POUND`
+            - GRAM: Used in the UK, EMEA, and JP
+            - POUND: Used in the US
       required:
         - value
         - unit
@@ -41257,7 +41806,9 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/ProductTagOperation"
-          description: "product tag to identity special type product.Possible values: AUCTION"
+          description: |-
+            product tag to identity special type product
+            Possible values: AUCTION
         purchase_order_quantity_limit:
           $ref: "#/components/schemas/PurchaseOrderQuantityLimit"
           description: Purchase quantity limits applied to each SKU of the product. Use the child fields to set the maximum quantity per order and the cumulative quantity across orders.
@@ -41276,6 +41827,11 @@ components:
         is_blind_box:
           type: boolean
           description: "Whether the product is a blind box of lucky bag. For example: PopMart"
+        product_features:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductFeature"
+          description: product feature to identity special type product
       required:
         - category_id
         - main_images
@@ -44249,7 +44805,9 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/ProductTagOperation"
-          description: Legacy operations for enabling or disabling the `AUCTION` product tag. If `selling_format` is provided, it takes precedence over this field.
+          description: |-
+            product tag to identity special type product
+            Possible values: AUCTION
         purchase_order_quantity_limit:
           $ref: "#/components/schemas/PurchaseOrderQuantityLimit"
           description: Purchase quantity limits applied to each SKU of the product, including the maximum quantity per order and the cumulative quantity across orders.
@@ -44268,6 +44826,11 @@ components:
         is_blind_box:
           type: boolean
           description: "Whether the product is a blind box of lucky bag. For example: PopMart"
+        product_features:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductFeature"
+          description: product feature to identity special type product
       required:
         - category_id
         - main_images
@@ -45102,6 +45665,15 @@ components:
           description: Values to include for this dimension. Use dimensions[].values[].value from the catalog or options[].value from dimension candidate search. For author_id, use creators instead.
       required:
         - code
+    FirstSubscriptionOrderGmv:
+      type: object
+      properties:
+        amount:
+          type: string
+          description: Monetary value in the indicated currency, rounded to the currency precision and without unnecessary trailing zeros. Decimal string; preserve precision and omit an unavailable value.
+        currency:
+          type: string
+          description: ISO 4217 currency code of the amount in the shop's local currency, such as USD or GBP.
     FlammableLiquidsExtraInfo:
       type: object
       properties:
@@ -60034,9 +60606,11 @@ components:
             type: string
             enum:
               - AUCTION
+              - MEMBER_EXCLUSIVE
+              - LIVE_ONLY
           description: |-
             Product tag to identity special type product
-            Possible values: AUCTION
+            Possible values: AUCTION,MEMBER_EXCLUSIVE,LIVE_ONLY
         product_types:
           type: array
           items:
@@ -64440,6 +65014,268 @@ components:
         pixel_name:
           type: string
           description: Display name of the Pixel as returned by the report data source.
+    GetShopPagePerformanceDetailsResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetShopPagePerformanceDetailsResponseData"
+    GetShopPagePerformanceDetailsResponseData:
+      type: object
+      properties:
+        conversion:
+          $ref: "#/components/schemas/GetShopPagePerformanceDetailsResponseDataConversion"
+          description: Conversion funnel counts from the independent shop engagement analysis source.
+        latest_available_date:
+          type: string
+          format: date
+          description: Latest common ready date of the analytics sources required for the returned modules. It may be later than the requested last day; never substitutes for the requested date range. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+        performance:
+          $ref: "#/components/schemas/GetShopPagePerformanceDetailsResponseDataPerformance"
+          description: Current-period shop page performance metrics for the requested date range.
+        traffic_sources:
+          $ref: "#/components/schemas/GetShopPagePerformanceDetailsResponseDataTrafficSource"
+          description: Traffic source totals for the requested date range, with daily source intervals returned only for granularity=1D.
+    GetShopPagePerformanceDetailsResponseDataConversion:
+      type: object
+      properties:
+        metrics:
+          $ref: "#/components/schemas/GetShopPagePerformanceDetailsResponseDataConversionMetric"
+          description: Shop engagement counts.
+    GetShopPagePerformanceDetailsResponseDataConversionMetric:
+      type: object
+      properties:
+        estimated_customers:
+          type: integer
+          format: int64
+          description: Sum of daily paying-customer counts, without cross-day deduplication; this is not an order count.
+        page_views:
+          type: integer
+          format: int64
+          description: Shop page views from the engagement source.
+        unique_views:
+          type: integer
+          format: int64
+          description: Sum of daily shop unique-view counts, without cross-day deduplication. Never derive from traffic source totals.
+    GetShopPagePerformanceDetailsResponseDataPerformance:
+      type: object
+      properties:
+        metrics:
+          $ref: "#/components/schemas/GetShopPagePerformanceDetailsResponseDataPerformanceMetric"
+          description: Shop page performance for the requested date range.
+    GetShopPagePerformanceDetailsResponseDataPerformanceMetric:
+      type: object
+      properties:
+        aov:
+          $ref: "#/components/schemas/Aov"
+          description: Local-currency GMV divided by main-order count using the defined analysis source; omitted for an unavailable or zero denominator. Omitted when unavailable; amounts use the shop's local currency.
+        gmv:
+          $ref: "#/components/schemas/Gmv"
+          description: GMV attributed to the shop page. Omitted when unavailable; amounts use the shop's local currency.
+        page_views:
+          type: integer
+          format: int64
+          description: Number of shop page views.
+        view_to_order_rate:
+          type: string
+          description: Shop page main-order count divided by page views; not the mean of daily rates. Decimal fraction from 0 to 1, rounded to four decimal places; 0.2500 means 25%. Omitted when unavailable or the denominator is zero.
+    GetShopPagePerformanceDetailsResponseDataTrafficSource:
+      type: object
+      properties:
+        granularity:
+          type: string
+          description: ALL returns source totals without intervals. 1D additionally returns daily source intervals in the shop analysis timezone.
+        sources:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetShopPagePerformanceDetailsResponseDataTrafficSourceSource"
+          description: Observed traffic source groups ordered by page_views descending, then traffic_source ascending. Empty results use []; overlapping parent and child search groups are not added.
+        totals:
+          $ref: "#/components/schemas/GetShopPagePerformanceDetailsResponseDataTrafficSourceTotal"
+          description: Totals of complete, mutually exclusive source groups.
+    GetShopPagePerformanceDetailsResponseDataTrafficSourceSource:
+      type: object
+      properties:
+        intervals:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetShopPagePerformanceDetailsResponseDataTrafficSourceSourceInterval"
+          description: Returned only for granularity=1D. Daily values for this source, ordered by interval start date ascending. Only observed dates are returned; confirmed zeros are preserved.
+        page_view_share:
+          type: string
+          description: This source page views divided by totals.page_views. Decimal fraction from 0 to 1, rounded to four decimal places; 0.2500 means 25%. Omitted when unavailable or the denominator is zero.
+        page_views:
+          type: integer
+          format: int64
+          description: Page views from this source for the requested interval.
+        traffic_source:
+          type: string
+          description: "Traffic source. SEARCH: goods/general search; PROFILE: profile; CART: shopping cart; PDP: product detail page; VIDEO: video; LIVE: livestream; IM: instant messaging; ORDER_CENTER: order center; OTHER: other or unrecognized mutually exclusive sources."
+        unique_view_share:
+          type: string
+          description: This source accumulated unique views divided by totals.source_unique_views_sum. Decimal fraction from 0 to 1, rounded to four decimal places; 0.2500 means 25%. Omitted when unavailable or the denominator is zero.
+        unique_views:
+          type: integer
+          format: int64
+          description: Source daily unique-view counts accumulated across days; not deduplicated across days or sources.
+    GetShopPagePerformanceDetailsResponseDataTrafficSourceSourceInterval:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+          description: Start date of this interval. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+        page_views:
+          type: integer
+          format: int64
+          description: Page views from this source in the selected interval.
+        unique_views:
+          type: integer
+          format: int64
+          description: Daily unique views from this source.
+    GetShopPagePerformanceDetailsResponseDataTrafficSourceTotal:
+      type: object
+      properties:
+        page_views:
+          type: integer
+          format: int64
+          description: Sum of the source page-view counts.
+        source_unique_views_sum:
+          type: integer
+          format: int64
+          description: Sum of accumulated source unique-view counts; not deduplicated shop-level visitors.
+    GetShopPagePerformanceOverviewResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetShopPagePerformanceOverviewResponseData"
+    GetShopPagePerformanceOverviewResponseData:
+      type: object
+      properties:
+        key_metrics:
+          $ref: "#/components/schemas/GetShopPagePerformanceOverviewResponseDataKeyMetric"
+          description: Returned only for granularity=ALL. Shop page key metrics for the complete requested date range.
+        latest_available_date:
+          type: string
+          format: date
+          description: Latest common ready date of the analytics sources required for the returned modules. It may be later than the requested last day; never substitutes for the requested date range. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+        next_page_token:
+          type: string
+          description: Opaque URL-safe continuation token. Return an empty string at the last page; pass a nonempty token unchanged on the next request.
+        top_products:
+          $ref: "#/components/schemas/GetShopPagePerformanceOverviewResponseDataTopProduct"
+          description: Top product performance for the selected page; sort and pagination affect only this module.
+        total_count:
+          type: integer
+          format: int64
+          description: Total products matching the same filters, independent of the current page length; returned even for an empty or out-of-range page.
+        trend:
+          $ref: "#/components/schemas/GetShopPagePerformanceOverviewResponseDataTrend"
+          description: Returned only for granularity=1D. Daily shop page key metrics for the complete requested date range.
+      required:
+        - next_page_token
+    GetShopPagePerformanceOverviewResponseDataKeyMetric:
+      type: object
+      properties:
+        metrics:
+          $ref: "#/components/schemas/GetShopPagePerformanceOverviewResponseDataKeyMetricMetric"
+          description: Shop page metrics for the complete requested date range, returned under granularity=ALL.
+    GetShopPagePerformanceOverviewResponseDataKeyMetricMetric:
+      type: object
+      properties:
+        gmv:
+          $ref: "#/components/schemas/Gmv"
+          description: GMV attributed to the shop page. Omitted when unavailable; amounts use the shop's local currency.
+        items_sold:
+          type: integer
+          format: int64
+          description: Items sold attributed to the shop page.
+        orders:
+          type: integer
+          format: int64
+          description: Main orders attributed to the shop page.
+        view_to_order_rate:
+          type: string
+          description: Shop page main-order count divided by page views; not the average of daily rates. Decimal fraction from 0 to 1, rounded to four decimal places; 0.2500 means 25%. Omitted when unavailable or the denominator is zero.
+    GetShopPagePerformanceOverviewResponseDataTopProduct:
+      type: object
+      properties:
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetShopPagePerformanceOverviewResponseDataTopProductProduct"
+          description: Current page of products. Empty results use [].
+    GetShopPagePerformanceOverviewResponseDataTopProductProduct:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Positive decimal product identifier; represented as a string to preserve precision.
+        metrics:
+          $ref: "#/components/schemas/GetShopPagePerformanceOverviewResponseDataTopProductProductMetric"
+          description: Shop page product metrics; both values are independent of the selected sort field.
+        product_info:
+          $ref: "#/components/schemas/GetShopPagePerformanceOverviewResponseDataTopProductProductProductInfo"
+          description: Current online product display metadata, not a historical snapshot. Omitted if display metadata is unavailable; ownership must still be verified.
+    GetShopPagePerformanceOverviewResponseDataTopProductProductMetric:
+      type: object
+      properties:
+        gmv:
+          $ref: "#/components/schemas/Gmv"
+          description: GMV attributed to this shop page product. Omitted when unavailable; amounts use the shop's local currency.
+        items_sold:
+          type: integer
+          format: int64
+          description: Items sold attributed to this shop page product.
+    GetShopPagePerformanceOverviewResponseDataTopProductProductProductInfo:
+      type: object
+      properties:
+        image_url:
+          type: string
+          description: Public HTTPS URL of the current product image, not an image URI. Omitted when unavailable.
+        title:
+          type: string
+          description: Current online product title, retained in its original language.
+    GetShopPagePerformanceOverviewResponseDataTrend:
+      type: object
+      properties:
+        granularity:
+          type: string
+          description: Granularity of the returned daily trend. 1D means one calendar day in the shop analysis timezone.
+        intervals:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetShopPagePerformanceOverviewResponseDataTrendInterval"
+          description: Daily intervals returned only for granularity=1D, ordered by interval start date ascending. Empty results use []; never average daily rates to derive the summary.
+    GetShopPagePerformanceOverviewResponseDataTrendInterval:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+          description: Start date of this interval. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+        metrics:
+          $ref: "#/components/schemas/GetShopPagePerformanceOverviewResponseDataKeyMetricMetric"
+          description: Shop page metrics for this daily interval, returned under granularity=1D.
     GetShopPerformancePerHourResponse:
       type: object
       properties:
@@ -68160,6 +68996,304 @@ components:
           type: integer
           format: int64
           description: Number of SKU units sold.
+    GetShopSubscriptionPerformanceOverviewResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetShopSubscriptionPerformanceOverviewResponseData"
+    GetShopSubscriptionPerformanceOverviewResponseData:
+      type: object
+      properties:
+        latest_available_date:
+          type: string
+          format: date
+          description: Latest common ready date of the analytics sources required for the returned modules. It may be later than the requested last day; never substitutes for the requested date range. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+        metric:
+          $ref: "#/components/schemas/GetShopSubscriptionPerformanceOverviewResponseDataMetric"
+          description: Returned only for granularity=ALL. Includes every summary module for the requested interval; data.trend is omitted.
+        trend:
+          $ref: "#/components/schemas/GetShopSubscriptionPerformanceOverviewResponseDataTrend"
+          description: Returned only for granularity=1D. Each daily interval includes subscription metrics, GMV breakdown and cancellation analysis; data.metric is omitted.
+    GetShopSubscriptionPerformanceOverviewResponseDataMetric:
+      type: object
+      properties:
+        cancellation_analysis:
+          $ref: "#/components/schemas/CancellationAnalysis"
+          description: Cancellation total and reasons for the complete requested date range under granularity=ALL. Totals include all valid reasons before truncation. The entire cancellation_analysis object is omitted when there are no valid positive cancellation counts.
+        gmv_breakdown:
+          $ref: "#/components/schemas/GmvBreakdown"
+          description: GMV behavior breakdown for the same requested range or daily interval. Specific cohorts omit one-time order GMV; missing values are omitted.
+        key_metrics:
+          $ref: "#/components/schemas/GetShopSubscriptionPerformanceOverviewResponseDataMetricKeyMetric"
+          description: Subscription key metrics for the whole requested interval; all business modules participate.
+    GetShopSubscriptionPerformanceOverviewResponseDataMetricCancellationAnalysisReason:
+      type: object
+      properties:
+        cancellation_count:
+          type: integer
+          format: int64
+          description: Exact positive number of cancellations with this valid reason.
+        ratio:
+          type: string
+          description: Reason cancellations divided by all valid reason cancellations, including reasons outside the returned top group. Decimal fraction from 0 to 1, rounded to four decimal places; 0.2500 means 25%. Omitted when unavailable or the denominator is zero.
+        reason_code:
+          type: string
+          description: Opaque nonempty cancellation reason identifier from the analysis source. Use it for grouping; new source identifiers may appear.
+        reason_name:
+          type: string
+          description: Current source reason label; currently identical to reason_code. It is not a translated label.
+    GetShopSubscriptionPerformanceOverviewResponseDataMetricKeyMetric:
+      type: object
+      properties:
+        metrics:
+          $ref: "#/components/schemas/GetShopSubscriptionPerformanceOverviewResponseDataMetricKeyMetricMetric"
+          description: Subscription metrics for the requested range or daily interval. Genuine zeros are retained; missing, unavailable and not-applicable metrics are omitted.
+    GetShopSubscriptionPerformanceOverviewResponseDataMetricKeyMetricMetric:
+      type: object
+      properties:
+        active_subscriptions:
+          type: string
+          description: Mean daily active subscription count over the requested range; a daily interval carries its daily statistic. Decimal string; preserve precision and omit an unavailable value.
+        aov:
+          $ref: "#/components/schemas/Aov"
+          description: Average subscription order value in the shop's local currency.
+        avg_active_subscribers:
+          type: string
+          description: Mean daily active subscriber count. Available only for the ALL cohort. Decimal string; preserve precision and omit an unavailable value.
+        avg_orders_per_subscriber:
+          type: string
+          description: Average subscription SKU-order count per subscriber. Available only for the ALL cohort. Decimal string; preserve precision and omit an unavailable value.
+        new_subscriptions:
+          type: integer
+          format: int64
+          description: Number of newly created subscriptions.
+        retention_rate:
+          type: string
+          description: Subscription retention rate from the analysis source. Decimal fraction from 0 to 1, rounded to four decimal places; 0.2500 means 25%. Omitted when unavailable or the denominator is zero.
+        subscription_gmv:
+          $ref: "#/components/schemas/SubscriptionGmv"
+          description: GMV attributable to subscription purchases. Omitted when unavailable; amounts use the shop's local currency.
+        subscription_gmv_share:
+          type: string
+          description: Subscription GMV contribution from its defined analysis source; distinct from the three-way GMV breakdown share. Available only for the ALL cohort. Decimal fraction from 0 to 1, rounded to four decimal places; 0.2500 means 25%. Omitted when unavailable or the denominator is zero.
+        subscription_orders:
+          type: integer
+          format: int64
+          description: Subscription SKU-order count; this is not the main-order count.
+    GetShopSubscriptionPerformanceOverviewResponseDataTrend:
+      type: object
+      properties:
+        granularity:
+          type: string
+          description: Daily interval granularity; 1D means one calendar day.
+        intervals:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetShopSubscriptionPerformanceOverviewResponseDataTrendInterval"
+          description: Daily intervals for the requested date range in the shop analysis timezone, ordered by date ascending. Present empty results use [].
+    GetShopSubscriptionPerformanceOverviewResponseDataTrendInterval:
+      type: object
+      properties:
+        cancellation_analysis:
+          $ref: "#/components/schemas/CancellationAnalysis"
+          description: Cancellation total and reasons for this daily interval under granularity=1D. Totals include all valid reasons before truncation. The entire cancellation_analysis object is omitted when there are no valid positive cancellation counts.
+        date:
+          type: string
+          format: date
+          description: Start date of the daily interval. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+        gmv_breakdown:
+          $ref: "#/components/schemas/GmvBreakdown"
+          description: GMV behavior breakdown for the same requested range or daily interval. Specific cohorts omit one-time order GMV; missing values are omitted.
+        metrics:
+          $ref: "#/components/schemas/GetShopSubscriptionPerformanceOverviewResponseDataMetricKeyMetricMetric"
+          description: Subscription metrics for the requested range or daily interval. Genuine zeros are retained; missing, unavailable and not-applicable metrics are omitted.
+    GetShopSubscriptionProductPerformanceListResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetShopSubscriptionProductPerformanceListResponseData"
+    GetShopSubscriptionProductPerformanceListResponseData:
+      type: object
+      properties:
+        latest_available_date:
+          type: string
+          format: date
+          description: Latest common ready date of the analytics sources required for the returned modules. It may be later than the requested last day; never substitutes for the requested date range. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+        next_page_token:
+          type: string
+          description: Opaque URL-safe continuation token. Return an empty string at the last page; pass a nonempty token unchanged on the next request.
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetShopSubscriptionProductPerformanceListResponseDataProduct"
+          description: Current page of subscription products. Empty results use []; metrics use the same semantics as the overview.
+        total_count:
+          type: integer
+          format: int64
+          description: Total products matching the same filters, independent of the current page length; returned even for an empty or out-of-range page.
+      required:
+        - next_page_token
+    GetShopSubscriptionProductPerformanceListResponseDataProduct:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Positive decimal product identifier within signed int64 range; returned as a string to preserve precision.
+        metrics:
+          $ref: "#/components/schemas/GetShopSubscriptionPerformanceOverviewResponseDataMetricKeyMetricMetric"
+          description: Subscription metrics aggregated over the requested date range. Genuine zeros are retained; missing, unavailable and not- applicable metrics are omitted.
+        product_info:
+          $ref: "#/components/schemas/GetShopPagePerformanceOverviewResponseDataTopProductProductProductInfo"
+          description: Current online product display metadata, not a historical snapshot. Omitted if display metadata is unavailable; ownership must still be verified.
+    GetShopSubscriptionRetentionAnalysisResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetShopSubscriptionRetentionAnalysisResponseData"
+    GetShopSubscriptionRetentionAnalysisResponseData:
+      type: object
+      properties:
+        cohort_retention:
+          $ref: "#/components/schemas/GetShopSubscriptionRetentionAnalysisResponseDataCohortRetention"
+          description: Retention matrix; always included as a business module.
+        frequency_distribution:
+          $ref: "#/components/schemas/GetShopSubscriptionRetentionAnalysisResponseDataFrequencyDistribution"
+          description: Complete latest subscription frequency distribution; always included as a business module.
+        snapshot_date:
+          type: string
+          format: date
+          description: Actual common ready snapshot date used by both required analytics sources; no caller-selected historical snapshot. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+    GetShopSubscriptionRetentionAnalysisResponseDataCohortRetention:
+      type: object
+      properties:
+        latest_retention_month:
+          type: string
+          description: Latest valid retention month found in the returned source rows; not inferred from snapshot_date. ISO 8601 calendar month YYYY-MM.
+        max_month_offset:
+          type: integer
+          format: int64
+          description: Maximum month-after-sign-up offset, inclusive; this version uses five.
+        rows:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetShopSubscriptionRetentionAnalysisResponseDataCohortRetentionRow"
+          description: Cohorts with valid source rows within the latest six-month window, ordered by cohort_month ascending. Empty results use [].
+    GetShopSubscriptionRetentionAnalysisResponseDataCohortRetentionRow:
+      type: object
+      properties:
+        base_subscriptions:
+          type: integer
+          format: int64
+          description: Exact cohort base subscription count; must be consistent across cells for this cohort.
+        cells:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetShopSubscriptionRetentionAnalysisResponseDataCohortRetentionRowCell"
+          description: Matured month offsets in ascending order. Future offsets are omitted. A matured cell with missing data retains month_offset and omits unavailable metrics.
+        cohort_month:
+          type: string
+          description: Sign-up month of this cohort. ISO 8601 calendar month YYYY-MM.
+    GetShopSubscriptionRetentionAnalysisResponseDataCohortRetentionRowCell:
+      type: object
+      properties:
+        month_offset:
+          type: integer
+          format: int64
+          description: Calendar months after sign-up, from zero through five.
+        retained_subscriptions:
+          type: integer
+          format: int64
+          description: Exact number of retained subscriptions for this cohort and month.
+        retention_rate:
+          type: string
+          description: Retention ratio for this cohort and month. Decimal fraction from 0 to 1, rounded to four decimal places; 0.2500 means 25%. Omitted when unavailable or the denominator is zero.
+    GetShopSubscriptionRetentionAnalysisResponseDataFrequencyDistribution:
+      type: object
+      properties:
+        buckets:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetShopSubscriptionRetentionAnalysisResponseDataFrequencyDistributionBucket"
+          description: All valid frequency buckets ordered by the source-defined frequency rank ascending, then frequency label ascending. Empty results use []; results are not limited to the top five.
+    GetShopSubscriptionRetentionAnalysisResponseDataFrequencyDistributionBucket:
+      type: object
+      properties:
+        active_subscribers:
+          type: integer
+          format: int64
+          description: Exact active subscriber count for this snapshot frequency; distinct from the mean count in performance overview.
+        frequency:
+          type: string
+          description: "Frequency label: numeric day/week/month labels are normalized for singular/plural; other nonempty source labels are retained. This is not a closed enum."
+    GetShopTabOverviewResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetShopTabOverviewResponseData"
+    GetShopTabOverviewResponseData:
+      type: object
+      properties:
+        country_customer_number:
+          type: string
+          description: Mean daily paying-customer count over available source days of the previous complete calendar month for this shop. Not a deduplicated monthly customer count. Returned only for the no-sales branch. Decimal string; preserve precision and omit an unavailable value.
+        gmv:
+          $ref: "#/components/schemas/Gmv"
+          description: Gross merchandise value for the authorized shop in the previous complete calendar month. Returned only when is_seller_without_sale is true. Omitted when unavailable; amounts use the shop's local currency.
+        is_seller_without_sale:
+          type: boolean
+          description: "Whether the shop has no sales in the server-defined assessment window. Use unrounded original GMV: false when greater than zero, true when less than or equal to zero. Unknown or failed assessment must return an error, not true."
+        items_sold:
+          type: integer
+          format: int64
+          description: Current shop items sold in the previous complete calendar month. Returned only for the no-sales branch.
+        latest_available_date:
+          type: string
+          format: date
+          description: Latest common ready date for the analytics sources used by the server-defined assessment and previous-complete-month reference windows. Omitted if ready-date metadata is unavailable; never used to change either window. ISO 8601 YYYY-MM-DD in the authorized shop analysis timezone.
+        product_impressions:
+          type: integer
+          format: int64
+          description: Current shop product impressions in the previous complete calendar month; not Shop Page views. Returned only for the no-sales branch.
     GetShopVideoPerformanceDetailsResponse:
       type: object
       properties:
@@ -70320,6 +71454,9 @@ components:
         non_standard_dimension_fee:
           type: string
           description: Fee charged when a parcel exceeds the standard size range. The rate is set by TikTok Shop and charged when the parcel is delivered.
+        fuel_surcharge_fee_amount:
+          type: string
+          description: A fee applied to cover changes in fuel costs associated with delivery services.
     GetTransactionsByOrderResponseDataSkuTransactionShippingCostBreakdownSupplementaryComponent:
       type: object
       properties:
@@ -70914,6 +72051,9 @@ components:
         non_standard_dimension_fee:
           type: string
           description: Fee charged when a parcel exceeds the standard size range. The rate is set by TikTok Shop and charged when the parcel is delivered.
+        fuel_surcharge_fee_amount:
+          type: string
+          description: A fee applied to cover changes in fuel costs associated with delivery services.
     GetTransactionsByStatementResponseDataTransactionShippingCostBreakdownSupplementaryComponent:
       type: object
       properties:
@@ -72274,6 +73414,18 @@ components:
         currency:
           type: string
           description: GMV currency code (ISO 4217 standard). If LOCAL currency is requested, the value will be the local currency code of where the shop is registered (e.g. GBP).
+    GmvBreakdown:
+      type: object
+      properties:
+        first_subscription_order_gmv:
+          $ref: "#/components/schemas/FirstSubscriptionOrderGmv"
+          description: GMV from first subscription orders. Omitted when unavailable; amounts use the shop's local currency.
+        one_time_order_gmv:
+          $ref: "#/components/schemas/OneTimeOrderGmv"
+          description: GMV from one-time purchases; may be absent for a specific cohort. Omitted when unavailable; amounts use the shop's local currency.
+        recurring_subscription_order_gmv:
+          $ref: "#/components/schemas/RecurringSubscriptionOrderGmv"
+          description: GMV from recurring subscription orders. Omitted when unavailable; amounts use the shop's local currency.
     GmvInclTax:
       type: object
       properties:
@@ -74898,6 +76050,15 @@ components:
           type: string
           format: date-time
           description: Start time in RFC 3339 UTC with millisecond precision. Omitted if unavailable.
+    OneTimeOrderGmv:
+      type: object
+      properties:
+        amount:
+          type: string
+          description: Monetary value in the indicated currency, rounded to the currency precision and without unnecessary trailing zeros. Decimal string; preserve precision and omit an unavailable value.
+        currency:
+          type: string
+          description: ISO 4217 currency code of the amount in the shop's local currency, such as USD or GBP.
     OpportunityMatchingStatusChangeWebhook:
       type: object
       properties:
@@ -76139,6 +77300,11 @@ components:
         is_blind_box:
           type: boolean
           description: "Whether the product is a blind box of lucky bag. For example: PopMart"
+        product_features:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductFeature"
+          description: product feature to identity special type product
     PartialEditProductRequestCertification:
       type: object
       properties:
@@ -77989,6 +79155,21 @@ components:
         id:
           type: string
           description: The product ID.
+    ProductFeature:
+      type: object
+      properties:
+        feature_key:
+          type: string
+          enum:
+            - MEMBER_EXCLUSIVE
+            - LIVE_ONLY
+          description: "Possible values: MEMBER_EXCLUSIVE, LIVE_ONLY"
+        enable:
+          type: boolean
+          description: Whether to enable the specified product feature. Set to `true` to enable feature or `false` to disable it.
+      required:
+        - feature_key
+        - enable
     ProductImage:
       type: object
       properties:
@@ -80092,6 +81273,15 @@ components:
           items:
             $ref: "#/components/schemas/Error"
           description: The errors for individual products that could not be recovered. Check this list even when the top-level `code` is `0`.
+    RecurringSubscriptionOrderGmv:
+      type: object
+      properties:
+        amount:
+          type: string
+          description: Monetary value in the indicated currency, rounded to the currency precision and without unnecessary trailing zeros. Decimal string; preserve precision and omit an unavailable value.
+        currency:
+          type: string
+          description: ISO 4217 currency code of the amount in the shop's local currency, such as USD or GBP.
     RedemptionDuration:
       type: object
       properties:
@@ -86099,6 +87289,19 @@ components:
             false —only return normal product.
 
             Default: false
+        keyword:
+          type: string
+          description: Keyword used to filter products by product title. This filter is combined with other search conditions.
+        product_field_options:
+          type: array
+          items:
+            type: string
+          description: "Product fields to include in the response. Supported values: id, title, status, skus. If both field option parameters are omitted or empty, all available fields are returned."
+        sku_field_options:
+          type: array
+          items:
+            type: string
+          description: "SKU fields to include in the response. Supported values: id, seller_sku. Specifying this parameter also includes skus in the product response. If both field option parameters are omitted or empty, all available fields are returned."
     SearchProductsResponse:
       type: object
       properties:
@@ -86310,9 +87513,10 @@ components:
             enum:
               - AUCTION
               - LIVE_QUICK
+              - LIVE_ONLY
           description: |-
             Product tag to identity special type product
-            Possible values: AUCTION、LIVE_QUICK
+            Possible values: AUCTION、LIVE_QUICK、LIVE_ONLY
         selling_format:
           type: string
           enum:
@@ -91509,6 +92713,15 @@ components:
           description: The TikTok Shop SKU ID for which submission failed.
       required:
         - sku_id
+    SubscriptionGmv:
+      type: object
+      properties:
+        amount:
+          type: string
+          description: Monetary value in the indicated currency, rounded to the currency precision and without unnecessary trailing zeros. Decimal string; preserve precision and omit an unavailable value.
+        currency:
+          type: string
+          description: ISO 4217 currency code of the amount in the shop's local currency, such as USD or GBP.
     SuggestBrandsRequest:
       type: object
       properties:
