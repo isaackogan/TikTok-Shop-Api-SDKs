@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: TikTok Shop Partner API
-  version: 2026.12.09
+  version: 2026.12.10
   description: Generated from the TikTok Shop Partner Center documentation (https://partner.tiktokshop.com/docv2). Do not edit by hand.
 externalDocs:
   url: https://partner.tiktokshop.com/docv2
@@ -15150,8 +15150,14 @@ paths:
                               total_quantity: 20
                               available_quantity: 5
                               reserved_quantity: 15
+                        region: US
                       fbt_warehouse_id: "7232382932030232"
                       in_transit_quantity: 10
+                      intransit_detail:
+                        total_quantity: 40
+                        shipped_quantity: 20
+                        receiving_quantity: 10
+                        returned_quantity: 10
                       on_hand_detail:
                         total_quantity: 20
                         available_quantity: 5
@@ -15293,7 +15299,8 @@ paths:
                 code: 0
                 data:
                   inventory_records:
-                    - goods:
+                    - inventory_record_id: "5765154900651383586"
+                      goods:
                         id: "12324323"
                         reference_code: water01
                         name: 100ml water
@@ -15306,6 +15313,10 @@ paths:
                       initial_on_hand_quantity: 10
                       final_on_hand_quantity: 12
                       changed_quantity: 2
+                      lot_details:
+                        - lot_code: T2617
+                          expire_time: 1827792000
+                          changed_quantity: 2
                   next_page_token: cGFnZV9udW1iZXI9Mg==
                   total_count: 22113
                 message: Success
@@ -34155,64 +34166,6 @@ paths:
         - code: "25020009"
           message: reverse already cancelled
       x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/approve-return-202309
-  /return_refund/202309/returns/{return_id}/records:
-    get:
-      operationId: getReturnRecords
-      summary: Get Return Records
-      description: Use this API to retrieve the record entries for a specific return request. Each item in data.records represents an action or lifecycle event for the specified return_id.
-      tags:
-        - Return and refund
-      parameters:
-        - name: return_id
-          in: path
-          required: true
-          description: A unique identifier for a TikTok Shop return request.
-          schema:
-            type: string
-        - $ref: "#/components/parameters/ShopCipher"
-        - name: locale
-          in: query
-          required: false
-          description: |-
-            The BCP-47 locale codes for displaying the return reason, delimited by commas. Default: en-US
-            Refer to [Locale codes](678e3a47bae28f030a8c7523) for the list of supported locale codes.
-          schema:
-            type: string
-      responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/GetReturnRecordsResponse"
-              example:
-                code: 0
-                data:
-                  records:
-                    - event: ORDER_RETURN
-                      role: BUYER
-                      description: Customer submitted a return request
-                      reason_text: Wrong product was sent
-                      note: Reach an agreement with the buyer
-                      images:
-                        - url: https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/004797ebfd8c4d3da2df1cc4bfdb0614~tplv-o3syd03w52-origin-jpeg.jpeg?from=4246405447
-                          width: 200
-                          height: 200
-                      videos:
-                        - url: https://v16m-default.akamaized.net/1e26046c3df91cd008d2ababba9445e2/65005d33/video/tos/maliva/tos-maliva-v-d8ca36-us/oQVCbIQemDpQxI9lHsg9IXQAb7mwgBabababab
-                          cover: https://p16-oec-va.ibyteimg.com/musically-maliva-obj/998d0381960bda1ef272f4a7724cf5ed~tplv-o3syd03w52-origin-jpeg.jpeg?from=4246405489
-                          width: 200
-                          height: 200
-                          duration_millis: 3000
-                      create_time: 1690532213
-                message: Success
-                request_id: 202203070749000101890810281E8C70B7
-      x-tts-requires-shop-cipher: true
-      x-tts-scenario: 1
-      x-tts-scopes:
-        - Return & Refund Basic
-      x-tts-error-codes: []
-      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-return-records-202309
   /return_refund/202405/returns/shipping_documents:
     post:
       operationId: uploadReturnShippingInformation
@@ -34816,650 +34769,6 @@ paths:
         - code: "36009003"
           message: Internal error. Please try again. If the issue persists after multiple attempts, please contact platform support.
       x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/create-return-202602
-  /return_refund/202602/returns/search:
-    post:
-      operationId: searchReturns
-      summary: Search Returns
-      description: Use this API to search returns by return ID, order ID, buyer, return type, return status, arbitration status, or create/update time window. The response is paginated. To retrieve the next page, pass the previous `next_page_token` as `page_token` and keep all other filters and sorting unchanged.
-      tags:
-        - Return and refund
-      parameters:
-        - $ref: "#/components/parameters/ShopCipher"
-        - name: sort_field
-          in: query
-          required: false
-          description: |-
-            The returned results will be sorted by the specified field. 
-            **Default**: `create_time`
-            Possible values:
-            - `create_time`
-            - `update_time`
-
-            Specify the order for sorting the returned results by using the `sort_order` parameter.
-          schema:
-            type: string
-            enum:
-              - create_time
-              - update_time
-        - name: sort_order
-          in: query
-          required: false
-          description: |-
-            The sort order for the `sort_field` parameter. **Default**: `ASC`
-            Possible values:
-            - `ASC`: Ascending order
-            - `DESC`: Descending order
-          schema:
-            type: string
-            enum:
-              - ASC
-              - DESC
-            x-enum-descriptions:
-              - Ascending order
-              - Descending order
-        - name: page_size
-          in: query
-          required: false
-          description: "The number of results to be returned per page. **Default**: 10. Valid range: [10-50]."
-          schema:
-            type: string
-        - name: page_token
-          in: query
-          required: false
-          description: An opaque token used to retrieve the next page of a paginated result set. Retrieve this value from the result of the `next_page_token` from a previous response. It is not needed for the first page.
-          schema:
-            type: string
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/SearchReturnsRequest"
-            example:
-              return_ids:
-                - "4035318504086604100"
-              order_ids:
-                - "577686530908261117"
-              buyer_user_ids:
-                - "7493996903972308733"
-              return_types:
-                - REFUND
-              return_status:
-                - RETURN_OR_REFUND_REQUEST_PENDING
-              seller_proposed_return_type:
-                - PARTIAL_REFUND
-              create_time_ge: 1690340825
-              arbitration_status:
-                - IN_PROGRESS
-              update_time_ge: 1690340825
-              update_time_lt: 1690340825
-              locale: en-US
-              create_time_lt: 1690340825
-      responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/SearchReturnsResponse"
-              example:
-                code: 0
-                data:
-                  return_orders:
-                    - order_id: "577686530908261117"
-                      return_id: "4035318504086604100"
-                      return_type: REFUND
-                      return_status: RETURN_OR_REFUND_REQUEST_PENDING
-                      arbitration_status: IN_PROGRESS
-                      role: BUYER
-                      return_reason: ecom_order_to_ship_canceled_reason_created_by_mistakes
-                      return_reason_text: Order created by mistake
-                      shipment_type: PLATFORM
-                      handover_method: DROP_OFF
-                      return_tracking_number: "213456789098765433456"
-                      return_provider_name: J&T Express
-                      return_provider_id: TH27014E9R5Q4G
-                      pre_return_id: "4035310341095393452"
-                      next_return_id: "4035310341095393463"
-                      can_buyer_keep_item: true
-                      update_time: 1690453136
-                      seller_next_action_response:
-                        - action: SELLER_RESPOND_REFUND
-                          deadline: 1690554680
-                      create_time: 1690451136
-                      return_line_items:
-                        - return_line_item_id: "4035227657962164811"
-                          order_line_item_id: "576473917261451851"
-                          sku_id: "2729382476852921560"
-                          sku_name: 1#, Standard
-                          product_name: (SP) [PROMO BUNDLING] NICE Tissue Facial 180s x 5 pcs
-                          seller_sku: PUTIH 1 TALI
-                          product_image:
-                            url: https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/004797ebfd8c4d3da2df1cc4bfdb0614~tplv-o3syd03w52-origin-jpeg.jpeg?from=4246405447
-                            width: 200
-                            height: 200
-                          refund_amount:
-                            currency: USD
-                            refund_total: "1.23"
-                            refund_subtotal: "1"
-                            refund_shipping_fee: "0.2"
-                            refund_tax: "0.03"
-                            retail_delivery_fee: "0.1"
-                            buyer_service_fee: "0.1"
-                          return_sub_line_items:
-                            - return_sub_line_item_id: "4035227657962164812"
-                              return_line_item_id: "4035227657962164811"
-                              sub_order_line_item_id: "576473917261451852"
-                              order_line_item_id: "576473917261451851"
-                              sku_id: "2729382476852921560"
-                              sku_name: 1#, Standard
-                              product_image:
-                                url: https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/004797ebfd8c4d3da2df1cc4bfdb0614~tplv-o3syd03w52-origin-jpeg.jpeg?from=4246405447
-                                width: 200
-                                height: 200
-                              product_name: (SP) [PROMO BUNDLING] NICE Tissue Facial 180s x 5 pcs
-                              seller_sku: PUTIH 1 TALI
-                              refund_amount:
-                                currency: USD
-                                refund_total: "1.23"
-                                refund_subtotal: "1"
-                                refund_shipping_fee: "0.2"
-                                refund_tax: "0.03"
-                                retail_delivery_fee: "0.1"
-                                buyer_service_fee: "0.1"
-                      discount_amount:
-                        - currency: USD
-                          product_seller_discount: "0.1"
-                          shipping_fee_platform_discount: "0.1"
-                          shipping_fee_seller_discount: "0.1"
-                          product_platform_discount: "0.1"
-                      shipping_fee_amount:
-                        - currency: USD
-                          seller_paid_return_shipping_fee: "0.1"
-                          platform_paid_return_shipping_fee: "0.1"
-                          buyer_paid_return_shipping_fee: "0.1"
-                      refund_amount:
-                        currency: USD
-                        refund_total: "1.23"
-                        refund_subtotal: "1"
-                        refund_shipping_fee: "0.2"
-                        refund_tax: "0.03"
-                        retail_delivery_fee: "0.1"
-                        buyer_service_fee: "0.1"
-                      return_shipping_document_type: SHIPPING_LABEL
-                      return_method: PLATFORM_SHIPPED
-                      is_combined_return: true
-                      combined_return_id: "4035309948547073951"
-                      seller_proposed_return_type: PARTIAL_REFUND
-                      partial_refund:
-                        currency: IDR
-                        amount: "10"
-                      buyer_rejected_partial_refund: true
-                      return_warehouse_address:
-                        full_address: 1199 Coleman Ave San Jose, CA 95110
-                      is_quick_refund: false
-                  total_count: 100
-                  next_page_token: aDU2dHIzMlFhME5CUzJKUDhDdVJhTDM1WmJkeFVTVW9LTkRaSnNaZCtuWjJXVU5CSDhlaA==
-                message: Success
-                request_id: 202203070749000101890810281E8C70B7
-      x-tts-requires-shop-cipher: true
-      x-tts-scenario: 1
-      x-tts-scopes:
-        - Return & Refund Basic
-      x-tts-error-codes:
-        - code: "25001001"
-          message: An invalid request parameter was passed. Please check that you have the correct parameter type(s) and format.
-        - code: "25020005"
-          message: No permission to process this order
-        - code: "36009003"
-          message: Internal error. Please try again. If the issue persists after multiple attempts, please contact platform support.
-      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/search-returns-202602
-  /return_refund/202603/aftersales/search:
-    post:
-      operationId: searchAftersalesRequests
-      summary: Search Aftersales Requests
-      description: Searches aftersales requests for the authorized shop. You can filter by aftersales request, buyer, or main order IDs, aftersales request status, return type, and creation or update time. Use `whitelisted_data_fields` to include line items, SKU return requests, or return merchandise authorizations in each result.
-      tags:
-        - Return and refund
-      parameters:
-        - $ref: "#/components/parameters/ShopCipher"
-        - name: locale
-          in: query
-          required: false
-          description: |-
-            The BCP-47 locale codes for displaying purposes. Default: `en`
-            Refer to [Locale codes](https://partner.tiktokshop.com/docv2/page/678e3a47bae28f030a8c7523) for the list of supported locale codes.
-          schema:
-            type: string
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/SearchAftersalesRequestsRequest"
-            example:
-              whitelisted_data_fields:
-                - LINE_ITEMS
-                - SKU_RETURN_REQUESTS
-                - RETURN_MERCHANDISE_AUTHORIZATIONS
-              filters:
-                aftersales_request_ids:
-                  - "4035318504086604101"
-                aftersales_request_statuses:
-                  - PENDING_REQUEST_REVIEW
-                return_types:
-                  - REFUND
-                  - RETURN_AND_REFUND
-                main_order_ids:
-                  - "577686530908261117"
-                buyer_ids:
-                  - "7493996903972308733"
-                time:
-                  create_time:
-                    min_unix_time_inclusive: 1774486592
-                    max_unix_time_exclusive: 1774572992
-                  update_time:
-                    min_unix_time_inclusive: 1774486592
-                    max_unix_time_exclusive: 1774572992
-              sort:
-                sort_field: CREATE_TIME
-                sort_order: ASC
-              pagination:
-                page_size: 100
-                page_token: aDU2dHIzMlFhME5CUzJKUDhDdVJhTDM1WmJkeFVTVW9LTkRaSnNaZCtuWjJXVU5CSDhlaA==
-      responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/SearchAftersalesRequestsResponse"
-              example:
-                code: 0
-                data:
-                  aftersales_requests:
-                    - id: "4035318504086604101"
-                      line_items:
-                        - return_line_item_id: "4035227657962164811"
-                          sub_return_line_item_id: "4035227657962164815"
-                          sku_id: "2729382476852921560"
-                          main_order_id: "577686530908261117"
-                          sku_return_request_id: "4035318504086604100"
-                      status: PENDING_REQUEST_REVIEW
-                      sku_return_requests:
-                        - order_id: "577686530908261117"
-                          return_id: "4035318504086604100"
-                          return_type: REFUND
-                          return_status: RETURN_OR_REFUND_REQUEST_PENDING
-                          arbitration_status: IN_PROGRESS
-                          role: BUYER
-                          return_reason: ecom_order_to_ship_canceled_reason_created_by_mistakes
-                          return_reason_text: Order created by mistake
-                          seller_next_action_response:
-                            - action: SELLER_RESPOND_REFUND
-                              deadline: 1690554680
-                          shipment_type: PLATFORM
-                          handover_method: DROP_OFF
-                          return_tracking_number: "213456789098765433456"
-                          return_provider_name: J&T Express
-                          return_provider_id: TH27014E9R5Q4G
-                          pre_return_id: "4035310341095393452"
-                          next_return_id: "4035310341095393463"
-                          refund_amount:
-                            currency: USD
-                            refund_total: "1.23"
-                            refund_subtotal: "1"
-                            refund_shipping_fee: "0.2"
-                            refund_tax: "0.03"
-                            retail_delivery_fee: "0.1"
-                            buyer_service_fee: "0.1"
-                          return_line_items:
-                            - return_line_item_id: "4035227657962164811"
-                              order_line_item_id: "576473917261451851"
-                              sku_id: "2729382476852921560"
-                              sku_name: 1#, Standard
-                              product_image:
-                                url: https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/004797ebfd8c4d3da2df1cc4bfdb0614~tplv-o3syd03w52-origin-jpeg.jpeg?from=4246405447
-                                width: 200
-                                height: 200
-                              product_name: (SP) [PROMO BUNDLING] NICE Tissue Facial 180s x 5 pcs
-                              seller_sku: PUTIH 1 TALI
-                              refund_amount:
-                                currency: USD
-                                refund_total: "1.23"
-                                refund_subtotal: "1"
-                                refund_shipping_fee: "0.2"
-                                refund_tax: "0.03"
-                                retail_delivery_fee: "0.1"
-                                buyer_service_fee: "0.1"
-                              return_sub_line_items:
-                                - return_sub_line_item_id: "4035227657962164812"
-                                  return_line_item_id: "4035227657962164811"
-                                  sub_order_line_item_id: "576473917261451852"
-                                  order_line_item_id: "576473917261451851"
-                                  sku_id: "2729382476852921560"
-                                  sku_name: 1#, Standard
-                                  product_image:
-                                    url: https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/004797ebfd8c4d3da2df1cc4bfdb0614~tplv-o3syd03w52-origin-jpeg.jpeg?from=4246405447
-                                    width: 200
-                                    height: 200
-                                  product_name: (SP) [PROMO BUNDLING] NICE Tissue Facial 180s x 5 pcs
-                                  seller_sku: PUTIH 1 TALI
-                                  refund_amount:
-                                    currency: USD
-                                    refund_total: "1.23"
-                                    refund_subtotal: "1"
-                                    refund_shipping_fee: "0.2"
-                                    refund_tax: "0.03"
-                                    retail_delivery_fee: "0.1"
-                                    buyer_service_fee: "0.1"
-                          create_time: 1690451136
-                          update_time: 1690453136
-                          discount:
-                            product_platform_discount: "0.1"
-                            product_seller_discount: "0.1"
-                            shipping_fee_platform_discount: "0.1"
-                            shipping_fee_seller_discount: "0.1"
-                          shipping_fee:
-                            seller_paid_return_shipping_fee_amount: "0.1"
-                            buyer_paid_return_shipping_fee_amount: "0.1"
-                            platform_paid_return_shipping_fee_amount: "0.1"
-                          buyer_keep_item: true
-                          return_shipping_document_type: SHIPPING_LABEL
-                          return_method: PLATFORM_SHIPPED
-                          is_combined_return: false
-                          combined_return_id: "4035309948547073951"
-                          seller_proposed_return_type: PARTIAL_REFUND
-                          partial_refund_amount:
-                            partial_refund_total: "10"
-                            currency: IDR
-                          buyer_rejected_partial_refund: true
-                          return_warehouse_address:
-                            full_address: 1199 Coleman Ave San Jose, CA 95110
-                          exchange_order_lines:
-                            - order_line_id: "0"
-                              sku_id: "0"
-                              sku_name: "0"
-                              product_name: "0"
-                              seller_sku_name: "0"
-                              product_image:
-                                url: "0"
-                                width: 0
-                                height: 0
-                              price_detail:
-                                currency: "0"
-                                refund_total: "0"
-                                refund_subtotal: "0"
-                                refund_shipping_fee: "0"
-                                refund_tax: "0"
-                          reshipment_order_id: "0"
-                          is_quick_refund: false
-                          return_sub_line_items:
-                            - return_sub_line_item_id: "4035227657962164812"
-                              return_line_item_id: "4035227657962164811"
-                              sub_order_line_item_id: "576473917261451852"
-                              order_line_item_id: "576473917261451851"
-                              sku_id: "2729382476852921560"
-                              sku_name: 1#, Standard
-                              product_image:
-                                url: https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/004797ebfd8c4d3da2df1cc4bfdb0614~tplv-o3syd03w52-origin-jpeg.jpeg?from=4246405447
-                                width: 200
-                                height: 200
-                              product_name: (SP) [PROMO BUNDLING] NICE Tissue Facial 180s x 5 pcs
-                              seller_sku: PUTIH 1 TALI
-                              refund_amount:
-                                currency: USD
-                                refund_total: "1.23"
-                                refund_subtotal: "1"
-                                refund_shipping_fee: "0.2"
-                                refund_tax: "0.03"
-                                retail_delivery_fee: "0.1"
-                                buyer_service_fee: "0.1"
-                      return_merchandise_authorizations:
-                        - id: "2894521704838895640"
-                          package_id: "2894521704838895645"
-                          aftersales_request_id: "4035318504086604101"
-                          status: AWAITING_BUYER_RETURN
-                          line_items:
-                            - return_line_item_id: "4035227657962164811"
-                              sub_return_line_item_id: "4035227657962164815"
-                              sku_id: "2729382476852921560"
-                              main_order_id: "577686530908261117"
-                              sku_return_request_id: "4035318504086604100"
-                  total_count: 12345
-                  next_page_token: aDU2dHIzMlFhME5CUzJKUDhDdVJhTDM1WmJkeFVTVW9LTkRaSnNaZCtuWjJXVU5CSDhlaA==
-                message: Success
-                request_id: 202203070749000101890810281E8C70B7
-      x-tts-requires-shop-cipher: true
-      x-tts-scenario: 1
-      x-tts-scopes:
-        - Return & Refund Basic
-      x-tts-error-codes:
-        - code: "25001001"
-          message: An invalid request parameter was passed. Please check that you have the correct parameter type(s) and format.
-        - code: "25020005"
-          message: No permission to process this order
-        - code: "25020008"
-          message: Internal error. Please try again. If the issue persists after multiple attempts, please contact platform support.
-        - code: "36009003"
-          message: Internal error. Please try again. If the issue persists after multiple attempts, please contact platform support.
-      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/search-aftersales-requests-202603
-  /return_refund/202604/rma/search:
-    post:
-      operationId: searchReturnMerchandiseAuthorizations
-      summary: Search Return Merchandise Authorizations
-      description: Searches return merchandise authorizations (RMAs) for the authorized shop. You can filter by identifiers, RMA status, and creation or update time. Use `whitelisted_data_fields` to include line items or SKU return requests for each RMA.
-      tags:
-        - Return and refund
-      parameters:
-        - $ref: "#/components/parameters/ShopCipher"
-        - name: locale
-          in: query
-          required: false
-          description: |-
-            The BCP-47 locale codes for displaying purposes. Default: `en`
-            Refer to [Locale codes](https://partner.tiktokshop.com/docv2/page/678e3a47bae28f030a8c7523) for the list of supported locale codes.
-          schema:
-            type: string
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/SearchReturnMerchandiseAuthorizationsRequest"
-            example:
-              whitelisted_data_fields:
-                - LINE_ITEMS
-                - SKU_RETURN_REQUESTS
-              filters:
-                rma_ids:
-                  - "2894521704838895640"
-                package_ids:
-                  - "2894521704838895645"
-                statuses:
-                  - PENDING_PACKAGE_REVIEW
-                aftersales_request_ids:
-                  - "4035319218955782461"
-                main_order_ids:
-                  - "577686530908261117"
-                time:
-                  create_time:
-                    min_unix_time_inclusive: 1774486592
-                    max_unix_time_exclusive: 1774572992
-                  update_time:
-                    min_unix_time_inclusive: 1774486592
-                    max_unix_time_exclusive: 1774572992
-              sort:
-                sort_field: CREATE_TIME
-                sort_order: ASC
-              pagination:
-                page_size: 100
-                page_token: aDU2dHIzMlFhME5CUzJKUDhDdVJhTDM1WmJkeFVTVW9LTkRaSnNaZCtuWjJXVU5CSDhlaA==
-      responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/SearchReturnMerchandiseAuthorizationsResponse"
-              example:
-                code: 0
-                data:
-                  return_merchandise_authorizations:
-                    - id: "2894521704838895640"
-                      package_id: "2894521704838895645"
-                      aftersales_request_id: "4035318504086604101"
-                      status: AWAITING_BUYER_RETURN
-                      line_items:
-                        - return_line_item_id: "4035227657962164811"
-                          sub_return_line_item_id: "4035227657962164815"
-                          sku_id: "2729382476852921560"
-                          main_order_id: "577686530908261117"
-                          sku_return_request_id: "4035318504086604100"
-                      sku_return_requests:
-                        - order_id: "577686530908261117"
-                          return_id: "4035318504086604100"
-                          return_type: REFUND
-                          return_status: RETURN_OR_REFUND_REQUEST_PENDING
-                          arbitration_status: IN_PROGRESS
-                          role: BUYER
-                          return_reason: ecom_order_to_ship_canceled_reason_created_by_mistakes
-                          return_reason_text: Order created by mistake
-                          seller_next_action_response:
-                            - action: SELLER_RESPOND_REFUND
-                              deadline: 1690554680
-                          shipment_type: PLATFORM
-                          handover_method: DROP_OFF
-                          return_tracking_number: "213456789098765433456"
-                          return_provider_name: J&T Express
-                          return_provider_id: TH27014E9R5Q4G
-                          pre_return_id: "4035310341095393452"
-                          next_return_id: "4035310341095393463"
-                          refund_amount:
-                            currency: USD
-                            refund_total: "1.23"
-                            refund_subtotal: "1"
-                            refund_shipping_fee: "0.2"
-                            refund_tax: "0.03"
-                            retail_delivery_fee: "0.1"
-                            buyer_service_fee: "0.1"
-                          return_line_items:
-                            - return_line_item_id: "4035227657962164811"
-                              order_line_item_id: "576473917261451851"
-                              sku_id: "2729382476852921560"
-                              sku_name: 1#, Standard
-                              product_image:
-                                url: https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/004797ebfd8c4d3da2df1cc4bfdb0614~tplv-o3syd03w52-origin-jpeg.jpeg?from=4246405447
-                                width: 200
-                                height: 200
-                              product_name: (SP) [PROMO BUNDLING] NICE Tissue Facial 180s x 5 pcs
-                              seller_sku: PUTIH 1 TALI
-                              refund_amount:
-                                currency: USD
-                                refund_total: "1.23"
-                                refund_subtotal: "1"
-                                refund_shipping_fee: "0.2"
-                                refund_tax: "0.03"
-                                retail_delivery_fee: "0.1"
-                                buyer_service_fee: "0.1"
-                              return_sub_line_items:
-                                - return_sub_line_item_id: "4035227657962164812"
-                                  return_line_item_id: "4035227657962164811"
-                                  sub_order_line_item_id: "576473917261451852"
-                                  order_line_item_id: "576473917261451851"
-                                  sku_id: "2729382476852921560"
-                                  sku_name: 1#, Standard
-                                  product_image:
-                                    url: https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/004797ebfd8c4d3da2df1cc4bfdb0614~tplv-o3syd03w52-origin-jpeg.jpeg?from=4246405447
-                                    width: 200
-                                    height: 200
-                                  product_name: (SP) [PROMO BUNDLING] NICE Tissue Facial 180s x 5 pcs
-                                  seller_sku: PUTIH 1 TALI
-                                  refund_amount:
-                                    currency: USD
-                                    refund_total: "1.23"
-                                    refund_subtotal: "1"
-                                    refund_shipping_fee: "0.2"
-                                    refund_tax: "0.03"
-                                    retail_delivery_fee: "0.1"
-                                    buyer_service_fee: "0.1"
-                          create_time: 1690451136
-                          update_time: 1690453136
-                          discount:
-                            product_platform_discount: "0.1"
-                            product_seller_discount: "0.1"
-                            shipping_fee_platform_discount: "0.1"
-                            shipping_fee_seller_discount: "0.1"
-                          shipping_fee:
-                            seller_paid_return_shipping_fee_amount: "0.1"
-                            buyer_paid_return_shipping_fee_amount: "0.1"
-                            platform_paid_return_shipping_fee_amount: "0.1"
-                          buyer_keep_item: true
-                          return_shipping_document_type: SHIPPING_LABEL
-                          return_method: PLATFORM_SHIPPED
-                          is_combined_return: false
-                          combined_return_id: "4035309948547073951"
-                          seller_proposed_return_type: PARTIAL_REFUND
-                          partial_refund_amount:
-                            partial_refund_total: "10"
-                            currency: IDR
-                          buyer_rejected_partial_refund: false
-                          return_warehouse_address:
-                            full_address: 1199 Coleman Ave San Jose, CA 95110
-                          exchange_order_lines:
-                            - order_line_id: "0"
-                              sku_id: "0"
-                              sku_name: "0"
-                              product_name: "0"
-                              seller_sku_name: "0"
-                              product_image:
-                                url: "0"
-                                width: 0
-                                height: 0
-                              price_detail:
-                                currency: "0"
-                                refund_total: "0"
-                                refund_subtotal: "0"
-                                refund_shipping_fee: "0"
-                                refund_tax: "0"
-                          reshipment_order_id: "0"
-                          is_quick_refund: false
-                          return_sub_line_items:
-                            - return_sub_line_item_id: "4035227657962164812"
-                              return_line_item_id: "4035227657962164811"
-                              sub_order_line_item_id: "576473917261451852"
-                              order_line_item_id: "576473917261451851"
-                              sku_id: "2729382476852921560"
-                              sku_name: 1#, Standard
-                              product_image:
-                                url: https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/004797ebfd8c4d3da2df1cc4bfdb0614~tplv-o3syd03w52-origin-jpeg.jpeg?from=4246405447
-                                width: 200
-                                height: 200
-                              product_name: (SP) [PROMO BUNDLING] NICE Tissue Facial 180s x 5 pcs
-                              seller_sku: PUTIH 1 TALI
-                              refund_amount:
-                                currency: USD
-                                refund_total: "1.23"
-                                refund_subtotal: "1"
-                                refund_shipping_fee: "0.2"
-                                refund_tax: "0.03"
-                                retail_delivery_fee: "0.1"
-                                buyer_service_fee: "0.1"
-                  total_count: 12345
-                  next_page_token: aDU2dHIzMlFhME5CUzJKUDhDdVJhTDM1WmJkeFVTVW9LTkRaSnNaZCtuWjJXVU5CSDhlaA==
-                message: Success
-                request_id: 202203070749000101890810281E8C70B7
-      x-tts-requires-shop-cipher: true
-      x-tts-scenario: 1
-      x-tts-scopes:
-        - Return & Refund Basic
-      x-tts-error-codes:
-        - code: "25001001"
-          message: An invalid request parameter was passed. Please check that you have the correct parameter type(s) and format.
-        - code: "25020005"
-          message: No permission to process this order
-        - code: "25020008"
-          message: Internal error. Please try again. If the issue persists after multiple attempts, please contact platform support.
-        - code: "36009003"
-          message: Internal error. Please try again. If the issue persists after multiple attempts, please contact platform support.
-      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/search-return-merchandise-authorizations-202604
   /return_refund/202606/returns/{return_id}/reject:
     post:
       operationId: rejectReturn
@@ -35774,6 +35083,283 @@ paths:
         - code: "25020009"
           message: reverse already cancelled
       x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/review-aftersales-requests-202609
+  /return_refund/202610/aftersales/search:
+    post:
+      operationId: searchAftersalesRequests
+      summary: Search Aftersales Requests
+      description: Searches aftersales requests for the authorized shop. You can filter by aftersales request, buyer, or main order IDs, aftersales request status, return type, and creation or update time. Use `whitelisted_data_fields` to include line items, SKU return requests, or return merchandise authorizations in each result.
+      tags:
+        - Return and refund
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: locale
+          in: query
+          required: false
+          description: |-
+            The BCP-47 locale codes for displaying purposes. Default: `en`
+            Refer to [Locale codes](https://partner.tiktokshop.com/docv2/page/678e3a47bae28f030a8c7523) for the list of supported locale codes.
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SearchAftersalesRequestsRequest"
+            example:
+              whitelisted_data_fields:
+                - LINE_ITEMS
+                - SKU_RETURN_REQUESTS
+                - RETURN_MERCHANDISE_AUTHORIZATIONS
+              filters:
+                aftersales_request_ids:
+                  - "4035318504086604101"
+                aftersales_request_statuses:
+                  - PENDING_REQUEST_REVIEW
+                return_types:
+                  - REFUND
+                  - RETURN_AND_REFUND
+                main_order_ids:
+                  - "577686530908261117"
+                buyer_ids:
+                  - "7493996903972308733"
+                time:
+                  create_time:
+                    min_unix_time_inclusive: 1774486592
+                    max_unix_time_exclusive: 1774572992
+                  update_time:
+                    min_unix_time_inclusive: 1774486592
+                    max_unix_time_exclusive: 1774572992
+              sort:
+                sort_field: CREATE_TIME
+                sort_order: ASC
+              pagination:
+                page_size: 100
+                page_token: aDU2dHIzMlFhME5CUzJKUDhDdVJhTDM1WmJkeFVTVW9LTkRaSnNaZCtuWjJXVU5CSDhlaA==
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchAftersalesRequestsResponse"
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - Return & Refund Basic
+      x-tts-error-codes:
+        - code: "25001001"
+          message: An invalid request parameter was passed. Please check that you have the correct parameter type(s) and format.
+        - code: "25020005"
+          message: No permission to process this order
+        - code: "25020008"
+          message: Internal error. Please try again. If the issue persists after multiple attempts, please contact platform support.
+        - code: "36009003"
+          message: Internal error. Please try again. If the issue persists after multiple attempts, please contact platform support.
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/search-aftersales-requests-202610
+  /return_refund/202610/returns/search:
+    post:
+      operationId: searchReturns
+      summary: Search Returns
+      description: Use this API to search returns by return ID, order ID, buyer, return type, return status, arbitration status, or create/update time window. The response is paginated. To retrieve the next page, pass the previous `next_page_token` as `page_token` and keep all other filters and sorting unchanged.
+      tags:
+        - Return and refund
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: sort_field
+          in: query
+          required: false
+          description: |-
+            The returned results will be sorted by the specified field. 
+            **Default**: `create_time`
+            Possible values:
+            - `create_time`
+            - `update_time`
+
+            Specify the order for sorting the returned results by using the `sort_order` parameter.
+          schema:
+            type: string
+            enum:
+              - create_time
+              - update_time
+        - name: sort_order
+          in: query
+          required: false
+          description: |-
+            The sort order for the `sort_field` parameter. **Default**: `ASC`
+            Possible values:
+            - `ASC`: Ascending order
+            - `DESC`: Descending order
+          schema:
+            type: string
+            enum:
+              - ASC
+              - DESC
+            x-enum-descriptions:
+              - Ascending order
+              - Descending order
+        - name: page_size
+          in: query
+          required: false
+          description: "The number of results to be returned per page. **Default**: 10. Valid range: [10-50]."
+          schema:
+            type: string
+        - name: page_token
+          in: query
+          required: false
+          description: An opaque token used to retrieve the next page of a paginated result set. Retrieve this value from the result of the `next_page_token` from a previous response. It is not needed for the first page.
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SearchReturnsRequest"
+            example:
+              return_ids:
+                - "4035318504086604100"
+              order_ids:
+                - "577686530908261117"
+              buyer_user_ids:
+                - "7493996903972308733"
+              return_types:
+                - REFUND
+              return_status:
+                - RETURN_OR_REFUND_REQUEST_PENDING
+              seller_proposed_return_type:
+                - PARTIAL_REFUND
+              create_time_ge: 1690340825
+              arbitration_status:
+                - IN_PROGRESS
+              update_time_ge: 1690340825
+              update_time_lt: 1690340825
+              locale: en-US
+              create_time_lt: 1690340825
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchReturnsResponse"
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - Return & Refund Basic
+      x-tts-error-codes:
+        - code: "25001001"
+          message: An invalid request parameter was passed. Please check that you have the correct parameter type(s) and format.
+        - code: "25020005"
+          message: No permission to process this order
+        - code: "36009003"
+          message: Internal error. Please try again. If the issue persists after multiple attempts, please contact platform support.
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/search-returns-202610
+  /return_refund/202610/returns/{return_id}/records:
+    get:
+      operationId: getReturnRecords
+      summary: Get Return Records
+      description: Use this API to retrieve the record entries for a specific return request. Each item in data.records represents an action or lifecycle event for the specified return_id.
+      tags:
+        - Return and refund
+      parameters:
+        - name: return_id
+          in: path
+          required: true
+          description: A unique identifier for a TikTok Shop return request.
+          schema:
+            type: string
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: locale
+          in: query
+          required: false
+          description: |-
+            The BCP-47 locale codes for displaying the return reason, delimited by commas. Default: en-US
+            Refer to [Locale codes](678e3a47bae28f030a8c7523) for the list of supported locale codes.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetReturnRecordsResponse"
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - Return & Refund Basic
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-return-records-202610
+  /return_refund/202610/rma/search:
+    post:
+      operationId: searchReturnMerchandiseAuthorizations
+      summary: Search Return Merchandise Authorizations
+      description: Searches return merchandise authorizations (RMAs) for the authorized shop. You can filter by identifiers, RMA status, and creation or update time. Use `whitelisted_data_fields` to include line items or SKU return requests for each RMA.
+      tags:
+        - Return and refund
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: locale
+          in: query
+          required: false
+          description: |-
+            The BCP-47 locale codes for displaying purposes. Default: `en`
+            Refer to [Locale codes](https://partner.tiktokshop.com/docv2/page/678e3a47bae28f030a8c7523) for the list of supported locale codes.
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SearchReturnMerchandiseAuthorizationsRequest"
+            example:
+              whitelisted_data_fields:
+                - LINE_ITEMS
+                - SKU_RETURN_REQUESTS
+              filters:
+                rma_ids:
+                  - "2894521704838895640"
+                package_ids:
+                  - "2894521704838895645"
+                statuses:
+                  - PENDING_PACKAGE_REVIEW
+                aftersales_request_ids:
+                  - "4035319218955782461"
+                main_order_ids:
+                  - "577686530908261117"
+                time:
+                  create_time:
+                    min_unix_time_inclusive: 1774486592
+                    max_unix_time_exclusive: 1774572992
+                  update_time:
+                    min_unix_time_inclusive: 1774486592
+                    max_unix_time_exclusive: 1774572992
+              sort:
+                sort_field: CREATE_TIME
+                sort_order: ASC
+              pagination:
+                page_size: 100
+                page_token: aDU2dHIzMlFhME5CUzJKUDhDdVJhTDM1WmJkeFVTVW9LTkRaSnNaZCtuWjJXVU5CSDhlaA==
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchReturnMerchandiseAuthorizationsResponse"
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - Return & Refund Basic
+      x-tts-error-codes:
+        - code: "25001001"
+          message: An invalid request parameter was passed. Please check that you have the correct parameter type(s) and format.
+        - code: "25020005"
+          message: No permission to process this order
+        - code: "25020008"
+          message: Internal error. Please try again. If the issue persists after multiple attempts, please contact platform support.
+        - code: "36009003"
+          message: Internal error. Please try again. If the issue persists after multiple attempts, please contact platform support.
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/search-return-merchandise-authorizations-202610
   /seller/202309/permissions:
     get:
       operationId: getGlobalProductPermission
@@ -51570,7 +51156,7 @@ components:
         requirement_conditions:
           type: array
           items:
-            $ref: "#/components/schemas/RequirementCondition"
+            $ref: "#/components/schemas/GetCategoryAttributesResponseDataAttributeRequirementCondition"
           description: |-
             A list of conditions that determine if the product attribute is required based on the seller's inputs for other attributes. If any of the conditions is met, the attribute is required; otherwise, it is optional.
 
@@ -51687,6 +51273,33 @@ components:
           type: integer
           format: int64
           description: Metric value num limit max value.
+    GetCategoryAttributesResponseDataAttributeRequirementCondition:
+      type: object
+      properties:
+        condition_type:
+          type: string
+          enum:
+            - VALUE_ID_MATCH
+          x-enum-descriptions:
+            - The condition is true when the seller selects a value whose ID matches the one specified in this condition.
+          description: |-
+            The type of condition.
+            Possible values:
+            - VALUE_ID_MATCH: The condition is true when the seller selects a value whose ID matches the one specified in this condition.
+        attribute_id:
+          type: string
+          description: The ID of the product attribute that is being evaluated by the condition.
+        attribute_value_id:
+          type: string
+          description: The ID of the product attribute value that must match the seller's input for the condition to be true.
+        cascade_type:
+          type: string
+          description: |-
+            Cascade selection requirement type.
+            If the value of condition_type is VALUE_ID_MATCH, then cascade_type can be read.
+            - CascadeType_DEFAULT: Indicates that when the attribute_id and attribute_value_id in requirement_conditions match the values selected by the merchant, the outer attribute ID is optional.
+
+            - CascadeType_REQUIRED: Indicates that when the attribute_id and attribute_value_id in requirement_conditions match the values selected by the merchant, the outer attribute ID is mandatory.
     GetCategoryAttributesResponseDataAttributeValue:
       type: object
       properties:
@@ -51845,7 +51458,7 @@ components:
         requirement_conditions:
           type: array
           items:
-            $ref: "#/components/schemas/RequirementCondition"
+            $ref: "#/components/schemas/GetCategoryRulesResponseDataProductCertificationRequirementCondition"
           description: |-
             A list of conditions that determine if the certification is required based on the seller's inputs for a product attribute. If any of the conditions is met, the certification is required; otherwise, it is optional.
 
@@ -51861,6 +51474,25 @@ components:
         is_required:
           type: boolean
           description: A flag to indicate whether an expiration date is required for this certification.
+    GetCategoryRulesResponseDataProductCertificationRequirementCondition:
+      type: object
+      properties:
+        condition_type:
+          type: string
+          enum:
+            - VALUE_ID_MATCH
+          x-enum-descriptions:
+            - The condition is true when the seller selects a value whose ID matches the one specified in this condition.
+          description: |-
+            The type of condition.
+            Possible values:
+            - VALUE_ID_MATCH: The condition is true when the seller selects a value whose ID matches the one specified in this condition.
+        attribute_id:
+          type: string
+          description: The ID of the product attribute that is being evaluated by the condition.
+        attribute_value_id:
+          type: string
+          description: The ID of the product attribute value that must match the seller's input for the condition to be true.
     GetCategoryRulesResponseDataResponsiblePerson:
       type: object
       properties:
@@ -65396,6 +65028,14 @@ components:
           items:
             $ref: "#/components/schemas/GetReturnRecordsResponseDataRecord"
           description: A list of return records.
+        parent_return_id:
+          type: string
+          description: Return ID for which the seller made mixed decision during return package review
+        child_return_ids:
+          type: array
+          items:
+            type: string
+          description: List of return ids that are created due to seller making mixed decision during return package review
     GetReturnRecordsResponseDataRecord:
       type: object
       properties:
@@ -86461,25 +86101,6 @@ components:
         activity_id:
           type: string
           description: On success, the ID of the republished activity. This is the same activity_id supplied in the request path; republishing does not create a new activity. Use this ID for subsequent activity, product, or SKU edits.
-    RequirementCondition:
-      type: object
-      properties:
-        condition_type:
-          type: string
-          enum:
-            - VALUE_ID_MATCH
-          x-enum-descriptions:
-            - The condition is true when the seller selects a value whose ID matches the one specified in this condition.
-          description: |-
-            The type of condition.
-            Possible values:
-            - VALUE_ID_MATCH: The condition is true when the seller selects a value whose ID matches the one specified in this condition.
-        attribute_id:
-          type: string
-          description: The ID of the product attribute that is being evaluated by the condition.
-        attribute_value_id:
-          type: string
-          description: The ID of the product attribute value that must match the seller's input for the condition to be true.
     ReservedStockQuantity:
       type: object
       properties:
@@ -89914,6 +89535,9 @@ components:
     SearchFBTInventoryRecordResponseDataInventoryRecord:
       type: object
       properties:
+        inventory_record_id:
+          type: string
+          description: The ID of this inventory flow record
         goods:
           $ref: "#/components/schemas/SearchFBTInventoryRecordResponseDataInventoryRecordGood"
           description: The reference used to track products and SKUs within Fulfilled by TikTok's network.
@@ -89949,6 +89573,11 @@ components:
           type: integer
           format: int64
           description: The change in the number of units is calculated as the `final_on_hand_quantity` - `initial_on_hand_quantity`.
+        lot_details:
+          type: array
+          items:
+            $ref: "#/components/schemas/SearchFBTInventoryRecordResponseDataInventoryRecordLotDetail"
+          description: Lot/batch inventory change log list.
     SearchFBTInventoryRecordResponseDataInventoryRecordGood:
       type: object
       properties:
@@ -89961,6 +89590,22 @@ components:
         name:
           type: string
           description: The goods name.
+    SearchFBTInventoryRecordResponseDataInventoryRecordLotDetail:
+      type: object
+      properties:
+        lot_code:
+          type: string
+          description: Lot code.
+        expire_time:
+          type: integer
+          format: int64
+          description: |-
+            Expiration Time (Unix timestamp in
+            seconds).
+        changed_quantity:
+          type: integer
+          format: int64
+          description: Lot/batch inventory change quantitУ.
     SearchFBTInventoryRecordResponseDataInventoryRecordOrder:
       type: object
       properties:
@@ -89969,17 +89614,6 @@ components:
           description: The identifier for order generated by Fulfilled by TikTok system.
         type:
           type: string
-          enum:
-            - INBOUND_ORDER
-            - RETURN_TO_SUPPLIER_ORDER
-            - DISPOSAL
-            - INVENTORY_STATUS_ADJUSTMENT_ORDER
-            - CONSIGN_ORDER
-            - INVENTORY_COUNT_ORDER
-            - FAILED_DELIVERY
-            - CUSTOMER_RETURN
-            - INVENTORY_QUANTITY_ADJUSTMENT_ORDER
-            - INVENTORY_TRANSFER_ORDER
           description: |-
             The type of order.
             Possible values:
@@ -89993,6 +89627,9 @@ components:
             - CUSTOMER_RETURN
             - INVENTORY_QUANTITY_ADJUSTMENT_ORDER
             - INVENTORY_TRANSFER_ORDER
+            - VAS-KITTING
+            - VAS-DEKITTING
+            - VAS-GOODS ID RELABELING
     SearchFBTInventoryRequest:
       type: object
       properties:
@@ -90058,6 +89695,9 @@ components:
           type: integer
           format: int64
           description: The number of goods units currently en route to the warehouse. The inventory includes inbound replenishments, customer returns, unsuccessful delivery returns, etc.
+        intransit_detail:
+          $ref: "#/components/schemas/SearchFBTInventoryResponseDataInventoryIntransitDetail"
+          description: The current-in-transit inventory detail for the goods.
         on_hand_detail:
           $ref: "#/components/schemas/SearchFBTInventoryResponseDataInventoryOnHandDetail"
           description: The current-in-warehouse inventory detail for the goods.
@@ -90078,6 +89718,9 @@ components:
           items:
             $ref: "#/components/schemas/SearchFBTInventoryResponseDataInventoryGoodSku"
           description: A list of inventory information for Stock Keeping Units (SKUs) matched with current Fulfilled by TikTok goods.
+        region:
+          type: string
+          description: "The market region the goods belong to. Valid values: US, GB, EU."
     SearchFBTInventoryResponseDataInventoryGoodSku:
       type: object
       properties:
@@ -90105,6 +89748,25 @@ components:
           type: integer
           format: int64
           description: The number of units reserved for customer orders or return to supplier shipment.
+    SearchFBTInventoryResponseDataInventoryIntransitDetail:
+      type: object
+      properties:
+        total_quantity:
+          type: integer
+          format: int64
+          description: The number of goods units currently en route to the warehouse. The inventory includes inbound replenishments, customer returns, unsuccessful delivery returns, etc.
+        shipped_quantity:
+          type: integer
+          format: int64
+          description: Quantity of goods shipped but not yet received at the warehouse.
+        receiving_quantity:
+          type: integer
+          format: int64
+          description: Quantity of goods currently being received at the warehouse.
+        returned_quantity:
+          type: integer
+          format: int64
+          description: Quantity of returned goods currently in transit.
     SearchFBTInventoryResponseDataInventoryOnHandDetail:
       type: object
       properties:
@@ -93537,6 +93199,17 @@ components:
         is_quick_refund:
           type: boolean
           description: If the return hit the quick refund strategy, the seller cannot reject the received package
+        parent_return_id:
+          type: string
+          description: ID of the return this one was split from. Present only on a return created by a second-review split.
+        child_return_ids:
+          type: array
+          items:
+            type: string
+          description: IDs of the returns this one was split into, approved return first. Present only on a return closed by a split.
+        cancel_reason:
+          type: string
+          description: Why the return was cancelled. RETURN_SPLIT means it was closed by a second-review split and its items continue in child_return_ids.
     SearchReturnsResponseDataReturnOrderDiscountAmount:
       type: object
       properties:
@@ -96854,6 +96527,17 @@ components:
             $ref: "#/components/schemas/ReturnSubLineItem"
           description: Deprecated. Do not use this field.
           deprecated: true
+        parent_return_id:
+          type: string
+          description: ID of the return this one was split from. Present only on a return created by a second-review split.
+        child_return_ids:
+          type: array
+          items:
+            type: string
+          description: IDs of the returns this one was split into, approved return first. Present only on a return closed by a split.
+        cancel_reason:
+          type: string
+          description: Why the return was cancelled. RETURN_SPLIT means it was closed by a second-review split and its items continue in child_return_ids.
     SkuWeight:
       type: object
       properties:
