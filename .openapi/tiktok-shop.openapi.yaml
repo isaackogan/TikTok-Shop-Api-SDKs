@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: TikTok Shop Partner API
-  version: 2026.12.15
+  version: 2026.12.16
   description: Generated from the TikTok Shop Partner Center documentation (https://partner.tiktokshop.com/docv2). Do not edit by hand.
 externalDocs:
   url: https://partner.tiktokshop.com/docv2
@@ -11585,6 +11585,757 @@ paths:
         - TikTok Shop Analytics
       x-tts-error-codes: []
       x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-product-score-trend-202611
+  /analytics/202611/search/customer_needs/rankings:
+    get:
+      operationId: getCustomerNeedsRankings
+      summary: Get Customer Needs Rankings
+      description: "Returns customer needs ranked by search demand. The page limits candidates to source search-volume ranks 1 through 200. Search matches customer need names before pagination. Default ordering: search_count. Direction: ASC when sort_order is omitted. Use DESC for the page descending display. Stable ties use an internal entity key. This operation is available only for authorized shops in the US market."
+      tags:
+        - Analytics
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: end_date
+          in: query
+          required: true
+          description: Snapshot end date, inclusive, in YYYY-MM-DD format in the shop time zone. Must not exceed the available data date. Obtain the latest_available_date using Get Search Ranking Options for this module before selecting this date.
+          schema:
+            type: string
+            format: date
+        - name: time_scenario
+          in: query
+          required: true
+          description: "Snapshot window ending on end_date. LAST_1_DAY: one day; LAST_7_DAYS: seven days; LAST_30_DAYS: thirty days; LAST_180_DAYS: 180 days. LAST_180_DAYS is the actual source behind the page label Last 90 days."
+          schema:
+            type: string
+        - name: second_category_id
+          in: query
+          required: true
+          description: Second-level product category ID. Use category IDs returned by Get Search Ranking Options for this module; IDs from other category taxonomies are not interchangeable.
+          schema:
+            type: string
+        - name: search_keyword
+          in: query
+          required: false
+          description: Matches a substring of customer need names before pagination. Omit to disable this filter.
+          schema:
+            type: string
+        - name: sort_field
+          in: query
+          required: false
+          description: Sort field. The default is search_count.
+          schema:
+            type: string
+        - name: sort_order
+          in: query
+          required: false
+          description: ASC means ascending; DESC means descending. Default ASC. Specify DESC to reproduce descending page sorting.
+          schema:
+            type: string
+        - name: page_size
+          in: query
+          required: false
+          description: Number of records per page. Default 20; maximum 100.
+          schema:
+            type: integer
+            format: int64
+        - name: page_token
+          in: query
+          required: false
+          description: Omit on the first page. For subsequent pages use next_page_token and retain all filters and sorting.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetCustomerNeedsRankingsResponse"
+              example:
+                code: 0
+                data:
+                  customer_needs: []
+                  next_page_token: ""
+                message: Success
+                request_id: 202203070749000101890810281E8C70B7
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-customer-needs-rankings-202611
+  /analytics/202611/search/customer_needs/{customer_need_id}/keywords:
+    get:
+      operationId: getCustomerNeedKeywords
+      summary: Get Customer Need Keywords
+      description: "Returns the keywords shown in customer need details. Matches the current page: keyword search is supported; category filtering is not offered. Filtering applies before sorting and pagination. Default ordering: avg_search_page_view_count. Direction: ASC when sort_order is omitted. Use DESC for the page descending display. Stable ties use an internal entity key. The selectable history is the 90 days ending on this module latest_available_date; the requested interval must span at most 30 days. This operation is available only for authorized shops in the US market."
+      tags:
+        - Analytics
+      parameters:
+        - name: customer_need_id
+          in: path
+          required: true
+          description: Customer need ID returned by Get Customer Needs Rankings.
+          schema:
+            type: string
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: start_date
+          in: query
+          required: true
+          description: Start date in YYYY-MM-DD format in the shop time zone. This date is included. Inclusive start date in YYYY-MM-DD format in the shop time zone.
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: true
+          description: End date in YYYY-MM-DD format in the shop time zone. This date is excluded; the last included date is the preceding calendar day. Exclusive end date in YYYY-MM-DD format in the shop time zone. Must be after start_date. The last included date must not exceed latest_available_date from Get Search Ranking Options for CUSTOMER_NEED_DETAILS.
+          schema:
+            type: string
+            format: date
+        - name: search_keyword
+          in: query
+          required: false
+          description: Matches a substring of keywords before pagination. Omit to disable this filter.
+          schema:
+            type: string
+        - name: sort_field
+          in: query
+          required: false
+          description: Sort field. The default is avg_search_page_view_count.
+          schema:
+            type: string
+        - name: sort_order
+          in: query
+          required: false
+          description: ASC means ascending; DESC means descending. Default ASC. Specify DESC to reproduce descending page sorting.
+          schema:
+            type: string
+        - name: page_size
+          in: query
+          required: false
+          description: Number of records per page. Default 20; maximum 100.
+          schema:
+            type: integer
+            format: int64
+        - name: page_token
+          in: query
+          required: false
+          description: Omit on the first page. For subsequent pages use next_page_token and retain all filters and sorting.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetCustomerNeedKeywordsResponse"
+              example:
+                code: 0
+                data:
+                  keywords: []
+                  next_page_token: ""
+                message: Success
+                request_id: 202203070749000101890810281E8C70B7
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-customer-need-keywords-202611
+  /analytics/202611/search/customer_needs/{customer_need_id}/performance:
+    get:
+      operationId: getCustomerNeedPerformance
+      summary: Get Customer Need Performance
+      description: Returns the key metrics and daily trend shown in customer need details. The comparison window is [start_date minus one day, end_date minus one day). Daily ratio averages are not recomputed as ratios of interval totals. Four metrics declared but not returned by the original page are excluded. The selectable history is the 90 days ending on this module latest_available_date; the requested interval must span at most 30 days. This operation is available only for authorized shops in the US market.
+      tags:
+        - Analytics
+      parameters:
+        - name: customer_need_id
+          in: path
+          required: true
+          description: Customer need ID returned by Get Customer Needs Rankings.
+          schema:
+            type: string
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: start_date
+          in: query
+          required: true
+          description: Start date in YYYY-MM-DD format in the shop time zone. This date is included. Inclusive start date in YYYY-MM-DD format in the shop time zone.
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: true
+          description: End date in YYYY-MM-DD format in the shop time zone. This date is excluded; the last included date is the preceding calendar day. Exclusive end date in YYYY-MM-DD format in the shop time zone. Must be after start_date. The last included date must not exceed latest_available_date from Get Search Ranking Options for CUSTOMER_NEED_DETAILS.
+          schema:
+            type: string
+            format: date
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetCustomerNeedPerformanceResponse"
+              example:
+                code: 0
+                data:
+                  comparison:
+                    avg_search_page_view_count: "0.1"
+                    avg_search_user_count: "0.1"
+                    gmv: "0.1"
+                    gmv_per_1000_searches: "0.1"
+                    orders_per_1000_searches: "0.1"
+                    search_sku_orders: "0.1"
+                  summary:
+                    avg_search_page_view_count: "100.5"
+                    avg_search_user_count: "80"
+                    gmv:
+                      amount: "12.34"
+                      currency: USD
+                    gmv_per_1000_searches:
+                      amount: "12.34"
+                      currency: USD
+                    orders_per_1000_searches: "1.23"
+                    search_sku_orders: 12
+                  trend_points: []
+                message: Success
+                request_id: 202203070749000101890810281E8C70B7
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-customer-need-performance-202611
+  /analytics/202611/search/customer_needs/{customer_need_id}/products:
+    get:
+      operationId: getCustomerNeedTrendingProducts
+      summary: Get Customer Need Trending Products
+      description: "Returns trending products related to a customer need. Product-name and category filters apply to the candidate set before metric sorting and pagination. Count and data queries use the same candidates. Default ordering: search_payment_amount_range. Direction: ASC when sort_order is omitted. Use DESC for the page descending display. Stable ties use an internal entity key. The selectable history is the 90 days ending on this module latest_available_date; the requested interval must span at most 30 days. This operation is available only for authorized shops in the US market."
+      tags:
+        - Analytics
+      parameters:
+        - name: customer_need_id
+          in: path
+          required: true
+          description: Customer need ID returned by Get Customer Needs Rankings.
+          schema:
+            type: string
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: start_date
+          in: query
+          required: true
+          description: Start date in YYYY-MM-DD format in the shop time zone. This date is included. Inclusive start date in YYYY-MM-DD format in the shop time zone.
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: true
+          description: End date in YYYY-MM-DD format in the shop time zone. This date is excluded; the last included date is the preceding calendar day. Exclusive end date in YYYY-MM-DD format in the shop time zone. Must be after start_date. The last included date must not exceed latest_available_date from Get Search Ranking Options for CUSTOMER_NEED_DETAILS.
+          schema:
+            type: string
+            format: date
+        - name: second_category_id
+          in: query
+          required: false
+          description: Second-level product category ID. Omit to include all categories. Use category IDs returned by Get Search Ranking Options for this module; IDs from other category taxonomies are not interchangeable.
+          schema:
+            type: string
+        - name: search_keyword
+          in: query
+          required: false
+          description: Matches a substring of product names before pagination. Omit to disable this filter.
+          schema:
+            type: string
+        - name: sort_field
+          in: query
+          required: false
+          description: Sort field. The default is search_payment_amount_range.
+          schema:
+            type: string
+        - name: sort_order
+          in: query
+          required: false
+          description: ASC means ascending; DESC means descending. Default ASC. Specify DESC to reproduce descending page sorting.
+          schema:
+            type: string
+        - name: page_size
+          in: query
+          required: false
+          description: Number of records per page. Default 20; maximum 100.
+          schema:
+            type: integer
+            format: int64
+        - name: page_token
+          in: query
+          required: false
+          description: Omit on the first page. For subsequent pages use next_page_token and retain all filters and sorting.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetCustomerNeedTrendingProductsResponse"
+              example:
+                code: 0
+                data:
+                  next_page_token: ""
+                  products: []
+                message: Success
+                request_id: 202203070749000101890810281E8C70B7
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-customer-need-trending-products-202611
+  /analytics/202611/search/keyword_rankings:
+    get:
+      operationId: getSearchKeywordRankings
+      summary: Get Search Keyword Rankings
+      description: "Returns top search, rising, or high-potential keyword rankings. Only sort fields belonging to the selected ranking type are accepted. The empty growth-rate field from the page is not presented as a valid growth metric. No export or product-enrollment actions are included. HIGH_POTENTIAL retains the page source weekly availability and three-day source-date shift. Default ordering: search_volume_score for TOP_SEARCH, search_volume_score for RISING, potential_score for HIGH_POTENTIAL. Direction: ASC when sort_order is omitted. Use DESC for the page descending display. Stable ties use an internal entity key. Each request selects exactly one complete calendar interval. HIGH_POTENTIAL example: [2026-11-16, 2026-11-23) is the calendar week ending Sunday 2026-11-22; the service reads source date 2026-11-19 (Sunday minus three days). Callers always pass calendar boundaries and must not apply the source shift. The last included date must not exceed latest_available_date for the selected module from Get Search Ranking Options."
+      tags:
+        - Analytics
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: ranking_type
+          in: query
+          required: true
+          description: "TOP_SEARCH: top search keywords; RISING: rising keywords; HIGH_POTENTIAL: high-potential keywords."
+          schema:
+            type: string
+        - name: start_date
+          in: query
+          required: true
+          description: Start date in YYYY-MM-DD format in the shop time zone. This date is included. Inclusive start date in YYYY-MM-DD format in the shop time zone.
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: true
+          description: End date in YYYY-MM-DD format in the shop time zone. This date is excluded; the last included date is the preceding calendar day. Exclusive end date in YYYY-MM-DD format in the shop time zone. Must be after start_date.
+          schema:
+            type: string
+            format: date
+        - name: granularity
+          in: query
+          required: true
+          description: "DAY: exactly one calendar day; WEEK: exactly one Monday-to-next-Monday interval; MONTH: exactly one first-of-month-to-first-of-next-month interval. Boundaries are shop-local midnight and end_date is exclusive. HIGH_POTENTIAL supports WEEK only. Partial calendar windows are rejected."
+          schema:
+            type: string
+        - name: category_id
+          in: query
+          required: true
+          description: Product category ID at category_level. Use category IDs returned by Get Search Ranking Options for this module; IDs from other category taxonomies are not interchangeable.
+          schema:
+            type: string
+        - name: category_level
+          in: query
+          required: true
+          description: Product category level, 1 through 3.
+          schema:
+            type: integer
+            format: int64
+        - name: search_intent
+          in: query
+          required: true
+          description: "PRODUCT: product search intent; CONTENT: content search intent."
+          schema:
+            type: string
+        - name: search_keyword
+          in: query
+          required: false
+          description: Matches a substring of keywords before pagination. Omit to disable this filter.
+          schema:
+            type: string
+        - name: sort_field
+          in: query
+          required: false
+          description: Sort field. The default is search_volume_score for TOP_SEARCH, search_volume_score for RISING, potential_score for HIGH_POTENTIAL.
+          schema:
+            type: string
+        - name: sort_order
+          in: query
+          required: false
+          description: ASC means ascending; DESC means descending. Default ASC. Specify DESC to reproduce descending page sorting.
+          schema:
+            type: string
+        - name: page_size
+          in: query
+          required: false
+          description: Number of records per page. Default 20; maximum 100.
+          schema:
+            type: integer
+            format: int64
+        - name: page_token
+          in: query
+          required: false
+          description: Omit on the first page. For subsequent pages use next_page_token and retain all filters and sorting.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetSearchKeywordRankingsResponse"
+              example:
+                code: 0
+                data:
+                  keywords: []
+                  next_page_token: ""
+                message: Success
+                request_id: 202203070749000101890810281E8C70B7
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-search-keyword-rankings-202611
+  /analytics/202611/search/keyword_trends:
+    get:
+      operationId: getSearchKeywordTrends
+      summary: Get Search Keyword Trends
+      description: Returns single-keyword trends or comparisons of up to four keywords. Uses the same filters and source metrics as the page Trend Comparison. Compare and single-keyword views share this operation; no additional comparison computation endpoint is needed. TOP_SEARCH and RISING support this operation; HIGH_POTENTIAL does not expose Compare. Daily values are returned for the selected window without weekly/monthly aggregation or client-side score summation. LAST_30_DAYS reproduces the small trend preview and returns search_volume_score only; DAY/WEEK/MONTH return available metrics. The last included date must not exceed latest_available_date from Get Search Ranking Options for the selected ranking module.
+      tags:
+        - Analytics
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: ranking_type
+          in: query
+          required: true
+          description: Specifies the keyword ranking type. TOP_SEARCH means top-searched keywords; RISING means keywords with rising search popularity. HIGH_POTENTIAL is not supported by this operation.
+          schema:
+            type: string
+        - name: keywords
+          in: query
+          required: true
+          description: One to four distinct exact keywords. One keyword returns its trend; multiple keywords provide comparable series.
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        - name: start_date
+          in: query
+          required: true
+          description: Start date in YYYY-MM-DD format in the shop time zone. This date is included. Inclusive start date in YYYY-MM-DD format in the shop time zone.
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: true
+          description: End date in YYYY-MM-DD format in the shop time zone. This date is excluded; the last included date is the preceding calendar day. Exclusive end date in YYYY-MM-DD format in the shop time zone. Must be after start_date.
+          schema:
+            type: string
+            format: date
+        - name: period
+          in: query
+          required: true
+          description: Selected query window, not aggregation granularity. DAY requires exactly one day; WEEK requires Monday to next Monday; MONTH requires the first day of a month to the first day of the next month; LAST_30_DAYS requires exactly 30 consecutive days. Every returned interval is daily. Boundaries use the shop time zone and end_date is exclusive.
+          schema:
+            type: string
+        - name: category_id
+          in: query
+          required: true
+          description: Product category ID at category_level. Use category IDs returned by Get Search Ranking Options for this module; IDs from other category taxonomies are not interchangeable.
+          schema:
+            type: string
+        - name: category_level
+          in: query
+          required: true
+          description: Product category level, 1 through 3.
+          schema:
+            type: integer
+            format: int64
+        - name: search_intent
+          in: query
+          required: true
+          description: "PRODUCT: product search intent; CONTENT: content search intent."
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetSearchKeywordTrendsResponse"
+              example:
+                code: 0
+                data:
+                  keywords: []
+                message: Success
+                request_id: 202203070749000101890810281E8C70B7
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-search-keyword-trends-202611
+  /analytics/202611/search/options:
+    get:
+      operationId: getSearchRankingOptions
+      summary: Get Search Ranking Options
+      description: Returns the latest available calendar date and one level of selectable categories for a search-ranking module in the authorized shop market. Call this operation before choosing dates and categories. Only currently supported source markets and modules are accepted. For HIGH_POTENTIAL, latest_available_date is the source weekly date plus three days, so callers use calendar weeks without source-date shifts. No metrics are returned. Categories are ordered by category_id ascending (ASC); there is no alternative ordering. SHOP_RANKINGS, PRODUCT_RANKINGS, CUSTOMER_NEEDS, and CUSTOMER_NEED_DETAILS are available only for authorized shops in the US market.
+      tags:
+        - Analytics
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: module
+          in: query
+          required: true
+          description: "SHOP_RANKINGS: shop search rankings; PRODUCT_RANKINGS: product search rankings; CUSTOMER_NEEDS: customer-needs rankings; CUSTOMER_NEED_DETAILS: customer-need performance, products and keywords; TOP_SEARCH_KEYWORDS: top search keyword ranking and trends; RISING_KEYWORDS: rising keyword ranking and trends; HIGH_POTENTIAL_KEYWORDS: high-potential keyword ranking. Returns categories and dates valid for the selected module."
+          schema:
+            type: string
+        - name: parent_category_id
+          in: query
+          required: false
+          description: Parent category ID from this operation. Omit to list root categories. Children are returned one level at a time.
+          schema:
+            type: string
+        - name: end_date
+          in: query
+          required: false
+          description: Optional inclusive snapshot date in YYYY-MM-DD shop-local format. Applies to SHOP_RANKINGS category discovery only; defaults to latest_available_date. Must not exceed latest_available_date.
+          schema:
+            type: string
+            format: date
+        - name: page_size
+          in: query
+          required: false
+          description: Number of categories per page. Default 20; maximum 100.
+          schema:
+            type: integer
+            format: int64
+        - name: page_token
+          in: query
+          required: false
+          description: Omit on the first page; subsequently pass next_page_token with unchanged module, parent and date.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetSearchRankingOptionsResponse"
+              example:
+                code: 0
+                data:
+                  categories:
+                    - category_id: "600001"
+                      category_name: Shoes
+                      is_leaf: true
+                      is_selectable: true
+                      level: 2
+                      parent_category_id: "600000"
+                  latest_available_date: 2026-11-20
+                  next_page_token: ""
+                message: Success
+                request_id: 202203070749000101890810281E8C70B7
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-search-ranking-options-202611
+  /analytics/202611/search/product_rankings:
+    get:
+      operationId: getSearchProductRankings
+      summary: Get Search Product Rankings
+      description: "Returns products ranked by search performance. Only the top 100 products in the original ranking are eligible. Category and price filters apply to these products before sorting and pagination. Default ordering: search_payment_amount_range. Direction: ASC when sort_order is omitted. Use DESC for the page descending display. Stable ties use an internal entity key. This operation is available only for authorized shops in the US market."
+      tags:
+        - Analytics
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: end_date
+          in: query
+          required: true
+          description: Snapshot end date, inclusive, in YYYY-MM-DD format in the shop time zone. Must not exceed the available data date. Obtain the latest_available_date using Get Search Ranking Options for this module before selecting this date.
+          schema:
+            type: string
+            format: date
+        - name: time_scenario
+          in: query
+          required: true
+          description: "Snapshot window ending on end_date. LAST_1_DAY: one day; LAST_7_DAYS: seven days; LAST_30_DAYS: thirty days; LAST_180_DAYS: 180 days. LAST_180_DAYS is the actual source behind the page label Last 90 days."
+          schema:
+            type: string
+        - name: second_category_id
+          in: query
+          required: true
+          description: Second-level product category ID. Use category IDs returned by Get Search Ranking Options for this module; IDs from other category taxonomies are not interchangeable.
+          schema:
+            type: string
+        - name: min_price
+          in: query
+          required: false
+          description: Inclusive minimum product price in shop currency. Omit for no lower bound.
+          schema:
+            type: string
+        - name: max_price
+          in: query
+          required: false
+          description: Inclusive maximum product price in shop currency. Must be at least min_price.
+          schema:
+            type: string
+        - name: sort_field
+          in: query
+          required: false
+          description: Sort field. The default is search_payment_amount_range.
+          schema:
+            type: string
+        - name: sort_order
+          in: query
+          required: false
+          description: ASC means ascending; DESC means descending. Default ASC. Specify DESC to reproduce descending page sorting.
+          schema:
+            type: string
+        - name: page_size
+          in: query
+          required: false
+          description: Number of records per page. Default 20; maximum 100.
+          schema:
+            type: integer
+            format: int64
+        - name: page_token
+          in: query
+          required: false
+          description: Omit on the first page. For subsequent pages use next_page_token and retain all filters and sorting.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetSearchProductRankingsResponse"
+              example:
+                code: 0
+                data:
+                  next_page_token: ""
+                  products: []
+                message: Success
+                request_id: 202203070749000101890810281E8C70B7
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-search-product-rankings-202611
+  /analytics/202611/search/shop_rankings:
+    get:
+      operationId: getSearchShopRankings
+      summary: Get Search Shop Rankings
+      description: "Returns search shop rankings and the authorized shop ranking when available. Currently supported where the corresponding page source is available. Filtering, sorting, and pagination apply only to the top 100 shops in the original ranking. The authorized shop (own_shop) is returned independently of these operations when its ranking is available. Default ordering: search_gmv_range. Direction: ASC when sort_order is omitted. Use DESC for the page descending display. Stable ties use an internal entity key. Sorting by search_gmv_range uses the numeric source amount before privacy formatting, not lexicographic range labels. This operation is available only for authorized shops in the US market."
+      tags:
+        - Analytics
+      parameters:
+        - $ref: "#/components/parameters/ShopCipher"
+        - name: end_date
+          in: query
+          required: true
+          description: Snapshot end date, inclusive, in YYYY-MM-DD format in the shop time zone. Must not exceed the available data date. Obtain the latest_available_date using Get Search Ranking Options for this module before selecting this date.
+          schema:
+            type: string
+            format: date
+        - name: time_scenario
+          in: query
+          required: true
+          description: "Snapshot window ending on end_date. LAST_1_DAY: one day; LAST_7_DAYS: seven days; LAST_30_DAYS: thirty days; LAST_180_DAYS: 180 days. LAST_180_DAYS is the actual source behind the page label Last 90 days."
+          schema:
+            type: string
+        - name: second_category_id
+          in: query
+          required: true
+          description: Second-level product category ID. Use category IDs returned by Get Search Ranking Options for this module; IDs from other category taxonomies are not interchangeable.
+          schema:
+            type: string
+        - name: min_gmv
+          in: query
+          required: false
+          description: Inclusive minimum search GMV in shop currency.
+          schema:
+            type: string
+        - name: max_gmv
+          in: query
+          required: false
+          description: Inclusive maximum search GMV in shop currency.
+          schema:
+            type: string
+        - name: sort_field
+          in: query
+          required: false
+          description: Sort field. The default is search_gmv_range.
+          schema:
+            type: string
+        - name: sort_order
+          in: query
+          required: false
+          description: ASC means ascending; DESC means descending. Default ASC. Specify DESC to reproduce descending page sorting.
+          schema:
+            type: string
+        - name: page_size
+          in: query
+          required: false
+          description: Number of records per page. Default 20; maximum 100.
+          schema:
+            type: integer
+            format: int64
+        - name: page_token
+          in: query
+          required: false
+          description: Omit on the first page. For subsequent pages use next_page_token and retain all filters and sorting.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetSearchShopRankingsResponse"
+              example:
+                code: 0
+                data:
+                  next_page_token: ""
+                  own_shop:
+                    current_gmv_rank: 1
+                    is_current_shop: true
+                    rank_change: 2
+                    search_aov:
+                      amount: "12.34"
+                      currency: USD
+                    search_click_count: 12
+                    search_gmv_range: 1k-3k
+                    search_impression_count: 12
+                    search_sku_orders: 12
+                    search_sub_order_count: 12
+                    shop:
+                      logo_url: https://example.com/shop.jpg
+                      shop_name: Example shop
+                  shops: []
+                message: Success
+                request_id: 202203070749000101890810281E8C70B7
+      x-tts-requires-shop-cipher: true
+      x-tts-scenario: 1
+      x-tts-scopes:
+        - TikTok Shop Analytics
+      x-tts-error-codes: []
+      x-tts-docs-url: https://partner.tiktokshop.com/docv2/page/get-search-shop-rankings-202611
   /analytics/202611/shop_campaigns:
     get:
       operationId: getAnnualCampaignList
@@ -17061,6 +17812,7 @@ paths:
                           normal_received_count: 98
                           defective_received_count: 2
                           total_received_count: 100
+                      shipping_method: SMALL_PARCEL
                 message: Success
                 request_id: 202203070749000101890810281E8C70B7
       x-tts-requires-shop-cipher: true
@@ -18283,6 +19035,8 @@ paths:
                         non_standard_weight_fee: "0"
                         non_standard_dimension_fee: "0"
                         fuel_surcharge_fee_amount: "0"
+                        peak_season_surcharge: "0"
+                        address_correction_fee: "0"
                       fee_tax_amount: "-30"
                       fee_tax_breakdown:
                         fee:
@@ -18348,6 +19102,10 @@ paths:
                           smart_shipping_fee_amount: "0"
                           insurance_claim_adjustment: "0"
                           ai_business_autopilot_marketing_cost: "-10"
+                          pfand_deposit_amount: "0"
+                          pfand_deposit_refund_amount: "0"
+                          small_order_fee_amount: "0"
+                          sfp_plus_service_fee_amount: "5"
                         tax:
                           vat_amount: "0"
                           import_vat_amount: "0"
@@ -18368,6 +19126,9 @@ paths:
                           target_product_gmv_growth_package_tax: "0"
                           auto_post_shoppable_video_sales_tax: "0"
                           article_22_income_tax_withheld: "0"
+                          smart_coupon_fee_tax_amount: "0"
+                          union_handling_fee: "0"
+                          icms_tax_amount: "0"
                   total_count: 2
                 message: Success
                 request_id: 202203070749000101890810281E8C70B7
@@ -18523,6 +19284,8 @@ paths:
                         non_standard_weight_fee: "0"
                         non_standard_dimension_fee: "0"
                         fuel_surcharge_fee_amount: "0"
+                        peak_season_surcharge: "0"
+                        address_correction_fee: "0"
                       fee_tax_amount: "-30"
                       fee_tax_breakdown:
                         fee:
@@ -18588,6 +19351,10 @@ paths:
                           smart_shipping_fee_amount: "0"
                           insurance_claim_adjustment_amount: "0"
                           ai_business_autopilot_marketing_cost: "-10"
+                          pfand_deposit_amount: "0"
+                          pfand_deposit_refund_amount: "0"
+                          small_order_fee_amount: "0"
+                          sfp_plus_service_fee_amount: "5"
                         tax:
                           vat_amount: "30"
                           import_vat_amount: "10"
@@ -18608,6 +19375,9 @@ paths:
                           target_product_gmv_growth_package_tax: "0"
                           auto_post_shoppable_video_sales_tax: "0"
                           article_22_income_tax_withheld: "0"
+                          smart_coupon_fee_tax_amount: "0"
+                          union_handling_fee: "0"
+                          icms_tax_amount: "0"
                       supplementary_component:
                         customer_payment_amount: "0"
                         customer_refund_amount: "0"
@@ -18777,6 +19547,8 @@ paths:
                         hazmat_handling_fee: "0"
                         non_standard_weight_fee: "0"
                         non_standard_dimension_fee: "0"
+                        peak_season_surcharge: "0"
+                        address_correction_fee: "0"
                       est_fee_tax_amount: "-30"
                       fee_tax_breakdown:
                         fee:
@@ -18820,6 +19592,10 @@ paths:
                           smart_shipping_fee_amount: "0"
                           insurance_claim_adjustment_amount: "0"
                           ai_business_autopilot_marketing_cost: "-10"
+                          pfand_deposit_amount: "0"
+                          pfand_deposit_refund_amount: "0"
+                          small_order_fee_amount: "0"
+                          sfp_plus_service_fee_amount: "5"
                         tax:
                           sales_tax_amount: "-10"
                           sales_tax_payment_amount: "10"
@@ -18837,6 +19613,9 @@ paths:
                           store_gmv_growth_package_fee_sales_tax: "0"
                           target_product_gmv_growth_package_tax: "0"
                           auto_post_shoppable_video_sales_tax: "0"
+                          smart_coupon_fee_tax_amount: "0"
+                          union_handling_fee: "0"
+                          icms_tax_amount: "0"
                 message: Success
                 request_id: 202203070749000101890810281E8C70B7
       x-tts-requires-shop-cipher: true
@@ -28566,6 +29345,9 @@ paths:
                     tos-maliva-i-o3syd03w52-us/c668cdf70b7f483c94dbe
               optimization_fields:
                 - ALL
+              size_charts:
+                - template:
+                    id: "7267563252536723205"
       responses:
         "200":
           description: Success
@@ -47122,6 +47904,11 @@ components:
             - ALL: Suggestions are generated for all the above fields
             - NONE: No suggestions will be provided.
             Default: NONE
+        size_charts:
+          type: array
+          items:
+            $ref: "#/components/schemas/DiagnoseAndOptimizeProductRequestSizeChart2"
+          description: An ordered list of size charts for the product. Each item represents one saved TikTok Shop size chart and contains its template ID (`template.id`). The API retrieves the referenced charts and uses them together to diagnose the product.
       required:
         - category_id
     DiagnoseAndOptimizeProductRequestMainImage:
@@ -47168,6 +47955,14 @@ components:
         image:
           $ref: "#/components/schemas/DiagnoseAndOptimizeProductRequestSizeChartImage"
           description: An image of the size chart.
+    DiagnoseAndOptimizeProductRequestSizeChart2:
+      type: object
+      properties:
+        template:
+          $ref: "#/components/schemas/Template"
+          description: A saved size chart template in TikTok Shop.
+      required:
+        - template
     DiagnoseAndOptimizeProductRequestSizeChartImage:
       type: object
       properties:
@@ -56148,6 +56943,288 @@ components:
             - CANCELLED: Fulfillment has been cancelled, either by the creator or due to operational reasons.
             - EXEMPTED: The creator has been exempted from the fulfillment obligation.
             - REPEATED: The creator repeated the fulfillment after initially completing it; repeated fulfillment is not treated as a failure.
+    GetCustomerNeedKeywordsResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetCustomerNeedKeywordsResponseData"
+    GetCustomerNeedKeywordsResponseData:
+      type: object
+      properties:
+        keywords:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetCustomerNeedKeywordsResponseDataKeyword"
+          description: Matching records in stable sort order. Empty when no records match.
+        next_page_token:
+          type: string
+          description: Token for the next page. Always present on success; empty on the last page or an empty result.
+    GetCustomerNeedKeywordsResponseDataKeyword:
+      type: object
+      properties:
+        avg_daily_related_product_count:
+          type: string
+          description: Average daily related product count.
+        avg_search_click_count:
+          type: string
+          description: Average daily search-result clicks, preserving the source AVG(search_click_pv); this is not a total click count.
+        avg_search_page_view_count:
+          type: string
+          description: Average daily search page views (PV), preserving the source AVG, observed-row weighting, missing values and formatting. This is an average, not an interval total.
+        avg_search_user_count:
+          type: string
+          description: Average daily search users (UV), preserving source AVG and the source interface rounding rule. This is not interval-wide distinct users.
+        conversion_rate:
+          type: string
+          description: Average daily paid searches divided by average daily searches, as a decimal fraction.
+        keyword:
+          type: string
+          description: Normalized search keyword.
+        product_impressions_range:
+          type: string
+          description: Privacy-preserving average daily product impression range. Lower bounds are inclusive and upper bounds are exclusive. k means thousand, M means million, and + means no upper limit.
+    GetCustomerNeedPerformanceResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetCustomerNeedPerformanceResponseData"
+    GetCustomerNeedPerformanceResponseData:
+      type: object
+      properties:
+        comparison:
+          $ref: "#/components/schemas/GetCustomerNeedPerformanceResponseDataComparison"
+          description: Relative metric changes against the same interval shifted one day earlier. Undefined changes, including a zero comparison value, are omitted. This optional object may be omitted when no metric change can be calculated.
+        summary:
+          $ref: "#/components/schemas/GetCustomerNeedPerformanceResponseDataSummary"
+          description: Summary for the requested interval. Omitted when the source has no summary record. This optional object may also be omitted when none of its metric values is available.
+        trend_points:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetCustomerNeedPerformanceResponseDataTrendPoint"
+          description: Daily series in ascending date order. Missing source days follow the original page zero-fill behavior.
+    GetCustomerNeedPerformanceResponseDataComparison:
+      type: object
+      properties:
+        avg_search_page_view_count:
+          type: string
+          description: "Relative change as a decimal fraction. Range: [-1, +infinity) for nonnegative current values and a positive comparison value. Omitted for missing or zero comparison values."
+        avg_search_user_count:
+          type: string
+          description: "Relative change as a decimal fraction. Range: [-1, +infinity) for nonnegative current values and a positive comparison value. Omitted for missing or zero comparison values."
+        gmv:
+          type: string
+          description: "Relative change as a decimal fraction. Range: [-1, +infinity) for nonnegative current values and a positive comparison value. Omitted for missing or zero comparison values."
+        gmv_per_1000_searches:
+          type: string
+          description: "Relative change as a decimal fraction. Range: [-1, +infinity) for nonnegative current values and a positive comparison value. Omitted for missing or zero comparison values."
+        orders_per_1000_searches:
+          type: string
+          description: "Relative change as a decimal fraction. Range: [-1, +infinity) for nonnegative current values and a positive comparison value. Omitted for missing or zero comparison values."
+        search_sku_orders:
+          type: string
+          description: "Relative change as a decimal fraction. Range: [-1, +infinity) for nonnegative current values and a positive comparison value. Omitted for missing or zero comparison values."
+    GetCustomerNeedPerformanceResponseDataSummary:
+      type: object
+      properties:
+        avg_search_page_view_count:
+          type: string
+          description: Average daily search page views (PV), preserving the source AVG, observed-row weighting, missing values and formatting. This is an average, not an interval total.
+        avg_search_user_count:
+          type: string
+          description: Average daily search users (UV), preserving source AVG and the source interface rounding rule. This is not interval-wide distinct users.
+        gmv:
+          $ref: "#/components/schemas/Gmv"
+          description: Search GMV summed over the interval in shop currency.
+        gmv_per_1000_searches:
+          $ref: "#/components/schemas/GmvPer1000Search"
+          description: Arithmetic mean of daily GMV divided by daily searches, multiplied by 1000. Excludes undefined daily ratios.
+        orders_per_1000_searches:
+          type: string
+          description: Arithmetic mean of source-row daily SKU orders divided by nonzero daily searches over the requested interval, multiplied by 1000; not the ratio of interval totals. For nonnegative source counts, the range is [0, +infinity); the value is not capped at 1000. Zero-denominator source rows are excluded from the average. Omitted when no valid ratio exists. The summary object is omitted when the current interval has no source rows.
+        search_sku_orders:
+          type: integer
+          format: int64
+          description: Number of SKU orders attributed to search, using the original search_result_sku_order_cnt definition. This is not the all-channel SKU order total.
+    GetCustomerNeedPerformanceResponseDataTrendPoint:
+      type: object
+      properties:
+        avg_search_page_view_count:
+          type: string
+          description: Average daily search page views (PV), preserving the source AVG, observed-row weighting, missing values and formatting. This is an average, not an interval total.
+        avg_search_user_count:
+          type: string
+          description: Average daily search users (UV), preserving source AVG and the source interface rounding rule. This is not interval-wide distinct users.
+        gmv:
+          $ref: "#/components/schemas/Gmv"
+          description: Search GMV summed over the interval in shop currency.
+        gmv_per_1000_searches:
+          $ref: "#/components/schemas/GmvPer1000Search"
+          description: Arithmetic mean of daily GMV divided by daily searches, multiplied by 1000. Excludes undefined daily ratios.
+        orders_per_1000_searches:
+          type: string
+          description: For this calendar day, the arithmetic mean of source-row SKU orders divided by nonzero searches, multiplied by 1000. For nonnegative source counts, the range is [0, +infinity); the value is not capped at 1000. Zero-denominator source rows are excluded from the average. Omitted when source rows exist but none has a valid ratio. A day with no source rows returns "0" under the existing zero-fill behavior.
+        search_sku_orders:
+          type: integer
+          format: int64
+          description: Number of SKU orders attributed to search, using the original search_result_sku_order_cnt definition. This is not the all-channel SKU order total.
+        start_date:
+          type: string
+          format: date
+          description: Shop-local calendar date in YYYY-MM-DD format.
+    GetCustomerNeedTrendingProductsResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetCustomerNeedTrendingProductsResponseData"
+    GetCustomerNeedTrendingProductsResponseData:
+      type: object
+      properties:
+        next_page_token:
+          type: string
+          description: Token for the next page. Always present on success; empty on the last page or an empty result.
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetCustomerNeedTrendingProductsResponseDataProduct"
+          description: Matching records in stable sort order. Empty when no records match.
+    GetCustomerNeedTrendingProductsResponseDataProduct:
+      type: object
+      properties:
+        avg_search_paying_customer_count:
+          type: string
+          description: Average daily paying customers attributed to search. Preserves source AVG and source missing-value behavior.
+        avg_search_product_click_user_count:
+          type: string
+          description: Average daily users clicking products from search results. Preserves search attribution, source AVG and formatting.
+        product:
+          $ref: "#/components/schemas/GetCustomerNeedTrendingProductsResponseDataProductProduct"
+          description: Public product display information.
+        product_ctr:
+          type: string
+          description: Mean daily click-user to impression-user ratio, as a decimal fraction.
+        product_price_range:
+          $ref: "#/components/schemas/ProductPriceRange"
+          description: Product price range in the shop currency, preserving the source range model.
+        search_aov:
+          $ref: "#/components/schemas/SearchAov"
+          description: Search-attributed average order value in shop currency. Uses the original search payment amount divided by search SKU orders; source missing and zero-denominator behavior is preserved.
+        search_payment_amount_range:
+          type: string
+          description: Privacy-preserving search payment amount range in USD. Lower bounds are inclusive and upper bounds are exclusive. k means thousand, M means million, and + means no upper limit.
+        search_sku_orders:
+          type: integer
+          format: int64
+          description: Number of SKU orders attributed to search, using the original search_result_sku_order_cnt definition. This is not the all-channel SKU order total.
+    GetCustomerNeedTrendingProductsResponseDataProductProduct:
+      type: object
+      properties:
+        image_url:
+          type: string
+          description: Public product image URL, when available.
+        product_id:
+          type: string
+          description: Product ID.
+        product_name:
+          type: string
+          description: Product display name.
+    GetCustomerNeedsRankingsResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetCustomerNeedsRankingsResponseData"
+    GetCustomerNeedsRankingsResponseData:
+      type: object
+      properties:
+        customer_needs:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetCustomerNeedsRankingsResponseDataCustomerNeed"
+          description: Matching records in stable sort order. Empty when no records match.
+        next_page_token:
+          type: string
+          description: Token for the next page. Always present on success; empty on the last page or an empty result.
+    GetCustomerNeedsRankingsResponseDataCustomerNeed:
+      type: object
+      properties:
+        conversion_rate:
+          type: string
+          description: Search conversion rate as a decimal fraction.
+        current_search_volume_rank:
+          type: integer
+          format: int64
+          description: Current rank in the source search-volume ranking; it is not recomputed for another requested sort order.
+        customer_need_id:
+          type: string
+          description: Customer need ID.
+        customer_need_name:
+          type: string
+          description: Customer need name.
+        product_impressions_range:
+          type: string
+          description: Privacy-preserving product impression range. Lower bounds are inclusive and upper bounds are exclusive. k means thousand, M means million, and + means no upper limit.
+        rank_change:
+          type: integer
+          format: int64
+          description: Rank change from the source comparison window. Omitted when unavailable.
+        related_product_count:
+          type: integer
+          format: int64
+          description: Related product count.
+        search_click_count:
+          type: integer
+          format: int64
+          description: Search clicks.
+        search_count:
+          type: integer
+          format: int64
+          description: Source search-volume value for the snapshot window.
+        search_gmv_range:
+          type: string
+          description: Privacy-preserving search GMV range in USD. Lower bounds are inclusive and upper bounds are exclusive. k means thousand, M means million, and + means no upper limit.
+        search_user_count:
+          type: integer
+          format: int64
+          description: Source search-user value for the snapshot window.
     GetCustomerServicePerformanceResponse:
       type: object
       properties:
@@ -56811,6 +57888,14 @@ components:
           items:
             $ref: "#/components/schemas/GetFBTInboundOrderDetailsResponseDataInboundOrderInboundGoodsLotReceiveItemDetail"
           description: A detailed breakdown of planned versus actual receiving information, segmented by item, lot number, and expiration date.
+        shipping_method:
+          type: string
+          description: |-
+            The current shipping method of the inbound order. This field can be returned regardless of `include_carton_details` and is omitted when the recorded shipping method is unavailable or unsupported.
+
+            **Possible values by order market**
+            * US — `SMALL_PARCEL`, `PALLET`, `OCEAN_FLOOR_LOADING`.
+            * EU — `SMALL_PARCEL`, `PALLET`, `FLOOR_LOADED_CONTAINER`.
     GetFBTInboundOrderDetailsResponseDataInboundOrderCartonDetail:
       type: object
       properties:
@@ -68779,6 +69864,356 @@ components:
           type: string
           format: date-time
           description: The evaluation period start boundary as an RFC 3339 UTC timestamp. Omitted when the boundary is unavailable.
+    GetSearchKeywordRankingsResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetSearchKeywordRankingsResponseData"
+    GetSearchKeywordRankingsResponseData:
+      type: object
+      properties:
+        keywords:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetSearchKeywordRankingsResponseDataKeyword"
+          description: Matching records in stable sort order. Empty when no records match.
+        next_page_token:
+          type: string
+          description: Token for the next page. Always present on success; empty on the last page or an empty result.
+    GetSearchKeywordRankingsResponseDataKeyword:
+      type: object
+      properties:
+        ctr_score:
+          type: string
+          description: Indexed click-through score, not a raw percentage. TOP_SEARCH and RISING only.
+        cvr_score:
+          type: string
+          description: Indexed conversion score, not a raw percentage. TOP_SEARCH and RISING only.
+        keyword:
+          type: string
+          description: Normalized search keyword.
+        potential_score:
+          type: string
+          description: High-potential index. HIGH_POTENTIAL only.
+        product_avg_price:
+          $ref: "#/components/schemas/ProductAvgPrice"
+          description: Average product price in shop currency. TOP_SEARCH and RISING only.
+        product_click_score:
+          type: string
+          description: Indexed product-click score. TOP_SEARCH and RISING only.
+        related_product_count:
+          type: integer
+          format: int64
+          description: Related product count.
+        search_score:
+          type: string
+          description: Search index. HIGH_POTENTIAL only.
+        search_volume_score:
+          type: string
+          description: Indexed search-volume score, not a raw search count. TOP_SEARCH and RISING only.
+        transaction_score:
+          type: string
+          description: Indexed transaction score. TOP_SEARCH and RISING only.
+    GetSearchKeywordTrendsResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetSearchKeywordTrendsResponseData"
+    GetSearchKeywordTrendsResponseData:
+      type: object
+      properties:
+        keywords:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetSearchKeywordTrendsResponseDataKeyword"
+          description: One series per requested keyword, in request order.
+    GetSearchKeywordTrendsResponseDataKeyword:
+      type: object
+      properties:
+        intervals:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetSearchKeywordTrendsResponseDataKeywordInterval"
+          description: Chronologically ordered intervals. Missing metric values are omitted; they are not fabricated as zero.
+        keyword:
+          type: string
+          description: Requested keyword.
+    GetSearchKeywordTrendsResponseDataKeywordInterval:
+      type: object
+      properties:
+        ctr_score:
+          type: string
+          description: Indexed click-through score, not a raw percentage. TOP_SEARCH and RISING only.
+        cvr_score:
+          type: string
+          description: Indexed conversion score, not a raw percentage. TOP_SEARCH and RISING only.
+        end_date:
+          type: string
+          description: Exclusive interval end date.
+        product_avg_price:
+          $ref: "#/components/schemas/ProductAvgPrice"
+          description: Average product price in shop currency. TOP_SEARCH and RISING only.
+        product_click_score:
+          type: string
+          description: Indexed product-click score. TOP_SEARCH and RISING only.
+        related_product_count:
+          type: integer
+          format: int64
+          description: Related product count.
+        search_volume_score:
+          type: string
+          description: Indexed search-volume score, not a raw search count. TOP_SEARCH and RISING only.
+        start_date:
+          type: string
+          description: Inclusive interval start date.
+        transaction_score:
+          type: string
+          description: Indexed transaction score. TOP_SEARCH and RISING only.
+    GetSearchProductRankingsResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetSearchProductRankingsResponseData"
+    GetSearchProductRankingsResponseData:
+      type: object
+      properties:
+        next_page_token:
+          type: string
+          description: Token for the next page. Always present on success; empty on the last page or an empty result.
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetSearchProductRankingsResponseDataProduct"
+          description: Matching records in stable sort order. Empty when no records match.
+    GetSearchProductRankingsResponseDataProduct:
+      type: object
+      properties:
+        current_gmv_rank:
+          type: integer
+          format: int64
+          description: Current rank in the source search-GMV ranking; it is not recomputed when callers choose another sort field.
+        product:
+          $ref: "#/components/schemas/GetCustomerNeedTrendingProductsResponseDataProductProduct"
+          description: Public product display information.
+        product_impression_users_range:
+          type: string
+          description: Privacy-preserving product impression-user range. Lower bounds are inclusive and upper bounds are exclusive. k means thousand, M means million, and + means no upper limit.
+        product_price_range:
+          $ref: "#/components/schemas/ProductPriceRange"
+          description: Product price range in the shop currency, preserving the source range model.
+        rank_change:
+          type: integer
+          format: int64
+          description: Rank change from the source comparison window. Omitted when unavailable.
+        search_payment_amount_range:
+          type: string
+          description: Privacy-preserving search payment range in USD. Lower bounds are inclusive and upper bounds are exclusive. k means thousand, M means million, and + means no upper limit.
+        shop:
+          $ref: "#/components/schemas/GetSearchProductRankingsResponseDataProductShop"
+          description: Public shop display information. Internal shop identifiers are not exposed.
+        top_traffic_keywords:
+          type: array
+          items:
+            type: string
+          description: Top traffic keywords supplied by the source.
+    GetSearchProductRankingsResponseDataProductShop:
+      type: object
+      properties:
+        logo_url:
+          type: string
+          description: Public shop logo URL, when available.
+        shop_name:
+          type: string
+          description: Shop display name.
+    GetSearchRankingOptionsResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetSearchRankingOptionsResponseData"
+    GetSearchRankingOptionsResponseData:
+      type: object
+      properties:
+        categories:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetSearchRankingOptionsResponseDataCategory"
+          description: Direct child categories in deterministic category-ID order. Category availability follows the page source and may be empty.
+        latest_available_date:
+          type: string
+          format: date
+          description: Latest selectable inclusive calendar date in YYYY-MM-DD format in the shop time zone. Obtain dates independently for each module.
+        next_page_token:
+          type: string
+          description: Token for the next page; empty when no further categories exist.
+    GetSearchRankingOptionsResponseDataCategory:
+      type: object
+      properties:
+        category_id:
+          type: string
+          description: ID in the page analytics category namespace.
+        category_name:
+          type: string
+          description: Display name.
+        is_leaf:
+          type: boolean
+          description: Whether this category has no children.
+        is_selectable:
+          type: boolean
+          description: Whether this category can be supplied to the target module. Shop, product and customer-needs filters select level 2; keyword modules select levels 1 through 3.
+        level:
+          type: integer
+          format: int64
+          description: Category depth; 1 through 3. Root and child navigation may include non-selectable nodes.
+        parent_category_id:
+          type: string
+          description: Parent ID; empty for roots.
+    GetSearchShopRankingsResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Status code; 0 means success.
+        message:
+          type: string
+          description: Success or failure message.
+        request_id:
+          type: string
+          description: Request log ID.
+        data:
+          $ref: "#/components/schemas/GetSearchShopRankingsResponseData"
+    GetSearchShopRankingsResponseData:
+      type: object
+      properties:
+        next_page_token:
+          type: string
+          description: Token for the next page. Always present on success; empty on the last page or an empty result.
+        own_shop:
+          $ref: "#/components/schemas/GetSearchShopRankingsResponseDataOwnShop"
+          description: Search shop ranking record.
+        shops:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetSearchShopRankingsResponseDataShop"
+          description: Matching records in stable sort order. Empty when no records match.
+    GetSearchShopRankingsResponseDataOwnShop:
+      type: object
+      properties:
+        current_gmv_rank:
+          type: integer
+          format: int64
+          description: Current rank in the source search-GMV ranking; it is not recomputed when callers choose another sort field.
+        is_current_shop:
+          type: boolean
+          description: Whether the record is the authorized shop.
+        rank_change:
+          type: integer
+          format: int64
+          description: Rank change from the source comparison window. Omitted when unavailable.
+        search_aov:
+          $ref: "#/components/schemas/SearchAov"
+          description: Search-attributed average order value in shop currency. Uses the original search payment amount divided by search SKU orders; source missing and zero-denominator behavior is preserved.
+        search_click_count:
+          type: integer
+          format: int64
+          description: Search result clicks.
+        search_gmv_range:
+          type: string
+          description: Privacy-preserving search GMV range in USD. Exact competitor GMV is not returned. Lower bounds are inclusive and upper bounds are exclusive. k means thousand, M means million, and + means no upper limit.
+        search_impression_count:
+          type: integer
+          format: int64
+          description: Search result impressions.
+        search_sku_orders:
+          type: integer
+          format: int64
+          description: Number of SKU orders attributed to search, using the original search_result_sku_order_cnt definition. This is not the all-channel SKU order total.
+        search_sub_order_count:
+          type: integer
+          format: int64
+          description: Search sub-orders.
+        shop:
+          $ref: "#/components/schemas/GetSearchProductRankingsResponseDataProductShop"
+          description: Public shop display information. Internal shop identifiers are not exposed.
+    GetSearchShopRankingsResponseDataShop:
+      type: object
+      properties:
+        current_gmv_rank:
+          type: integer
+          format: int64
+          description: Current rank in the source search-GMV ranking; it is not recomputed when callers choose another sort field.
+        is_current_shop:
+          type: boolean
+          description: Whether the record is the authorized shop.
+        rank_change:
+          type: integer
+          format: int64
+          description: Rank change from the source comparison window. Omitted when unavailable.
+        search_aov:
+          $ref: "#/components/schemas/SearchAov"
+          description: Search-attributed average order value in shop currency. Uses the original search payment amount divided by search SKU orders; source missing and zero-denominator behavior is preserved.
+        search_click_count:
+          type: integer
+          format: int64
+          description: Search result clicks.
+        search_gmv_range:
+          type: string
+          description: Privacy-preserving search GMV range in USD. Exact competitor GMV is not returned. Lower bounds are inclusive and upper bounds are exclusive. k means thousand, M means million, and + means no upper limit.
+        search_impression_count:
+          type: integer
+          format: int64
+          description: Search result impressions.
+        search_sku_orders:
+          type: integer
+          format: int64
+          description: Number of SKU orders attributed to search, using the original search_result_sku_order_cnt definition. This is not the all-channel SKU order total.
+        search_sub_order_count:
+          type: integer
+          format: int64
+          description: Search sub-orders.
+        shop:
+          $ref: "#/components/schemas/GetSearchProductRankingsResponseDataProductShop"
+          description: Public shop display information. Internal shop identifiers are not exposed.
     GetSellerCampaignJoinConfigurationResponse:
       type: object
       properties:
@@ -77204,6 +78639,18 @@ components:
         ai_business_autopilot_marketing_cost:
           type: string
           description: The marketing cost charged for using AI Business Autopilot.
+        pfand_deposit_amount:
+          type: string
+          description: The container deposit (Pfand) amount collected on behalf of the seller. Applicable for EU local sellers.
+        pfand_deposit_refund_amount:
+          type: string
+          description: The refunded container deposit (Pfand) amount. Applicable for EU local sellers.
+        small_order_fee_amount:
+          type: string
+          description: The small order fee charged on orders below the minimum threshold.
+        sfp_plus_service_fee_amount:
+          type: string
+          description: The service fee charged for participation in the Seller Free Shipping Programme Plus.
     GetTransactionsByOrderResponseDataSkuTransactionFeeTaxBreakdownTax:
       type: object
       properties:
@@ -77272,6 +78719,15 @@ components:
         article_22_income_tax_withheld:
           type: string
           description: Article 22 Income Tax withheld by the platform under PMK 37/2025
+        smart_coupon_fee_tax_amount:
+          type: string
+          description: The tax applied to the smart coupon service fee.
+        union_handling_fee:
+          type: string
+          description: The EU union customs handling fee charged on cross-border orders. Applicable for EU cross-border sellers.
+        icms_tax_amount:
+          type: string
+          description: The ICMS tax amount (including DIFAL and penalty). Applicable for BR local sellers.
     GetTransactionsByOrderResponseDataSkuTransactionShippingCostBreakdown:
       type: object
       properties:
@@ -77365,6 +78821,12 @@ components:
         fuel_surcharge_fee_amount:
           type: string
           description: A fee applied to cover changes in fuel costs associated with delivery services.
+        peak_season_surcharge:
+          type: string
+          description: Peak season surcharge applied to shipping costs. Applicable for EU sellers.
+        address_correction_fee:
+          type: string
+          description: Fee charged for correcting shipping address details. Applicable for EU sellers.
     GetTransactionsByOrderResponseDataSkuTransactionShippingCostBreakdownSupplementaryComponent:
       type: object
       properties:
@@ -77832,6 +79294,18 @@ components:
         ai_business_autopilot_marketing_cost:
           type: string
           description: The marketing cost charged for using AI Business Autopilot.
+        pfand_deposit_amount:
+          type: string
+          description: The container deposit (Pfand) amount collected on behalf of the seller. Applicable for EU local sellers.
+        pfand_deposit_refund_amount:
+          type: string
+          description: The refunded container deposit (Pfand) amount. Applicable for EU local sellers.
+        small_order_fee_amount:
+          type: string
+          description: The small order fee charged on orders below the minimum threshold.
+        sfp_plus_service_fee_amount:
+          type: string
+          description: The service fee charged for participation in the Seller Free Shipping Programme Plus.
     GetTransactionsByStatementResponseDataTransactionRevenueBreakdown:
       type: object
       properties:
@@ -77962,6 +79436,12 @@ components:
         fuel_surcharge_fee_amount:
           type: string
           description: A fee applied to cover changes in fuel costs associated with delivery services.
+        peak_season_surcharge:
+          type: string
+          description: Peak season surcharge applied to shipping costs. Applicable for EU sellers.
+        address_correction_fee:
+          type: string
+          description: Fee charged for correcting shipping address details. Applicable for EU sellers.
     GetTransactionsByStatementResponseDataTransactionShippingCostBreakdownSupplementaryComponent:
       type: object
       properties:
@@ -78353,6 +79833,18 @@ components:
         ai_business_autopilot_marketing_cost:
           type: string
           description: The marketing cost charged for using AI Business Autopilot.
+        pfand_deposit_amount:
+          type: string
+          description: The container deposit (Pfand) amount collected on behalf of the seller. Applicable for EU local sellers.
+        pfand_deposit_refund_amount:
+          type: string
+          description: The refunded container deposit (Pfand) amount. Applicable for EU local sellers.
+        small_order_fee_amount:
+          type: string
+          description: The small order fee charged on orders below the minimum threshold.
+        sfp_plus_service_fee_amount:
+          type: string
+          description: The service fee charged for participation in the Seller Free Shipping Programme Plus.
     GetUnsettledTransactionsResponseDataTransactionFeeTaxBreakdownTax:
       type: object
       properties:
@@ -78414,6 +79906,15 @@ components:
         auto_post_shoppable_video_sales_tax:
           type: string
           description: The sales tax applied to the auto-post shoppable video commission fee.
+        smart_coupon_fee_tax_amount:
+          type: string
+          description: The tax applied to the smart coupon service fee.
+        union_handling_fee:
+          type: string
+          description: The EU union customs handling fee charged on cross-border orders. Applicable for EU cross-border sellers.
+        icms_tax_amount:
+          type: string
+          description: The ICMS tax amount (including DIFAL and penalty). Applicable for BR local sellers.
     GetUnsettledTransactionsResponseDataTransactionShippingCostBreakdown:
       type: object
       properties:
@@ -78484,6 +79985,12 @@ components:
         non_standard_dimension_fee:
           type: string
           description: Fee charged when a parcel exceeds the standard size range. The rate is set by TikTok Shop and charged when the parcel is delivered.
+        peak_season_surcharge:
+          type: string
+          description: Peak season surcharge applied to shipping costs. Applicable for EU sellers.
+        address_correction_fee:
+          type: string
+          description: Fee charged for correcting shipping address details. Applicable for EU sellers.
     GetUnsettledTransactionsResponseDataTransactionShippingCostBreakdownSupplementaryComponent:
       type: object
       properties:
@@ -79343,6 +80850,15 @@ components:
         currency:
           type: string
           description: Actual ISO 4217 currency code for this amount.
+    GmvPer1000Search:
+      type: object
+      properties:
+        amount:
+          type: string
+          description: Decimal amount in the stated currency.
+        currency:
+          type: string
+          description: ISO 4217 currency code.
     GmvRange:
       type: object
       properties:
@@ -82914,10 +84430,10 @@ components:
       properties:
         amount:
           type: string
-          description: Exact decimal monetary amount without a currency symbol. Use decimal digits with an optional leading minus and fractional part; whitespace and exponent notation are not accepted.
+          description: Decimal amount in the stated currency.
         currency:
           type: string
-          description: Actual ISO 4217 currency code for this amount.
+          description: ISO 4217 currency code.
     Maximum:
       type: object
       properties:
@@ -82979,10 +84495,10 @@ components:
       properties:
         amount:
           type: string
-          description: Exact decimal monetary amount without a currency symbol. Use decimal digits with an optional leading minus and fractional part; whitespace and exponent notation are not accepted.
+          description: Decimal amount in the stated currency.
         currency:
           type: string
-          description: Actual ISO 4217 currency code for this amount.
+          description: ISO 4217 currency code.
     MinSpend:
       type: object
       properties:
@@ -86609,6 +88125,15 @@ components:
              * AUDITING: The product is currently being audited. 
              * FAILED: The product failed the audit or the audit was cancelled. 
              * APPROVED: The product passed the audit and has been listed on the platform.
+    ProductAvgPrice:
+      type: object
+      properties:
+        amount:
+          type: string
+          description: Decimal amount in the stated currency.
+        currency:
+          type: string
+          description: ISO 4217 currency code.
     ProductCardAttributedGmv:
       type: object
       properties:
@@ -86946,6 +88471,15 @@ components:
         max_value:
           type: string
           description: "Recommended range maximum; unit: g"
+    ProductPriceRange:
+      type: object
+      properties:
+        max_price:
+          $ref: "#/components/schemas/MaxPrice"
+          description: Maximum product price.
+        min_price:
+          $ref: "#/components/schemas/MinPrice"
+          description: Minimum product price.
     ProductStatusChangeWebhook:
       type: object
       properties:
@@ -91730,6 +93264,15 @@ components:
         platform_paid_return_shipping_fee_amount:
           type: string
           description: The amount of return shipping fee platform paid.
+    SearchAov:
+      type: object
+      properties:
+        amount:
+          type: string
+          description: Decimal amount in the stated currency.
+        currency:
+          type: string
+          description: ISO 4217 currency code.
     SearchAvailableProductsRequest:
       type: object
       properties:
