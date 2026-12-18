@@ -17681,7 +17681,7 @@
       "get": {
         "operationId": "getShopPagePerformanceDetails",
         "summary": "Get Shop Page Performance Details",
-        "description": "Returns shop page performance, traffic sources with interval values, and engagement conversion counts for one authorized shop. It returns all three modules. Traffic source UV sums and engagement UV are independent cumulative daily statistics and must not be substituted for each other. Missing values are omitted, and genuine zeros are retained.",
+        "description": "Supported only for shops in the EU and US regions. Returns shop page performance, traffic sources with interval values, and engagement conversion counts for one authorized shop. It returns all three modules. Traffic source UV sums and engagement UV are independent cumulative daily statistics and must not be substituted for each other. Missing values are omitted, and genuine zeros are retained.",
         "tags": [
           "Analytics"
         ],
@@ -17847,7 +17847,7 @@
       "get": {
         "operationId": "getShopPagePerformanceOverview",
         "summary": "Get Shop Page Performance Overview",
-        "description": "Returns shop page performance and paginated top products for one authorized shop. ALL (default) returns key_metrics and top_products; 1D returns trend and top_products. Product sorting and pagination affect only top_products. Default product ordering is gmv descending, then product ID ascending; missing sort values are last. Dates use the shop analysis timezone and supported source range; unavailable metadata is omitted without changing the requested dates.",
+        "description": "Supported only for shops in the EU and US regions. Returns shop page performance and paginated top products for one authorized shop. ALL (default) returns key_metrics and top_products; 1D returns trend and top_products. Product sorting and pagination affect only top_products. Default product ordering is gmv descending, then product ID ascending; missing sort values are last. Dates use the shop analysis timezone and supported source range; unavailable metadata is omitted without changing the requested dates.",
         "tags": [
           "Analytics"
         ],
@@ -21063,7 +21063,7 @@
       "get": {
         "operationId": "getShopTabOverview",
         "summary": "Get Shop Tab Overview",
-        "description": "Returns the shop sales decision used by the Shop Tab overview. The server generates the assessment window from current date minus 365 days through current date, inclusive, and returns previous-complete-month shop reference metrics only for the no-sales branch. Caller dates, sections, granularity and pagination are not accepted. Unknown or failed sales decisions return an error; they do not default to no sales.",
+        "description": "Supported only for shops in the EU and US regions. Returns the shop sales decision used by the Shop Tab overview. The server generates the assessment window from current date minus 365 days through current date, inclusive, and returns previous-complete-month shop reference metrics only for the no-sales branch. Caller dates, sections, granularity and pagination are not accepted. Unknown or failed sales decisions return an error; they do not default to no sales.",
         "tags": [
           "Analytics"
         ],
