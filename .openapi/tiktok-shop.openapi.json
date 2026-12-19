@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "TikTok Shop Partner API",
-    "version": "2026.12.17",
+    "version": "2026.12.18",
     "description": "Generated from the TikTok Shop Partner Center documentation (https://partner.tiktokshop.com/docv2). Do not edit by hand."
   },
   "externalDocs": {
@@ -66,6 +66,9 @@
     },
     {
       "name": "Return and refund"
+    },
+    {
+      "name": "Reviews and ratings"
     },
     {
       "name": "Seller"
@@ -21332,6 +21335,412 @@
         ],
         "x-tts-error-codes": [],
         "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-fbt-key-metrics-202612"
+      }
+    },
+    "/analytics/202612/shop_lives/high_value_audience": {
+      "get": {
+        "operationId": "getShopLIVEHighValueAudienceRanking",
+        "summary": "Get Shop LIVE High-Value Audience Ranking",
+        "description": "Returns up to 50 ranked members for one LIVE audience ranking across eligible official or marketing accounts linked to the authorized shop. Each entry includes its rank, the selected ranking metric, and available member identity and display fields. Member identifiers are app-scoped OpenIDs; display fields include the member's nickname and avatar thumbnail. The caller must have SHOP authorization and shop analytics read permission. Unavailable identity or profile fields are omitted. Results are not paginated.",
+        "tags": [
+          "Analytics"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ShopCipher"
+          },
+          {
+            "name": "start_date_ge",
+            "in": "query",
+            "required": true,
+            "description": "The inclusive start date in the shop's business timezone.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_date_lt",
+            "in": "query",
+            "required": true,
+            "description": "The exclusive end date in the shop's business timezone. Must be later than start_date_ge.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ranking_type",
+            "in": "query",
+            "required": true,
+            "description": "TOP_CUSTOMERS: rank by LIVE-attributed GMV descending. TOP_VIEWERS: rank by valid watch duration descending.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "creator_open_id",
+            "in": "query",
+            "required": false,
+            "description": "The creator Open ID of an authorized official or marketing account linked to the shop. Omit to rank across eligible linked accounts.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetShopLIVEHighValueAudienceRankingResponse"
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "rankings": [
+                      {
+                        "live_attributed_gmv": {
+                          "amount": "42.50",
+                          "currency": "USD"
+                        },
+                        "rank": 1,
+                        "user_avatar_url": "https://example.com/avatar-thumbnail.jpg",
+                        "user_id": "example_commerce_open_id",
+                        "user_nickname": "Example viewer",
+                        "user_tt_uid": "example_tiktok_open_id",
+                        "watch_duration": "120.5"
+                      }
+                    ]
+                  },
+                  "message": "Success",
+                  "request_id": "202203070749000101890810281E8C70B7"
+                }
+              }
+            }
+          }
+        },
+        "x-tts-requires-shop-cipher": true,
+        "x-tts-scenario": 1,
+        "x-tts-scopes": [
+          "TikTok Shop Analytics"
+        ],
+        "x-tts-error-codes": [],
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-shop-live-high-value-audience-ranking-202612"
+      }
+    },
+    "/analytics/202612/shop_lives/{live_id}/audience_diagnosis": {
+      "get": {
+        "operationId": "getShopLIVEAudienceDiagnosis",
+        "summary": "Get Shop LIVE Audience Diagnosis",
+        "description": "Get audience distributions for a LIVE session available to the authorized shop, or get performance for one selectable audience segment. For the overview, omit audience_dimension and audience_segment_key. For a segment diagnosis, send both, using a segment marked is_selectable in the overview for the same live_id and benchmark_category_id. Results are not paginated.",
+        "tags": [
+          "Analytics"
+        ],
+        "parameters": [
+          {
+            "name": "live_id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the LIVE session available to the authorized shop.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ShopCipher"
+          },
+          {
+            "name": "benchmark_category_id",
+            "in": "query",
+            "required": true,
+            "description": "The leaf ID of the category selected as the comparison benchmark. Use the same ID for the overview and its segment diagnosis.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "audience_dimension",
+            "in": "query",
+            "required": false,
+            "description": "The dimension of the selected segment. Supply with audience_segment_key. CUSTOMER_TYPE: customer relationship; FAN_TYPE: follower relationship; GENDER: gender; AGE: age group; SPENDING_POWER: spending tier; LIFE_STAGE_8_GROUPS: 8 Major Consumer Groups; REGION: geographic group.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "audience_segment_key",
+            "in": "query",
+            "required": false,
+            "description": "A selectable key from the overview for the same session, category, and dimension. Supply with audience_dimension. Do not construct this key from the display name.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetShopLIVEAudienceDiagnosisResponse"
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "benchmark_category_id": "601152",
+                    "data_status": "READY",
+                    "dimensions": [
+                      {
+                        "audience_dimension": "CUSTOMER_TYPE",
+                        "dimension_name": "Customer segment",
+                        "is_displayable": true,
+                        "is_normalized": true,
+                        "segments": [
+                          {
+                            "audience_segment_key": "NEW_CUSTOMER",
+                            "customers": {
+                              "current": {
+                                "observed_count": 120,
+                                "share": "0.2"
+                              }
+                            },
+                            "is_selectable": true,
+                            "segment_name": "New customers"
+                          }
+                        ]
+                      }
+                    ],
+                    "live_id": "7490821408419375878"
+                  },
+                  "message": "Success",
+                  "request_id": "202203070749000101890810281E8C70B7"
+                }
+              }
+            }
+          }
+        },
+        "x-tts-requires-shop-cipher": true,
+        "x-tts-scenario": 1,
+        "x-tts-scopes": [
+          "TikTok Shop Analytics"
+        ],
+        "x-tts-error-codes": [],
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-shop-live-audience-diagnosis-202612"
+      }
+    },
+    "/analytics/202612/shop_lives/{live_id}/traffic_performance": {
+      "get": {
+        "operationId": "getShopLIVETrafficPerformance",
+        "summary": "Get Shop LIVE Traffic Performance",
+        "description": "Get impressions, views, and LIVE-attributed GMV for all traffic sources in an ended LIVE session. The full-session summary also includes the room entry rate, product click-through rate, SKU order conversion rate, and GMV per 1,000 LIVE impressions. The time-bucketed trend includes impressions, views, and LIVE-attributed GMV. Results are not paginated. An unavailable or unauthorized LIVE ID cannot be queried.",
+        "tags": [
+          "Analytics"
+        ],
+        "parameters": [
+          {
+            "name": "live_id",
+            "in": "path",
+            "required": true,
+            "description": "The decimal string ID of an ended LIVE session available to the authorized shop.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ShopCipher"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetShopLIVETrafficPerformanceResponse"
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "end_time": 1795136700,
+                    "live_id": "7490821408419375878",
+                    "start_time": 1795136400,
+                    "summary_sources": [
+                      {
+                        "ctor_sku_order": "0.0371",
+                        "enter_room_rate": "0.2667",
+                        "impressions": 1200,
+                        "live_attributed_gmv": {
+                          "amount": "42.50",
+                          "currency": "USD"
+                        },
+                        "parent_traffic_source_code": "FOR_YOU_FEED",
+                        "product_click_rate": "0.0207",
+                        "show_gpm": {
+                          "amount": "35.4167",
+                          "currency": "USD"
+                        },
+                        "traffic_source_code": "SEARCH",
+                        "traffic_source_name": "Search",
+                        "views": 320
+                      }
+                    ],
+                    "trend_buckets": [
+                      {
+                        "end_time": 1795136700,
+                        "start_time": 1795136400,
+                        "traffic_sources": [
+                          {
+                            "impressions": 1200,
+                            "live_attributed_gmv": {
+                              "amount": "42.50",
+                              "currency": "USD"
+                            },
+                            "parent_traffic_source_code": "FOR_YOU_FEED",
+                            "traffic_source_code": "SEARCH",
+                            "traffic_source_name": "Search",
+                            "views": 320
+                          }
+                        ]
+                      }
+                    ],
+                    "trend_interval_duration_minutes": 5
+                  },
+                  "message": "Success",
+                  "request_id": "202203070749000101890810281E8C70B7"
+                }
+              }
+            }
+          }
+        },
+        "x-tts-requires-shop-cipher": true,
+        "x-tts-scenario": 1,
+        "x-tts-scopes": [
+          "TikTok Shop Analytics"
+        ],
+        "x-tts-error-codes": [],
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-shop-live-traffic-performance-202612"
+      }
+    },
+    "/analytics/202612/shop_videos/{video_id}/content_diagnosis": {
+      "get": {
+        "operationId": "getShopVideoContentDiagnosis",
+        "summary": "Get Shop Video Content Diagnosis",
+        "description": "Get content diagnosis for one video available to the authorized shop, over a date range in the shop's business timezone. The start date is inclusive and the end date is exclusive. If the video is not eligible or no supported diagnosis is available, diagnoses is empty. Per-second trends are measured over the video source's available data and do not use the requested diagnosis dates. Factors include the reference videos selected by Seller, which may differ from the diagnosed video. Results are not paginated.",
+        "tags": [
+          "Analytics"
+        ],
+        "parameters": [
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the video available to the authorized shop.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ShopCipher"
+          },
+          {
+            "name": "start_date_ge",
+            "in": "query",
+            "required": true,
+            "description": "The inclusive start date in the shop's business timezone, in YYYY-MM-DD format.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "end_date_lt",
+            "in": "query",
+            "required": true,
+            "description": "The exclusive end date in the shop's business timezone, in YYYY-MM-DD format. It must be later than start_date_ge.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetShopVideoContentDiagnosisResponse"
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "diagnoses": [
+                      {
+                        "duration_seconds": "1.655919",
+                        "factors": [
+                          {
+                            "category_name": "Shooting setting",
+                            "description": "Learn from reference videos filmed in a kitchen.",
+                            "example_videos": [
+                              {
+                                "title": "A short product demonstration",
+                                "video_id": "7490821408419375880"
+                              }
+                            ],
+                            "tag_name": "Kitchen"
+                          }
+                        ],
+                        "metric": "STAY_TIME"
+                      },
+                      {
+                        "factors": [
+                          {
+                            "category_name": "Video structure",
+                            "description": "Show the product near the start of the video.",
+                            "example_videos": [],
+                            "tag_name": "Opening hook"
+                          }
+                        ],
+                        "metric": "CTR",
+                        "rate": "0.045"
+                      }
+                    ],
+                    "trends_by_second": [
+                      {
+                        "marker": {
+                          "marker_type": "AUDIENCE_LOSS",
+                          "time_offset_seconds": 0
+                        },
+                        "metric": "STAY_RATE",
+                        "points": [
+                          {
+                            "rate": "0.362000",
+                            "time_offset_seconds": 0
+                          },
+                          {
+                            "rate": "0.154000",
+                            "time_offset_seconds": 1
+                          }
+                        ]
+                      }
+                    ],
+                    "video_id": "7490821408419375879"
+                  },
+                  "message": "Success",
+                  "request_id": "202203070749000101890810281E8C70B7"
+                }
+              }
+            }
+          }
+        },
+        "x-tts-requires-shop-cipher": true,
+        "x-tts-scenario": 1,
+        "x-tts-scopes": [
+          "TikTok Shop Analytics"
+        ],
+        "x-tts-error-codes": [],
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/get-shop-video-content-diagnosis-202612"
       }
     },
     "/authorization/202309/shops": {
@@ -53939,6 +54348,199 @@
         "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/search-return-merchandise-authorizations-202610"
       }
     },
+    "/review_rating/202612/product_reviews": {
+      "post": {
+        "operationId": "importProductReviews",
+        "summary": "Import Product Reviews",
+        "description": "Import product reviews from external sources to TikTok Shop.\nSellers with popular products on other platforms can overcome the cold start on TikTok Shop by showcasing verified external reviews to build greater trust in the products and help customers make informed purchasing decisions.\n**Note**\n- Imported reviews cannot be edited, updated, nor deleted, therefore please exercise caution during import. To make any changes, you need to submit a request through the Seller Center, and all requests are subject to TikTok Shop's approval.\n- Use the [Upload Review Media API] to upload review images or videos first and obtain the URIs before calling this API.",
+        "tags": [
+          "Reviews and ratings"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ShopCipher"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportProductReviewsRequest"
+              },
+              "example": {
+                "product_review": {
+                  "product": {
+                    "name": "Organic Cotton T-Shirt",
+                    "identifiers": {
+                      "tiktok_product_id": "123456",
+                      "external_product_id": "789456123012",
+                      "product_identifier_code": "12389456123012",
+                      "seller_sku": "ABC-XYZ"
+                    },
+                    "description": "While the look is visually appealing, you'll appreciate the durability of this t-shirt and will be utterly pleased with how smooth the fabric is. ",
+                    "image_uris": [
+                      "image-tos-maliva-i-o3syd03w52-us/c668cdf70b7f483c94d11"
+                    ]
+                  },
+                  "review_records": [
+                    {
+                      "source": "Website",
+                      "external_review_id": "140519841094180941",
+                      "create_time_millis": 1728781399182,
+                      "rating": 5,
+                      "title": "Comfortable and Eco-Friendly!",
+                      "content": "It fits well and feels great knowing it was made sustainably.",
+                      "image_uris": [
+                        "image-tos-maliva-i-o3syd03w52-us/c668cdf70b7f483c94d11",
+                        "image-tos-maliva-i-o3syd03w52-us/c668cdf70b7f483c94d33"
+                      ],
+                      "video_uris": [
+                        "video-tos-maliva-i-o3syd03w52-us/c668cdf70b7f483c94d22"
+                      ],
+                      "reviewer_display_name": "John Smith",
+                      "review_incentive_type": "COUPON",
+                      "website_url": "tiktokshop.com",
+                      "seller_reply": "Thank you for your review!"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportProductReviewsResponse"
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "errors": [
+                      {
+                        "code": 32002021,
+                        "message": "Review content exceeds the maximum limit of 5000 characters.",
+                        "detail": {
+                          "external_review_id": "140519841094180941"
+                        }
+                      }
+                    ]
+                  },
+                  "message": "Success",
+                  "request_id": "202203070749000101890810281E8C70B7"
+                }
+              }
+            }
+          }
+        },
+        "x-tts-requires-shop-cipher": true,
+        "x-tts-scenario": 1,
+        "x-tts-scopes": [],
+        "x-tts-error-codes": [
+          {
+            "code": "32001005",
+            "message": "Internal service error."
+          },
+          {
+            "code": "32001006",
+            "message": "Required fields are missing, include them and try again."
+          },
+          {
+            "code": "32001007",
+            "message": "Invalid create_time: The create time cannot be later than the current time."
+          },
+          {
+            "code": "32001008",
+            "message": "The rating must be a whole number from 1 to 5."
+          },
+          {
+            "code": "32002015",
+            "message": "Too many reviews. A single API call can only include up to 50 reviews."
+          },
+          {
+            "code": "32002016",
+            "message": "Required parameters are missing"
+          },
+          {
+            "code": "32002017",
+            "message": "This app is not authorized to use this API. Please contact your partner manager to request access."
+          },
+          {
+            "code": "32002018",
+            "message": "Invalid product identifier:\n- TIKTOK_PRODUCT_ID/EXTERNAL_PRODUCT_ID must be a 64-bit integer.\n- PRODUCT_IDENTIFIER_CODE can either contain 8, 12, 13, 14 digits, or exactly 9 digits followed by an uppercase `X`."
+          },
+          {
+            "code": "32002019",
+            "message": "Product name exceeds the maximum limit of 255 characters."
+          },
+          {
+            "code": "32002020",
+            "message": "external_review_id is duplicated or already exists and cannot be imported again."
+          },
+          {
+            "code": "32002021",
+            "message": "Review content exceeds the maximum limit of 5000 characters."
+          },
+          {
+            "code": "32002022",
+            "message": "Review title exceeds the maximum limit of 50 characters."
+          },
+          {
+            "code": "32002023",
+            "message": "Too many media files. A single review can only include up to 6 images with no video, or a combination of 1 video and up to 5 images."
+          },
+          {
+            "code": "32002024",
+            "message": "Reviewer display name exceeds the maximum limit of 32 characters."
+          },
+          {
+            "code": "32002025",
+            "message": "Source exceeds the maximum limit of 32 characters."
+          },
+          {
+            "code": "32002026",
+            "message": "External review ID must be a 64-bit integer."
+          },
+          {
+            "code": "32002027",
+            "message": "The provided identifier is linked to multiple TikTok Shop products, but each review can only be matched to 1 product. Update the conflicting TikTok Shop products so that the identifier maps to a single product and try again."
+          },
+          {
+            "code": "32002032",
+            "message": "TIKTOK_PRODUCT_ID must be a 16-digit number generated by TikTok Shop."
+          },
+          {
+            "code": "32002033",
+            "message": "EXTERNAL_PRODUCT_ID must be a numeric value with up to 16 digits."
+          },
+          {
+            "code": "32002034",
+            "message": "PRODUCT_IDENTIFIER_CODE must contain either 8, 12, 13, or 14 digits, or 9 digits ending in capital 'X'."
+          },
+          {
+            "code": "32002035",
+            "message": "Product identifier is missing."
+          },
+          {
+            "code": "32002050",
+            "message": "Unknown review_incentive_type"
+          },
+          {
+            "code": "32002051",
+            "message": "Seller reply exceeds maximum limit of 5000 characters. Please shorten the seller_reply field and import the whole review again."
+          },
+          {
+            "code": "36009003",
+            "message": "Internal error. Please try again. If the issue persists after multiple attempts, please contact platform support."
+          }
+        ],
+        "x-tts-docs-url": "https://partner.tiktokshop.com/docv2/page/import-product-reviews-202612"
+      }
+    },
     "/seller/202309/permissions": {
       "get": {
         "operationId": "getGlobalProductPermission",
@@ -58953,6 +59555,23 @@
           "name": {
             "type": "string",
             "description": "The category name."
+          }
+        }
+      },
+      "CategoryBenchmark": {
+        "type": "object",
+        "properties": {
+          "average_count": {
+            "type": "string",
+            "description": "The average count as a nonnegative decimal string. It can be fractional."
+          },
+          "change_rate": {
+            "type": "string",
+            "description": "The change relative to this comparison value as a decimal ratio. Negative means lower, zero means equal, and positive means higher. For nonnegative metrics the minimum is -1, with no fixed upper bound. Omitted if the comparison rate is unavailable."
+          },
+          "share": {
+            "type": "string",
+            "description": "The share of the audience as a decimal ratio from 0 to 1. For example, 0.2 represents 20%."
           }
         }
       },
@@ -64957,6 +65576,20 @@
               "The session has been assigned to an agent."
             ],
             "description": "Current phase of the session.\nPossible enumerations:\n- `AUTO_REPLY` — The session is being handled by automatic replies or chatbot responses.\n- `QUEUED` — The session is waiting to be assigned to an agent.\n- `ASSIGNED` — The session has been assigned to an agent."
+          }
+        }
+      },
+      "Current": {
+        "type": "object",
+        "properties": {
+          "observed_count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The number of people or orders measured by this metric, as applicable."
+          },
+          "share": {
+            "type": "string",
+            "description": "The share of the audience as a decimal ratio from 0 to 1. For example, 0.2 represents 20%."
           }
         }
       },
@@ -91510,6 +92143,322 @@
           }
         }
       },
+      "GetShopLIVEAudienceDiagnosisResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Status code; 0 means success."
+          },
+          "message": {
+            "type": "string",
+            "description": "Success or failure message."
+          },
+          "request_id": {
+            "type": "string",
+            "description": "Request log ID."
+          },
+          "data": {
+            "$ref": "#/components/schemas/GetShopLIVEAudienceDiagnosisResponseData"
+          }
+        }
+      },
+      "GetShopLIVEAudienceDiagnosisResponseData": {
+        "type": "object",
+        "properties": {
+          "audience": {
+            "$ref": "#/components/schemas/GetShopLIVEAudienceDiagnosisResponseDataAudience",
+            "description": "The requested segment, returned only for a segment diagnosis."
+          },
+          "benchmark_category_id": {
+            "type": "string",
+            "description": "The category ID used for comparison."
+          },
+          "data_status": {
+            "type": "string",
+            "description": "READY: data is available. EMPTY: no records were found. PENDING: data is not yet ready. SAMPLE_INSUFFICIENT: the sample is too small. UNSUPPORTED_MARKET: the market does not support this diagnosis. PARTIAL: only some data is available. UNKNOWN: the source status could not be classified."
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetShopLIVEAudienceDiagnosisResponseDataDimension"
+            },
+            "description": "The dimensions returned by the overview. Omitted for a segment diagnosis. An empty array means no dimensions were returned."
+          },
+          "live_id": {
+            "type": "string",
+            "description": "The ID of the diagnosed LIVE session."
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetShopLIVEAudienceDiagnosisResponseDataMetric"
+            },
+            "description": "Metrics for the selected audience segment. Omitted for the overview. An empty array means no metrics were returned."
+          }
+        }
+      },
+      "GetShopLIVEAudienceDiagnosisResponseDataAudience": {
+        "type": "object",
+        "properties": {
+          "audience_dimension": {
+            "type": "string",
+            "description": "The requested audience dimension. CUSTOMER_TYPE: customer relationship; FAN_TYPE: follower relationship; GENDER: gender; AGE: age group; SPENDING_POWER: spending tier; LIFE_STAGE_8_GROUPS: 8 Major Consumer Groups; REGION: geographic group."
+          },
+          "audience_segment_key": {
+            "type": "string",
+            "description": "The segment key returned by the overview for this dimension. OTHERS identifies a nonselectable aggregate."
+          }
+        }
+      },
+      "GetShopLIVEAudienceDiagnosisResponseDataDimension": {
+        "type": "object",
+        "properties": {
+          "audience_dimension": {
+            "type": "string",
+            "description": "The dimension code. CUSTOMER_TYPE: customer relationship; FAN_TYPE: follower relationship; GENDER: gender; AGE: age group; SPENDING_POWER: spending tier; LIFE_STAGE_8_GROUPS: 8 Major Consumer Groups; REGION: geographic group. UNKNOWN: an unrecognized dimension that is not displayable."
+          },
+          "dimension_name": {
+            "type": "string",
+            "description": "The English display name of this dimension."
+          },
+          "is_displayable": {
+            "type": "boolean",
+            "description": "Whether this dimension can be displayed. If false, segments is empty."
+          },
+          "is_normalized": {
+            "type": "boolean",
+            "description": "Whether the source distribution was normalized. Do not use this flag to rescale the returned shares."
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetShopLIVEAudienceDiagnosisResponseDataDimensionSegment"
+            },
+            "description": "The segments allowed to be displayed. An empty array means there are no visible segments."
+          }
+        }
+      },
+      "GetShopLIVEAudienceDiagnosisResponseDataDimensionSegment": {
+        "type": "object",
+        "properties": {
+          "audience_segment_key": {
+            "type": "string",
+            "description": "The segment key returned by the overview for this dimension. OTHERS identifies a nonselectable aggregate."
+          },
+          "customers": {
+            "$ref": "#/components/schemas/GetShopLIVEAudienceDiagnosisResponseDataDimensionSegmentCustomer",
+            "description": "Audience counts and shares. A comparison is omitted if it is unavailable or suppressed."
+          },
+          "is_selectable": {
+            "type": "boolean",
+            "description": "Whether this segment key can be used for a follow-up diagnosis request."
+          },
+          "segment_name": {
+            "type": "string",
+            "description": "The English display name of the segment."
+          },
+          "viewers": {
+            "$ref": "#/components/schemas/GetShopLIVEAudienceDiagnosisResponseDataDimensionSegmentViewer",
+            "description": "Audience counts and shares. A comparison is omitted if it is unavailable or suppressed."
+          }
+        }
+      },
+      "GetShopLIVEAudienceDiagnosisResponseDataDimensionSegmentCustomer": {
+        "type": "object",
+        "properties": {
+          "category_benchmark": {
+            "$ref": "#/components/schemas/CategoryBenchmark",
+            "description": "The category or last 30 days comparison, according to the parent field. A value is omitted when unavailable."
+          },
+          "current": {
+            "$ref": "#/components/schemas/Current",
+            "description": "The count and share for this live session. A value is omitted when unavailable."
+          },
+          "last_30_days": {
+            "$ref": "#/components/schemas/Last30Day",
+            "description": "The category or last 30 days comparison, according to the parent field. A value is omitted when unavailable."
+          }
+        }
+      },
+      "GetShopLIVEAudienceDiagnosisResponseDataDimensionSegmentViewer": {
+        "type": "object",
+        "properties": {
+          "category_benchmark": {
+            "$ref": "#/components/schemas/CategoryBenchmark",
+            "description": "The category or last 30 days comparison, according to the parent field. A value is omitted when unavailable."
+          },
+          "current": {
+            "$ref": "#/components/schemas/Current",
+            "description": "The count and share for this live session. A value is omitted when unavailable."
+          },
+          "last_30_days": {
+            "$ref": "#/components/schemas/Last30Day",
+            "description": "The category or last 30 days comparison, according to the parent field. A value is omitted when unavailable."
+          }
+        }
+      },
+      "GetShopLIVEAudienceDiagnosisResponseDataMetric": {
+        "type": "object",
+        "properties": {
+          "category_benchmark": {
+            "$ref": "#/components/schemas/GetShopLIVEAudienceDiagnosisResponseDataMetricCategoryBenchmark",
+            "description": "The category or last 30 days comparison. Contains amount and currency for money, average_count for quantities, or rate for ratios."
+          },
+          "current": {
+            "$ref": "#/components/schemas/GetShopLIVEAudienceDiagnosisResponseDataMetricCurrent",
+            "description": "The metric for this live session: amount and currency for money, observed_count for quantities, or rate for ratios."
+          },
+          "last_30_days": {
+            "$ref": "#/components/schemas/GetShopLIVEAudienceDiagnosisResponseDataMetricLast30Day",
+            "description": "The category or last 30 days comparison. Contains amount and currency for money, average_count for quantities, or rate for ratios."
+          },
+          "metric": {
+            "type": "string",
+            "description": "The metric code: LIVE_ATTRIBUTED_GMV is LIVE-attributed gross merchandise value; CUSTOMERS is customer count; AOV is average main order value; WATCH_GPM is gross merchandise value per thousand views; CTR is click-through rate; CTOR is main orders per click; ORDERS and SKU_ORDERS are main order and SKU order counts; SKU_AOV is average SKU order value; SKU_CTOR is SKU orders per click."
+          }
+        }
+      },
+      "GetShopLIVEAudienceDiagnosisResponseDataMetricCategoryBenchmark": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "The monetary value as a decimal string. Returned with currency for a monetary metric."
+          },
+          "average_count": {
+            "type": "string",
+            "description": "The average count as a nonnegative decimal string. It can be fractional."
+          },
+          "change_rate": {
+            "type": "string",
+            "description": "The change relative to this comparison value as a decimal ratio. Negative means lower, zero means equal, and positive means higher. For nonnegative metrics the minimum is -1, with no fixed upper bound. Omitted if the comparison rate is unavailable."
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of amount as an ISO 4217 code. This diagnosis uses USD."
+          },
+          "rate": {
+            "type": "string",
+            "description": "The metric as a decimal ratio from 0 to 1. For example, 0.09 represents 9%."
+          }
+        }
+      },
+      "GetShopLIVEAudienceDiagnosisResponseDataMetricCurrent": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "The monetary value as a decimal string. Returned with currency for a monetary metric."
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of amount as an ISO 4217 code. This diagnosis uses USD."
+          },
+          "observed_count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The number of people or orders measured by this metric, as applicable."
+          },
+          "rate": {
+            "type": "string",
+            "description": "The metric as a decimal ratio from 0 to 1. For example, 0.09 represents 9%."
+          }
+        }
+      },
+      "GetShopLIVEAudienceDiagnosisResponseDataMetricLast30Day": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "The monetary value as a decimal string. Returned with currency for a monetary metric."
+          },
+          "average_count": {
+            "type": "string",
+            "description": "The average count as a nonnegative decimal string. It can be fractional."
+          },
+          "change_rate": {
+            "type": "string",
+            "description": "The change relative to this comparison value as a decimal ratio. Negative means lower, zero means equal, and positive means higher. For nonnegative metrics the minimum is -1, with no fixed upper bound. Omitted if the comparison rate is unavailable."
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of amount as an ISO 4217 code. This diagnosis uses USD."
+          },
+          "rate": {
+            "type": "string",
+            "description": "The metric as a decimal ratio from 0 to 1. For example, 0.09 represents 9%."
+          }
+        }
+      },
+      "GetShopLIVEHighValueAudienceRankingResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Status code; 0 means success."
+          },
+          "message": {
+            "type": "string",
+            "description": "Success or failure message."
+          },
+          "request_id": {
+            "type": "string",
+            "description": "Request log ID."
+          },
+          "data": {
+            "$ref": "#/components/schemas/GetShopLIVEHighValueAudienceRankingResponseData"
+          }
+        }
+      },
+      "GetShopLIVEHighValueAudienceRankingResponseData": {
+        "type": "object",
+        "properties": {
+          "rankings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetShopLIVEHighValueAudienceRankingResponseDataRanking"
+            },
+            "description": "Ranked members in descending metric order, including available member identity and display fields. An empty array indicates no matching entries."
+          }
+        }
+      },
+      "GetShopLIVEHighValueAudienceRankingResponseDataRanking": {
+        "type": "object",
+        "properties": {
+          "live_attributed_gmv": {
+            "$ref": "#/components/schemas/LiveAttributedGmv",
+            "description": "LIVE-attributed GMV for a TOP_CUSTOMERS entry."
+          },
+          "rank": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The one-based position in the ranking."
+          },
+          "user_avatar_url": {
+            "type": "string",
+            "description": "URL of the ranked member's avatar thumbnail, when available."
+          },
+          "user_id": {
+            "type": "string",
+            "description": "App-scoped OpenID representing the ranked member's commerce user identity, when available."
+          },
+          "user_nickname": {
+            "type": "string",
+            "description": "Display nickname of the ranked member, when available."
+          },
+          "user_tt_uid": {
+            "type": "string",
+            "description": "App-scoped OpenID representing the ranked member's TikTok user identity, when available."
+          },
+          "watch_duration": {
+            "type": "string",
+            "description": "Valid LIVE watch duration in seconds as a decimal string for a TOP_VIEWERS entry."
+          }
+        }
+      },
       "GetShopLIVEMinutePerformanceResponse": {
         "type": "object",
         "properties": {
@@ -92488,6 +93437,165 @@
           "watch_gpm": {
             "type": "string",
             "description": "The Watch GPM is the average GMV generated from 1,000 views of the LIVE."
+          }
+        }
+      },
+      "GetShopLIVETrafficPerformanceResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Status code; 0 means success."
+          },
+          "message": {
+            "type": "string",
+            "description": "Success or failure message."
+          },
+          "request_id": {
+            "type": "string",
+            "description": "Request log ID."
+          },
+          "data": {
+            "$ref": "#/components/schemas/GetShopLIVETrafficPerformanceResponseData"
+          }
+        }
+      },
+      "GetShopLIVETrafficPerformanceResponseData": {
+        "type": "object",
+        "properties": {
+          "end_time": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Actual end time of the LIVE session as a Unix timestamp in seconds (UTC)."
+          },
+          "live_id": {
+            "type": "string",
+            "description": "The ID of the requested LIVE session."
+          },
+          "start_time": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Start time of the LIVE session as a Unix timestamp in seconds (UTC). If the actual start is unavailable, the LIVE room creation time is used."
+          },
+          "summary_sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetShopLIVETrafficPerformanceResponseDataSummarySource"
+            },
+            "description": "Metrics for all traffic sources over the full session. Parent source rates are calculated from the summed counts of their child sources. Sources without traffic have zero metrics."
+          },
+          "trend_buckets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetShopLIVETrafficPerformanceResponseDataTrendBucket"
+            },
+            "description": "Trend buckets in ascending start time. The first bucket starts at the start of the minute in which the session began. The last bucket ends at the session end. Buckets without traffic have zero metrics."
+          },
+          "trend_interval_duration_minutes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Nominal duration of each trend bucket in minutes. Sessions up to and including five hours use 5; longer sessions use 15. The final bucket may be shorter because it ends at the LIVE session end."
+          }
+        }
+      },
+      "GetShopLIVETrafficPerformanceResponseDataSummarySource": {
+        "type": "object",
+        "properties": {
+          "ctor_sku_order": {
+            "type": "string",
+            "description": "LIVE-attributed SKU orders divided by product clicks, rounded to four decimal places. Returned as a non-negative decimal ratio, not a percentage. Values may exceed 1 and are not capped. Returns zero when product clicks is zero."
+          },
+          "enter_room_rate": {
+            "type": "string",
+            "description": "LIVE views divided by LIVE impressions, rounded to four decimal places. Returned as a decimal ratio, not a percentage. Returns zero when LIVE impressions is zero."
+          },
+          "impressions": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Number of LIVE impressions."
+          },
+          "live_attributed_gmv": {
+            "$ref": "#/components/schemas/LiveAttributedGmv",
+            "description": "Gross merchandise value attributed to the LIVE session, in USD."
+          },
+          "parent_traffic_source_code": {
+            "type": "string",
+            "description": "The parent source code. Omitted for top-level sources. Parent metrics already include those of their child sources."
+          },
+          "product_click_rate": {
+            "type": "string",
+            "description": "Product clicks divided by product impressions, rounded to four decimal places. Returned as a non-negative decimal ratio, not a percentage. Values may exceed 1 and are not capped. Returns zero when product impressions is zero."
+          },
+          "show_gpm": {
+            "$ref": "#/components/schemas/ShowGpm",
+            "description": "LIVE-attributed GMV divided by LIVE impressions and multiplied by 1,000, in USD, rounded to four decimal places. Returns zero when LIVE impressions is zero."
+          },
+          "traffic_source_code": {
+            "type": "string",
+            "description": "Stable code identifying the traffic source."
+          },
+          "traffic_source_name": {
+            "type": "string",
+            "description": "The display name of the traffic source."
+          },
+          "views": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Number of LIVE views, including repeat views."
+          }
+        }
+      },
+      "GetShopLIVETrafficPerformanceResponseDataTrendBucket": {
+        "type": "object",
+        "properties": {
+          "end_time": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The exclusive bucket end as a Unix timestamp in seconds (UTC)."
+          },
+          "start_time": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The inclusive bucket start as a Unix timestamp in seconds (UTC)."
+          },
+          "traffic_sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetShopLIVETrafficPerformanceResponseDataTrendBucketTrafficSource"
+            },
+            "description": "Metrics for all traffic sources in this bucket, including sources with zero metrics."
+          }
+        }
+      },
+      "GetShopLIVETrafficPerformanceResponseDataTrendBucketTrafficSource": {
+        "type": "object",
+        "properties": {
+          "impressions": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Number of LIVE impressions."
+          },
+          "live_attributed_gmv": {
+            "$ref": "#/components/schemas/LiveAttributedGmv",
+            "description": "Gross merchandise value attributed to the LIVE session, in USD."
+          },
+          "parent_traffic_source_code": {
+            "type": "string",
+            "description": "The parent source code. Omitted for top-level sources. Parent metrics already include those of their child sources."
+          },
+          "traffic_source_code": {
+            "type": "string",
+            "description": "Stable code identifying the traffic source."
+          },
+          "traffic_source_name": {
+            "type": "string",
+            "description": "The display name of the traffic source."
+          },
+          "views": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Number of LIVE views, including repeat views."
           }
         }
       },
@@ -98392,6 +99500,167 @@
           }
         }
       },
+      "GetShopVideoContentDiagnosisResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Status code; 0 means success."
+          },
+          "message": {
+            "type": "string",
+            "description": "Success or failure message."
+          },
+          "request_id": {
+            "type": "string",
+            "description": "Request log ID."
+          },
+          "data": {
+            "$ref": "#/components/schemas/GetShopVideoContentDiagnosisResponseData"
+          }
+        }
+      },
+      "GetShopVideoContentDiagnosisResponseData": {
+        "type": "object",
+        "properties": {
+          "diagnoses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetShopVideoContentDiagnosisResponseDataDiagnosis"
+            },
+            "description": "Supported diagnostic metrics in diagnosis order. Empty if the video is ineligible or no supported diagnostic metrics are available."
+          },
+          "trends_by_second": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetShopVideoContentDiagnosisResponseDataTrendsBySecond"
+            },
+            "description": "Available per-second stay-rate and click-rate series. Empty when the video is ineligible or no series is available."
+          },
+          "video_id": {
+            "type": "string",
+            "description": "The ID of the diagnosed video."
+          }
+        }
+      },
+      "GetShopVideoContentDiagnosisResponseDataDiagnosis": {
+        "type": "object",
+        "properties": {
+          "duration_seconds": {
+            "type": "string",
+            "description": "Average watch duration in decimal seconds for STAY_TIME. Omitted for rate metrics or when the value is unavailable."
+          },
+          "factors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetShopVideoContentDiagnosisResponseDataDiagnosisFactor"
+            },
+            "description": "Factors associated with this metric, in diagnosis order. Empty when no factors are available."
+          },
+          "metric": {
+            "type": "string",
+            "description": "CTR: click-through rate. CTCVR: click-to-conversion rate. FOLLOW_RATE: follow rate. STAY_TIME: average watch duration in seconds."
+          },
+          "rate": {
+            "type": "string",
+            "description": "The measured value as a decimal ratio from 0 to 1. For example, 0.045 represents 4.5%. Omitted when the value is unavailable."
+          }
+        }
+      },
+      "GetShopVideoContentDiagnosisResponseDataDiagnosisFactor": {
+        "type": "object",
+        "properties": {
+          "category_name": {
+            "type": "string",
+            "description": "The category of the factor."
+          },
+          "description": {
+            "type": "string",
+            "description": "The diagnostic explanation for this factor."
+          },
+          "example_videos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetShopVideoContentDiagnosisResponseDataDiagnosisFactorExampleVideo"
+            },
+            "description": "Reference videos selected by Seller for this factor, in source order. Examples may belong to other creators. Empty when no example is provided."
+          },
+          "tag_name": {
+            "type": "string",
+            "description": "The display name of the factor."
+          }
+        }
+      },
+      "GetShopVideoContentDiagnosisResponseDataDiagnosisFactorExampleVideo": {
+        "type": "object",
+        "properties": {
+          "cover_image_url": {
+            "type": "string",
+            "description": "The example video's cover URL, when available."
+          },
+          "title": {
+            "type": "string",
+            "description": "The example video's title, when available."
+          },
+          "video_id": {
+            "type": "string",
+            "description": "The identifier of the example video."
+          },
+          "video_url": {
+            "type": "string",
+            "description": "The example video's playback URL, when available. This URL may expire; request the diagnosis again to obtain a current URL."
+          }
+        }
+      },
+      "GetShopVideoContentDiagnosisResponseDataTrendsBySecond": {
+        "type": "object",
+        "properties": {
+          "marker": {
+            "$ref": "#/components/schemas/GetShopVideoContentDiagnosisResponseDataTrendsBySecondMarker",
+            "description": "A notable change identified by the diagnosis service. Omitted when no notable change is available for the series."
+          },
+          "metric": {
+            "type": "string",
+            "description": "STAY_RATE: proportion of viewers still watching after the given second. CLICK_RATE: proportion of all product-anchor clicks occurring at that second."
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetShopVideoContentDiagnosisResponseDataTrendsBySecondPoint"
+            },
+            "description": "Observations by playback offset."
+          }
+        }
+      },
+      "GetShopVideoContentDiagnosisResponseDataTrendsBySecondMarker": {
+        "type": "object",
+        "properties": {
+          "marker_type": {
+            "type": "string",
+            "description": "Identifies a viewer drop-off or a peak in the series."
+          },
+          "time_offset_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Seconds elapsed since the start of the video."
+          }
+        }
+      },
+      "GetShopVideoContentDiagnosisResponseDataTrendsBySecondPoint": {
+        "type": "object",
+        "properties": {
+          "rate": {
+            "type": "string",
+            "description": "Decimal ratio from 0 to 1. Omitted when the source does not provide a value at this offset."
+          },
+          "time_offset_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Seconds elapsed since the start of the video."
+          }
+        }
+      },
       "GetShopVideoPerformanceDetailsResponse": {
         "type": "object",
         "properties": {
@@ -104028,6 +105297,224 @@
           }
         }
       },
+      "ImportProductReviewsRequest": {
+        "type": "object",
+        "properties": {
+          "product_review": {
+            "$ref": "#/components/schemas/ImportProductReviewsRequestProductReview",
+            "description": "Product review information based on existing reviews from an external source."
+          }
+        },
+        "required": [
+          "product_review"
+        ]
+      },
+      "ImportProductReviewsRequestProductReview": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "$ref": "#/components/schemas/ImportProductReviewsRequestProductReviewProduct",
+            "description": "The product being reviewed."
+          },
+          "review_records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportProductReviewsRequestProductReviewReviewRecord"
+            },
+            "maxItems": 50,
+            "description": "The list of reviews to import for the product.\nMax count: 50"
+          }
+        },
+        "required": [
+          "product",
+          "review_records"
+        ]
+      },
+      "ImportProductReviewsRequestProductReviewProduct": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "The product name.\nMax length: 255 characters"
+          },
+          "identifiers": {
+            "$ref": "#/components/schemas/ImportProductReviewsRequestProductReviewProductIdentifier",
+            "description": "Recommendations\n- We suggest that you use TikTok Shop product IDs, if available, for precise matching. \n- The system will attempt to match the non-TikTok Shop identifiers (e.g. Shopify product ID, GTIN, UPC, EAN, ISBN), but there may be no match if these values were not included during the creation of the TikTok Shop product. Please add or edit the external identifiers in the relevant product to align with the ones used in the reviews.\nNote: This identifier must be associated with only one TikTok Shop product. The API request will fail if multiple products share the same identifier. Please update the relevant products and try again."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 750,
+            "description": "The description of the product. Max Length: 750 characters"
+          },
+          "image_uris": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1,
+            "description": "The URI of main product images associated with the product. Retrieve the URI from the [Upload Review Media API].\nMax count: 1"
+          }
+        },
+        "required": [
+          "identifiers"
+        ]
+      },
+      "ImportProductReviewsRequestProductReviewProductIdentifier": {
+        "type": "object",
+        "properties": {
+          "tiktok_product_id": {
+            "type": "string",
+            "description": "A product ID generated by TikTok Shop. This is equivalent to the products.id returned in the Search Products API. Intended for use by connector app developers."
+          },
+          "external_product_id": {
+            "type": "string",
+            "description": "An external product or SKU identifier used in an external ecommerce platform. \nAn external identifier used in an external ecommerce platform. This is used to associate the product between TikTok Shop and the external ecommerce platform."
+          },
+          "product_identifier_code": {
+            "type": "string",
+            "description": "An internationally regulated identifier code, including GTIN, EAN, UPC, or ISBN."
+          },
+          "seller_sku": {
+            "type": "string",
+            "description": "A unique identifier that sellers use to track and manage their inventory. Seller SKU is defined by the seller. \nAn internal code/name for managing SKUs, not visible to buyers."
+          }
+        }
+      },
+      "ImportProductReviewsRequestProductReviewReviewRecord": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "The name of the import source.\nMax length: 32"
+          },
+          "external_review_id": {
+            "type": "string",
+            "description": "The review ID from the import source. \nMax length: 19 digits\n\n**Note**: This ID must be **unique** across reviews. The API request will fail if this ID is duplicated or has been imported before in a different review record."
+          },
+          "create_time_millis": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The time when the review is created. Unix timestamp. \nUnit: Millisecond"
+          },
+          "rating": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "The review rating, where 1 indicates the worst rating and 5 indicates the best rating.\nValid range: [1, 5]"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "The review title.\nMax length: 50 characters"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 5000,
+            "description": "The review content.\nMax length: 5000 characters"
+          },
+          "image_uris": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The URIs of images associated with the review, delimited by commas. Retrieve the URIs from the [Upload Review Media API].\nMax count: 6 (5 if you are adding a video)"
+          },
+          "video_uris": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1,
+            "description": "The URIs of videos associated with the review, delimited by commas. Retrieve the URIs from the [Upload Review Media API].\nMax count: 1"
+          },
+          "reviewer_display_name": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "The reviewer name to be displayed on TikTok Shop's product display page. On the product display page, it will appear partially masked for privacy.\nMax length: 32 characters"
+          },
+          "review_incentive_type": {
+            "type": "string",
+            "description": "If the review is generated by an incentive (coupon, free sample, etc.). By default, if this field is empty, the review is organic. Possible values:\nCOUPON\nSAMPLE"
+          },
+          "website_url": {
+            "type": "string",
+            "description": "The website top domain (without www.) where the review comes from"
+          },
+          "seller_reply": {
+            "type": "string",
+            "maxLength": 5000,
+            "description": "The seller reply content.\nMax length: 5000 characters"
+          }
+        },
+        "required": [
+          "external_review_id",
+          "create_time_millis",
+          "rating"
+        ]
+      },
+      "ImportProductReviewsResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Status code; 0 means success."
+          },
+          "message": {
+            "type": "string",
+            "description": "Success or failure message."
+          },
+          "request_id": {
+            "type": "string",
+            "description": "Request log ID."
+          },
+          "data": {
+            "$ref": "#/components/schemas/ImportProductReviewsResponseData"
+          }
+        }
+      },
+      "ImportProductReviewsResponseData": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportProductReviewsResponseDataError"
+            },
+            "description": "The list of errors that occurred."
+          }
+        }
+      },
+      "ImportProductReviewsResponseDataError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The error code."
+          },
+          "message": {
+            "type": "string",
+            "description": "The error message."
+          },
+          "detail": {
+            "$ref": "#/components/schemas/ImportProductReviewsResponseDataErrorDetail",
+            "description": "The details of the error."
+          }
+        }
+      },
+      "ImportProductReviewsResponseDataErrorDetail": {
+        "type": "object",
+        "properties": {
+          "external_review_id": {
+            "type": "string",
+            "description": "The external review ID where the error occurred."
+          }
+        }
+      },
       "InboundFBTOrderStatusChangeWebhook": {
         "type": "object",
         "properties": {
@@ -104890,6 +106377,23 @@
           "name": {
             "type": "string",
             "description": "Display text of the product label."
+          }
+        }
+      },
+      "Last30Day": {
+        "type": "object",
+        "properties": {
+          "average_count": {
+            "type": "string",
+            "description": "The average count as a nonnegative decimal string. It can be fractional."
+          },
+          "change_rate": {
+            "type": "string",
+            "description": "The change relative to this comparison value as a decimal ratio. Negative means lower, zero means equal, and positive means higher. For nonnegative metrics the minimum is -1, with no fixed upper bound. Omitted if the comparison rate is unavailable."
+          },
+          "share": {
+            "type": "string",
+            "description": "The share of the audience as a decimal ratio from 0 to 1. For example, 0.2 represents 20%."
           }
         }
       },
@@ -106994,11 +108498,11 @@
         "properties": {
           "amount": {
             "type": "string",
-            "description": "Amount in the corresponding currency."
+            "description": "The monetary amount as a decimal string."
           },
           "currency": {
             "type": "string",
-            "description": "Currency code (ISO 4217 standard)."
+            "description": "The ISO 4217 currency code of the monetary amount."
           }
         }
       },
